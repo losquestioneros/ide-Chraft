@@ -49,7 +49,7 @@ h1{font-size:clamp(43px,min(7vw,11.5vh),112px);line-height:.92;min-height:1.84em
 .wer{cursor:pointer}.wer:focus:not(:focus-visible){outline:0}
 .griff{cursor:grab;touch-action:none;pointer-events:stroke}.griff:active{cursor:grabbing}
 text{font-family:Bricolage,sans-serif;font-weight:800;letter-spacing:-.04em;text-anchor:middle}
-.karte{position:absolute;left:0;top:0;z-index:2;background:var(--creme);border:0;border-radius:12px;color:var(--blau);font-weight:800;letter-spacing:-.035em;line-height:.95;text-align:left;padding:10% 10px 9px 11px;display:flex;align-items:end;transform-origin:50% 0;box-shadow:0 8px 18px #0f1f5c2b}
+.karte{position:absolute;left:0;top:0;z-index:2;background:var(--creme);border:0;border-radius:12px;color:var(--blau);font-weight:800;letter-spacing:-.035em;line-height:.95;text-align:left;padding:0 10px 9px 11px;display:flex;align-items:end;transform-origin:50% 0;box-shadow:0 8px 18px #0f1f5c2b}
 .karte:before{content:"";position:absolute;top:-9px;left:calc(50% - 5px);width:10px;height:25px;border-radius:3px;background:var(--dunkel)}.karte:hover{background:var(--gelb)}
 .ws{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(36px,5vw,84px);align-items:start}.ws h2{font-size:clamp(42px,5.9vw,88px)}.ws .lead{margin:26px 0 34px}.ws svg{width:100%;max-width:520px}
 .chat{display:grid;gap:30px}.chat article{position:relative;border-radius:36px;padding:clamp(22px,2.6vw,36px);width:94%;background:var(--gelb);color:var(--dunkel)}
@@ -163,7 +163,7 @@ const bau=()=>{const w=b.clientWidth,h=b.clientHeight;if(!w||w===W&&Math.abs(h-H
  const[j,n]=b.querySelectorAll('.wer');j.dataset.x=x0;n.dataset.x=w-x0-400*s;j.innerHTML=fig('a','froh','seil',1);n.innerHTML=fig('b','grummel','seil',1);
  for(const g of[j,n]){const K=KOERPER[g.dataset.w];if(K.s)g.innerHTML+=g===j?schild(K.s,150,-104):schild(K.s,250,-104,1)}
  b.querySelector('.h').innerHTML=`<circle r="${19*s}" fill="var(--dunkel)"/>`.repeat(2);
- ger=new Seil(35,{...L},{...R},gap*(eng?1.1:1.09));ger.last=M;const z=b.querySelector('.s');mal=seilbild(z,dick);hit=teil(z,{class:'griff',stroke:'transparent','stroke-width':dick+34});for(let i=0;i<260;i++)ger.schritt();karte.style.height=Math.min(kw*1.24,H-36-ger.p[M].y)+'px';stell();
+ ger=new Seil(35,{...L},{...R},gap*(eng?1.1:1.09));ger.last=M;const z=b.querySelector('.s');mal=seilbild(z,dick);hit=teil(z,{class:'griff',stroke:'transparent','stroke-width':dick+34});for(let i=0;i<1500;i++)ger.schritt();karte.style.height=Math.min(kw*1.24,H-20-ger.p[M].y)+'px';stell();
  for(const g of[j,n]){const los=()=>{const k=stand===g.dataset.w?'':g.dataset.w;stand=k;$('#satz').textContent=SATZ[k];for(const x of[j,n])x.setAttribute('aria-pressed',x.dataset.w===k);if(!ruhig)ruck=(g===j?-1:1)*60*s;weck()};g.onclick=los;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();los()}}}};
 // Kleine Sprechblase mit Ja oder Nein über der Figur
 function schild(t,x,y,re){const w=t.length*30+56;return`<g transform="translate(${re?x-w:x} ${y})"><path d="M22 0H${w-22}Q${w} 0 ${w} 22V56Q${w} 78 ${w-22} 78H${re?w-34:96}L${re?w-62:62} 102V78H22Q0 78 0 56V22Q0 0 22 0Z" fill="var(--${re?'dunkel':'creme'})"/><text x="${w/2}" y="57" font-size="54" fill="var(--${re?'creme':'blau'})">${t}</text></g>`}
