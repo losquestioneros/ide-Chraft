@@ -175,7 +175,7 @@ body{--stift:#a9cdff}.blau{--stift:#4b74ea}.ich{--stift:#fffaf0}.chat article{--
 h1,h2,.kontakt h3{position:relative;isolation:isolate}span.m{position:relative;display:inline-block;white-space:nowrap}
 .stift{position:absolute;z-index:-1;left:.02em;width:calc(100% - .04em);max-width:none;height:1em;top:.52em;overflow:visible;fill:var(--stift);pointer-events:none}
 .stift mask path{fill:none;stroke:#fff;stroke-width:46;stroke-linejoin:round;stroke-dasharray:1 1.2}
-.wartet .z1,.wartet .z2{stroke-dashoffset:1.1}.malt .z1{animation:zug .75s cubic-bezier(.5,0,.25,1) .15s both}.malt .z2{animation:zug .5s cubic-bezier(.35,0,.3,1) .82s both}
+.wartet .z1,.wartet .z2{stroke-dashoffset:1.1}.malt{--k:cubic-bezier(.645,.045,.355,1)}.malt .z1{animation:zug .7s var(--k) .5s both}.malt .z2{animation:zug .45s var(--k) 1.1s both}h1 .malt .z1{animation-duration:1.3s;animation-delay:.9s}h1 .malt .z2{animation-duration:.8s;animation-delay:2.1s}
 @keyframes zug{from{stroke-dashoffset:1.1}to{stroke-dashoffset:0}}
 /* Kopf */
 .einstieg h1 span{max-width:none}.einstieg h1{display:block;min-height:0;font-size:clamp(54px,7.7vw,118px);line-height:.96}.zusatz{display:block;font-size:.46em;line-height:1.02;letter-spacing:-.033em;margin-top:.98em}
