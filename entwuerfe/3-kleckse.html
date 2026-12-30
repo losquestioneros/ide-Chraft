@@ -157,7 +157,7 @@ const stell=()=>{const[j,n]=b.querySelectorAll('.wer'),[p,q]=b.querySelectorAll(
  const h=280*s,k=196*s,l=oj/9/s*Math.PI/180,r=on/9/s*Math.PI/180;ger.a.x=L.x+oj+h*Math.sin(l);ger.a.y=L.y+k*Math.sin(l);ger.b.x=R.x+on+h*Math.sin(r);ger.b.y=R.y-k*Math.sin(r);
  p.setAttribute('cx',ger.a.x);p.setAttribute('cy',ger.a.y);q.setAttribute('cx',ger.b.x);q.setAttribute('cy',ger.b.y);hit.setAttribute('d',mal(ger.p));
  const m=ger.p[M],v=ger.p[M-3],w=ger.p[M+3];karte.style.transform=`translate(${m.x-karte.offsetWidth/2}px,${m.y+3}px) rotate(${Math.atan2(w.y-v.y,w.x-v.x)*40-3}deg)`};
-const bau=()=>{const w=b.clientWidth,h=b.clientHeight;if(!w||w===W&&Math.abs(h-H)<40)return;W=w;H=h;const eng=w<760;s=Math.min(.95,(h-(eng?26:34))/(KOERPER.a.s?590:480),w/(eng?1010:1150));const gap=eng?w-808*s:Math.min(w*.33,520),x0=(w-gap-792*s)/2,dick=eng?9:13;
+const bau=()=>{const w=b.clientWidth,h=b.clientHeight;if(!w||w===W&&Math.abs(h-H)<3)return;W=w;H=h;const eng=w<760;s=Math.min(.95,(h-(eng?26:34))/(KOERPER.a.s?590:480),w/(eng?1010:1150));const gap=eng?w-808*s:Math.min(w*.33,520),x0=(w-gap-792*s)/2,dick=eng?9:13;
  L={x:x0+396*s,y:H-20-280*s};R={x:w-L.x,y:L.y};const kw=Math.max(74,Math.min(132,230*s));karte.style.width=kw+'px';karte.style.height=kw*1.24+'px';karte.style.fontSize=kw*.215+'px';
  b.innerHTML='<g class="wer" data-w="a" tabindex="0" role="button" aria-label="Ja" aria-pressed="false"></g><g class="wer" data-w="b" tabindex="0" role="button" aria-label="Nein" aria-pressed="false"></g><g class="s"></g><g class="h"></g>';
  const[j,n]=b.querySelectorAll('.wer');j.dataset.x=x0;n.dataset.x=w-x0-400*s;j.innerHTML=fig('a','froh','seil',1);n.innerHTML=fig('b','grummel','seil',1);
