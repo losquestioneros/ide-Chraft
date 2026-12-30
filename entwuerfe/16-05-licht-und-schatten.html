@@ -264,6 +264,7 @@ h2.marke{font-size:clamp(40px,5.6vw,84px)}
 
 /* 05: ohne Figuren, dafür Licht und Schatten */
 .oben45{background:var(--hell)!important;overflow:clip;position:relative}.oben45 .einstieg{align-items:end;padding-bottom:clamp(30px,3.4vw,56px)}.einstieg>div:first-child{position:relative;z-index:1;align-self:center}.nebenan{position:relative}.gezogen{position:relative;z-index:1}#zweikarten{overflow:visible;margin-top:-20px}@media(max-width:800px){#zweikarten{margin-top:52px}}
+.oben45 .antwort.nein{background:var(--creme)!important}
 .kioskan .oben45{background:var(--creme)!important}
 .zweig{animation:zweig 9s ease-in-out infinite alternate;transform-box:view-box}@keyframes zweig{from{transform:rotate(-1.4deg)}to{transform:rotate(1.8deg)}}
 .fenster{position:absolute;z-index:-1;pointer-events:none;overflow:visible;width:118%;left:-14%;top:-8%}.essays{background:var(--hell);overflow:clip}.essays li:nth-child(3n){background:#fff!important}.essays .in>div{position:relative;z-index:1}.essays .in>svg{overflow:visible}
@@ -544,7 +545,7 @@ $('#platte').onclick=()=>{const o=$('#platte').classList.toggle('an'),a=$('#ton'
  zeig();{s.setAttribute('viewBox',[96,-76,590,540].map(Math.round).join(' '))}
  k.onclick=()=>{hinten=!hinten;if(!hinten)froh=true;k.setAttribute('aria-pressed',hinten);s.setAttribute('aria-label',hinten?'Dieselben Rucksäcke, jetzt offen: Fragekarte, Seil, Blatt und Heft schauen heraus':'Ein grosser und ein kleiner Rucksack, beide zu');if(ruhig)return zeig();s.classList.add('dreht');setTimeout(()=>{zeig();s.classList.remove('dreht')},190)}}
 // Zwei Figuren halten je eine Karte, nur eine davon lässt sich ziehen
-{const s=$('#zweikarten'),feld=$('.gezogen'),P=Math.PI,R=200,X2=446,FRAGE={ja:'Was macht dir Freude – und wann hast du es zuletzt getan?',nein:'Wo sagst du Ja, obwohl in dir ein Nein steht?'};
+{const s=$('#zweikarten'),feld=$('.gezogen'),P=Math.PI,R=200,X2=446,FRAGE={ja:'Welcher Frage weichst du gerade aus?',nein:'Welchen Rat gibst du anderen, den du selbst nicht befolgst?'};
  const SX=150,SY=66,SS=2.12,WAND=596,karte=(x,y,d,f,wer)=>`<g class="zugkarte" data-wer="${wer}" role="button" tabindex="0" aria-label="Karte ${wer==='ja'?'links':'rechts'}: Frage ziehen" transform="translate(${x} ${y}) rotate(${d})"><rect x="-90" y="-112" width="180" height="224" fill="transparent"/><g class="wipp">${W.form('M-62-88Q-70-88-70-78V78Q-70 88-60 88H60Q70 88 70 78V-78Q70-88 60-88Z',f)}<text y="42" font-size="120" fill="var(--blau)" text-anchor="middle">?</text></g></g>`;
  const mal=g=>{const c='var(--schatten)',k=(x,y,d)=>LS.tint(B(x,y,1,W.form('M-62-88Q-70-88-70-78V78Q-70 88-60 88H60Q70 88 70 78V-78Q70-88 60-88Z','f2'),d),c),st=LS.stuhlbild(SX,SY,SS,{dx:176,dy:-42});
   const beine=[[20,298],[56,284],[144,284],[180,298]].map(([a,b])=>{const x=SX+a*SS,y=SY+b*SS,q=x+176*.62;return`M${x-9} ${y}L${q-9} ${WAND}H${q+13}L${x+13} ${y+6}Z`}).join('');
