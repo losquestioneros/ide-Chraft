@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8">
+<title>Coachery 3B Ja und Nein</title>
+<meta name="claude:search" content="Homepage-Entwurf für die Coachery in Kobaltblau, Creme, Hellblau und Sonnengelb. Zeichenstil: Ja, Nein und ihre Freunde mit zu grossen Dingen. Originaltexte normal gesetzt, Vorschläge kursiv in Klammern.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Bricolage;src:url(fonts/bricolage-grotesque.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px;overflow-x:clip}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1,h2,h3,.logo,.gross,.karte{font-family:Bricolage,system-ui,sans-serif}
+h1,h2{font-weight:800;letter-spacing:-.045em;line-height:.93;text-wrap:balance}
+h3{font-weight:800;letter-spacing:-.028em;line-height:1.05;text-wrap:balance}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+svg,img{display:block}svg{overflow:visible}
+.band{padding:clamp(60px,8vw,124px) max(4.5vw,18px);position:relative}.in{max-width:1300px;margin:auto}
+.lead{font-size:clamp(19px,1.8vw,24px);line-height:1.4;max-width:33em}
+header{position:relative;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px max(4.5vw,18px)}
+.logo{font-weight:800;font-size:clamp(30px,2.9vw,40px);letter-spacing:-.045em;line-height:1;text-decoration:none}
+nav{display:flex;gap:clamp(12px,1.45vw,24px);font-weight:600;font-size:16.5px}nav a{text-decoration:none;line-height:44px}nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+#menu{display:none;background:none;border:0;font-weight:700;min-height:44px;padding:0 4px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,84px);align-items:center}
+.stempel{display:inline-block;font:800 clamp(18px,1.8vw,24px)/1 Bricolage,sans-serif;letter-spacing:-.02em;border:3px solid;border-radius:12px;padding:8px 13px 10px;transform:rotate(-4deg);margin-bottom:20px}
+.btn{display:inline-flex;align-items:center;min-height:48px;border:0;border-radius:99px;padding:10px 24px;font-weight:700;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.platte{cursor:pointer;background:none;border:0;padding:0;width:100%;max-width:500px;margin:auto;display:block;border-radius:50%}.platte svg{width:100%;animation:dreh 7s linear infinite}
+@keyframes dreh{to{transform:rotate(1turn)}}
+.fuss{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:clamp(44px,6vw,90px);font-weight:600}
+.mail{font:800 clamp(26px,6.6vw,100px)/1.1 Bricolage,sans-serif;letter-spacing:-.045em;text-decoration-thickness:.06em;text-underline-offset:.12em}
+ul{list-style:none;margin:0;padding:0}
+@media(max-width:1120px){#menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:14px max(4.5vw,18px) 22px;font-size:22px;background:var(--navbg);color:var(--navink)}nav.offen{display:flex}}
+@media(max-width:800px){.zwei{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+:root{--blau:#2046be;--creme:#fff9ed;--hell:#dcecff;--gelb:#ffe269;--dunkel:#0f1f5c;--a:var(--gelb);--b:var(--blau);--zunge:#ff8f70;--navbg:var(--blau);--navink:#fff;--vinyl:#0f1f5c;--rille:#3355c4;--label:var(--gelb);--seil:#fff1d2;--dreh:#c79f62}
+body{margin:0;color-scheme:light;background:var(--creme);color:var(--blau);font:500 18px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+:focus-visible{outline:4px solid var(--gelb);outline-offset:3px;box-shadow:0 0 0 3px var(--dunkel)}
+h2{font-size:clamp(44px,7.6vw,112px)}h3{font-size:clamp(24px,2.3vw,32px)}
+.btn{background:var(--blau);color:#fff}.hohl{background:none;box-shadow:inset 0 0 0 3px;color:inherit}
+.blau{background:var(--blau);color:#fff}#workshops{--kappe:var(--dunkel)}.hell{background:var(--hell)}.gelb{background:var(--gelb)}
+.oben{background:var(--hell);display:flex;flex-direction:column;height:max(700px,100svh);max-height:1020px;overflow:clip}
+.oben header{width:100%}
+.titel{text-align:center;padding:clamp(4px,1.4vh,18px) max(4.5vw,18px) 0;position:relative;z-index:2}
+h1{font-size:clamp(43px,min(7vw,11.5vh),112px);line-height:.92;min-height:1.84em;display:grid;place-items:center}h1 span{max-width:11.6em}
+.titel .btn{margin-top:20px}
+.stage{position:relative;flex:1;min-height:0}.stage>svg{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-select:none}
+.stage:after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:var(--blau);z-index:0}
+.stage>svg{z-index:1}
+.wer{cursor:pointer}.wer:focus:not(:focus-visible){outline:0}
+.griff{cursor:grab;touch-action:none;pointer-events:stroke}.griff:active{cursor:grabbing}
+text{font-family:Bricolage,sans-serif;font-weight:800;letter-spacing:-.04em;text-anchor:middle}
+.karte{position:absolute;left:0;top:0;z-index:2;background:var(--creme);border:0;border-radius:12px;color:var(--blau);font-weight:800;letter-spacing:-.035em;line-height:.95;text-align:left;padding:0 10px 9px 11px;display:flex;align-items:end;transform-origin:50% 0;box-shadow:0 8px 18px #0f1f5c2b}
+.karte:before{content:"";position:absolute;top:-9px;left:calc(50% - 5px);width:10px;height:25px;border-radius:3px;background:var(--dunkel)}.karte:hover{background:var(--gelb)}
+.ws{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(36px,5vw,84px);align-items:start}.ws h2{font-size:clamp(42px,5.9vw,88px)}.ws .lead{margin:26px 0 34px}.ws svg{width:100%;max-width:520px}
+.chat{display:grid;gap:30px}.chat article{position:relative;border-radius:36px;padding:clamp(22px,2.6vw,36px);width:94%;background:var(--gelb);color:var(--dunkel)}
+.chat article:nth-child(even){justify-self:end;background:var(--hell)}.chat article:nth-child(3){background:var(--creme)}
+.chat article:after{content:"";position:absolute;bottom:-17px;left:42px;width:38px;height:34px;background:inherit;clip-path:polygon(0 0,100% 0,0 100%)}.chat article:nth-child(even):after{left:auto;right:42px;clip-path:polygon(0 0,100% 0,100% 100%)}
+.chat h3{color:var(--blau)}.chat p{margin-top:10px}
+.sup{padding-bottom:0}.sup .zwei{align-items:end}.sup .zwei>div{padding-bottom:clamp(50px,7vw,110px)}.sup h2{font-size:clamp(46px,7.4vw,110px);margin-bottom:22px}
+.gross{font-weight:800;font-size:clamp(38px,6.4vw,96px);letter-spacing:-.045em;line-height:.93;text-wrap:balance;max-width:11em;margin-bottom:clamp(40px,5vw,76px)}
+.zwei h2+.lead{margin-top:22px}.zwei h3{margin:32px 0 10px}
+.wald{align-items:start!important}#kreis{width:100%;touch-action:pan-y}#kreis .blatt{cursor:grab;touch-action:none}#kreis .b text,#kreis .v text{font-size:27px;letter-spacing:-.02em;fill:var(--dunkel);dominant-baseline:central}
+form{margin-top:26px;background:var(--creme);border-radius:30px;padding:clamp(20px,2.4vw,32px)}form label{display:block;font:800 clamp(21px,2vw,27px)/1.1 Bricolage,sans-serif;letter-spacing:-.025em;text-wrap:balance}
+form div{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}input[type=text]{flex:1 1 200px;min-height:52px;border:3px solid var(--blau);border-radius:16px;padding:0 16px;font:600 19px Figtree,sans-serif;color:var(--dunkel);background:#fff}input::placeholder{color:#5a6cae}
+#meldung{min-height:1.5em;margin-top:12px;font-size:16px}form small{font-size:15px;display:block;margin-top:2px}
+.merk{font:800 clamp(27px,3vw,42px)/1.12 Bricolage,sans-serif;letter-spacing:-.04em;margin-top:30px;text-wrap:balance}.merk span{transition:background-size .6s;background:linear-gradient(var(--gelb),var(--gelb)) 0 70%/0 .62em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}.merk.an span{background-size:100% .62em}
+.gast h3{color:var(--gelb);font-size:clamp(32px,4vw,56px);letter-spacing:-.045em;line-height:.95}
+.essays ul{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(30px,4vw,54px)}.essays li{font:700 clamp(21px,2.5vw,36px)/1.08 Bricolage,sans-serif;letter-spacing:-.03em;padding:.55em .8em .65em;border-radius:1.1em 1.1em 1.1em .15em;background:var(--blau);color:#fff}
+.essays li:nth-child(3n+2){background:var(--gelb);color:var(--blau);border-radius:1.1em 1.1em .15em 1.1em}.essays li:nth-child(3n){background:var(--hell);color:var(--blau)}
+.zeug{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:clamp(34px,4.4vw,64px)}.zeug article{background:var(--creme);border-radius:32px;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}.zeug .breit{grid-column:span 2}.zeug h3:first-letter{text-transform:uppercase}
+.zeug article:nth-child(1){background:var(--blau);color:#fff}.zeug article:nth-child(4),.zeug article:nth-child(5){background:var(--hell)}
+.zeug .klein h3{font-size:clamp(19px,1.62vw,26px)}.zeug .klein svg{height:clamp(120px,12vw,170px);width:100%}
+.fuss1{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.stapel{position:relative;width:min(100%,400px);aspect-ratio:1.42;margin:auto;background:none;border:0;padding:0}.stapel span{position:absolute;left:31%;top:7%;width:40%;aspect-ratio:.74;border-radius:16px;background:var(--hell);transform:rotate(-17deg) translateX(-44%);transition:transform .3s cubic-bezier(.3,1.6,.5,1);display:grid;place-items:center;color:var(--blau);font:800 clamp(28px,3.2vw,44px)/.92 Bricolage,sans-serif;letter-spacing:-.045em}.stapel span:nth-child(2){background:#fff;transform:rotate(15deg) translateX(44%)}.stapel span:nth-child(3){background:var(--gelb);transform:rotate(-3deg)}
+.stapel:hover span:nth-child(1){transform:rotate(-24deg) translateX(-60%)}.stapel:hover span:nth-child(2){transform:rotate(22deg) translateX(60%)}.stapel:hover span:nth-child(3){transform:rotate(2deg) translateY(-6%)}
+#skalabild{width:100%}output{font:800 clamp(40px,4.4vw,64px)/.8 Bricolage,sans-serif;letter-spacing:-.05em}
+input[type=range]{margin-top:8px!important;width:100%;height:44px;margin:0;accent-color:var(--blau);cursor:grab;touch-action:pan-y}
+.blase{position:relative;border-radius:44px}.blase img{width:100%;border-radius:inherit;object-fit:cover}.blase:after{content:"";position:absolute;top:calc(100% - 2px);right:64px;width:56px;height:46px;background:#6d6457;clip-path:polygon(0 0,100% 0,100% 100%)}
+.ich{padding-bottom:clamp(60px,7vw,110px)}
+.kontakt{margin-top:clamp(190px,25vw,350px);padding-bottom:26px}.paar{position:absolute;bottom:100%;left:max(4.5vw,18px);display:flex;align-items:end;gap:clamp(18px,3vw,44px)}.paar svg{width:clamp(130px,17vw,236px)}
+dialog{border:0;padding:0;background:none;width:min(660px,92vw);overflow:visible;margin:auto}dialog::backdrop{background:#0f1f5cdd}
+.zieh{position:relative;background:var(--gelb);color:var(--blau);border-radius:44px;padding:clamp(26px,5vw,52px);margin-top:150px}.zieh:after{content:"";position:absolute;top:calc(100% - 2px);left:64px;width:54px;height:46px;background:inherit;clip-path:polygon(0 0,100% 0,0 100%)}
+.zieh h3{font-size:clamp(31px,6vw,58px);letter-spacing:-.045em;line-height:.98;min-height:4em;display:flex;align-items:center}.zieh>svg{position:absolute;right:34px;bottom:calc(100% - 1px);width:140px}
+.zieh div{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+@media(max-width:1080px){nav{gap:14px;font-size:16px}}
+@media(max-width:1000px){.zeug{grid-template-columns:1fr 1fr}}
+@media(max-width:940px){.ws{grid-template-columns:minmax(0,1fr)}.oben{height:660px}}
+@media(max-width:560px){.oben{height:570px}}
+@media(max-width:560px){.zeug .breit{grid-column:1/-1}.zeug{gap:12px}.zeug h3{font-size:19px;hyphens:manual}.zeug .breit h3{font-size:25px}.zeug article{border-radius:24px;padding:18px}}
+
+[hidden]{display:none!important}h1{font-size:clamp(41px,min(6.2vw,10.2vh),100px);letter-spacing:-.038em;line-height:.96}h2{letter-spacing:-.038em;line-height:.97;font-size:clamp(42px,6.4vw,94px)}
+.ws h2{font-size:clamp(40px,5.2vw,78px)}.sup h2{font-size:clamp(44px,5.9vw,88px)}
+.titel .btn{margin-top:14px}.titel p{font-weight:600;font-size:clamp(18px,1.6vw,22px);margin-top:10px}
+.oben{background:var(--obenbg)}.oben{height:max(720px,100svh)}
+.band{padding-block:clamp(76px,9.4vw,150px)}
+.strich{width:min(330px,60%);height:22px;margin-top:16px}
+.wer{outline-offset:-6px}
+.sup{padding-bottom:0}.sup .zwei{grid-template-columns:1fr 1.15fr}#paar{width:100%}.klein-btn{margin-top:26px}
+.raum .in{max-width:900px;text-align:center}.raum h2{font-size:clamp(40px,5.4vw,78px)}.raum .strich{margin-inline:auto}.raum .lead{margin:22px auto 0}
+.raum form{text-align:left;margin:34px auto 0;max-width:780px;scroll-margin-top:20px}.raum form div{margin-top:12px}.raum form #meldung{margin-top:8px}
+.raum form .frage{flex-wrap:nowrap}.frage{display:flex;align-items:center;justify-content:space-between;gap:14px;font:800 clamp(26px,3.3vw,42px)/1.04 Bricolage,sans-serif;letter-spacing:-.035em;min-height:2.1em;text-wrap:balance}.frage button{flex:none;width:50px;height:50px;border-radius:50%;border:0;background:var(--hell);display:grid;place-items:center}.frage button:hover{background:var(--gelb)}
+form label{font:600 18px/1.35 Figtree,sans-serif;letter-spacing:0}
+#kreis{max-width:660px;margin:26px auto 0;overflow:visible}#kreis .blatt.an .u{stroke:var(--wahl);stroke-width:7}#kreis .blatt:focus{outline:0}#kreis .blatt:focus-visible .u{stroke:var(--wahl);stroke-width:7}
+#kreis .b text,#kreis .v text{fill:var(--blatttext)}
+.leiste{min-height:52px;margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;font-weight:600}
+.raum .merk{margin-top:26px}
+.raum.voll{position:fixed;inset:0;z-index:30;overflow:auto;padding-block:16px}.raum.voll h2,.raum.voll .strich,.raum.voll .lead{display:none}.raum.voll form{margin-top:0}.raum.voll #kreis{max-width:min(660px,62svh)}
+.weg{--p:max(4.5vw,18px);width:calc(100% + 2*var(--p));margin-inline:calc(-1*var(--p));height:clamp(300px,41.5vw,1000px);margin-top:clamp(20px,3vw,50px)}.unter{padding-bottom:0;overflow:clip}
+.unter .zwei{align-items:start}.unter .gross{margin:0;font-size:clamp(36px,4.8vw,72px);line-height:.98;letter-spacing:-.038em}
+.hoeren{display:grid;grid-template-columns:.8fr 1fr;gap:10px;align-items:end}.hoeren>svg{width:100%}.hoeren .platte svg{animation-play-state:paused}.hoeren .platte.an svg{animation-play-state:running}
+.arm{position:absolute;right:-4%;top:-6%;width:34%;transform:rotate(-24deg);transform-origin:78% 12%;transition:transform .7s cubic-bezier(.3,1.3,.5,1);pointer-events:none}.an+.arm{transform:rotate(9deg)}.dreher{position:relative}.dreher p{text-align:center;font-weight:700;margin-top:18px}
+.essays .in{display:grid;grid-template-columns:1fr minmax(180px,.36fr);gap:clamp(24px,5vw,80px);align-items:end}.essays .in>svg{width:100%}.essays ul{gap:16px}
+.packen{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:end}.packen .btn{margin:28px 10px 0 0}#tasche{background:none;border:0;padding:0;width:min(100%,330px);margin:auto}#tasche svg{width:100%}#tasche:hover .sack{transform:rotate(-3deg)}.sack{transition:transform .25s;transform-origin:50% 0;transform-box:fill-box}
+.zeug article{position:relative;transition:background .3s}.zeug article.zu{background:none!important;box-shadow:inset 0 0 0 3px var(--blau);color:var(--blau)!important;cursor:pointer}.zeug article.zu .ding{visibility:hidden}.zeug article.zu small{visibility:hidden}
+.zeug small,.ware small{font-size:16px;display:block;margin-top:6px}.zeug .klein svg{height:clamp(120px,12vw,160px)}
+.zeug .stapel{background:none;width:min(100%,330px);aspect-ratio:auto;display:block;height:auto}.zeug .stapel svg{width:100%;height:clamp(170px,17vw,230px)}
+.ware{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(34px,4.4vw,60px)}.ware article{background:var(--hell);border-radius:32px;padding:clamp(20px,2.4vw,34px)}.ware svg{width:100%;height:clamp(150px,18vw,250px);margin-bottom:22px}.ladenkopf{display:flex;justify-content:space-between;align-items:end;gap:30px}.ladenkopf svg{width:clamp(150px,24vw,330px);flex:none}
+.offen{border-bottom:2px dashed}
+.ich{overflow:clip}.randseil{position:absolute;right:0;top:6px;width:min(46vw,560px);height:120px}
+.kontakt{margin-top:clamp(170px,24vw,330px)}.enden{position:absolute;bottom:calc(100% - 8px);left:50%;transform:translateX(-50%);width:min(1000px,94vw)}
+.zieh>svg{width:150px}
+@media(max-width:1120px){.oben{height:700px}}@media(max-width:560px){.oben{height:600px}h1{font-size:41px}}
+@media(max-width:560px){.randseil{top:0;height:70px}.ware h3{font-size:20px}.ware article{border-radius:24px;padding:18px}.ware{gap:12px}.packen .btn{margin-top:14px}#tasche{max-width:250px}}
+@media(max-width:370px){.zeug article,.ware article{padding:12px}.zeug small,.ware small{font-size:14px}.zeug h3,.zeug .klein h3{font-size:17px}.zeug .breit h3{font-size:20px}.ware h3{font-size:17px}}
+@media(max-width:800px){.sup .zwei,.essays .in,.packen{grid-template-columns:minmax(0,1fr)}.essays .in>svg{width:190px;margin:auto}.ware{grid-template-columns:1fr 1fr}.ware article:last-child{grid-column:1/-1}}
+
+.tv small{display:block;font:700 15px/1.35 Figtree,sans-serif;letter-spacing:0;width:fit-content;max-width:100%;border:2px dashed;border-radius:10px;padding:4px 11px;margin-bottom:9px}.tv i,.tv{font-style:normal}.tv i,li i{font-style:italic}
+p.tv{margin-top:22px}.set .tv{margin-top:14px}.set .tv small{margin:0}h2.tv small,.mitte small,.merk small{margin-inline:auto;margin-bottom:12px}.mitte{max-width:33em;margin-inline:auto!important}
+.chat article.leer{background:none!important;color:#fff;box-shadow:inset 0 0 0 3px #86a8f5}.chat article.leer:after{display:none}.chat p{font-size:17px}
+.frage .tv small{font-size:14px}.sup .stempel{font-size:clamp(17px,1.5vw,21px)}.sup h2{font-size:clamp(40px,5vw,74px)}
+.unter .gross{font-size:clamp(32px,3.9vw,58px)}
+.hoeren{grid-template-columns:.52fr 1fr;gap:clamp(14px,2.4vw,40px)}
+.set{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,80px);align-items:center;background:var(--hell);border-radius:44px;padding:clamp(24px,4.5vw,64px);margin-top:clamp(30px,4vw,56px)}.set svg{width:100%;max-height:360px}.set h3{font-size:clamp(30px,3.8vw,54px);letter-spacing:-.035em}
+.unt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,84px);margin-top:clamp(20px,2.6vw,40px);align-items:start}.unter .unt .gross{font-size:clamp(25px,2.7vw,40px);line-height:1.08;letter-spacing:-.03em}.weg{height:clamp(330px,49.3vw,1100px)}
+.ich{background:var(--gelb);padding-bottom:0!important}.ich .zwei{grid-template-columns:1fr 1.12fr;align-items:end}.ich .zwei>div{align-self:center;padding-bottom:clamp(60px,8vw,130px)}.valentin{display:block;width:100%;height:auto;margin:0}
+@media(max-width:800px){.unt,.ich .zwei{grid-template-columns:minmax(0,1fr)}.ich .zwei>div{padding-bottom:0}.ich .valentin{width:calc(100% + 24px);max-width:none;margin-inline:-12px}}
+@media(min-width:941px){.ws{grid-template-columns:.62fr 1.38fr!important}.ws h2{font-size:clamp(40px,4.3vw,64px)}}
+.chat{gap:44px}.chat .mit{display:grid;grid-template-columns:1fr clamp(150px,15.5vw,230px);gap:clamp(18px,2.6vw,40px);align-items:end;width:100%}.chat .mit svg{width:100%;max-width:none;height:auto}.chat .mit:nth-child(even){grid-template-columns:clamp(150px,15.5vw,230px) 1fr}.chat .mit:nth-child(even) svg{order:-1}
+.chat .mit:first-child{grid-template-columns:1fr clamp(170px,22vw,310px)}.chat .mit:first-child svg{align-self:center}.chat .mit:nth-child(2) svg{margin-top:calc(-1*clamp(40px,5vw,72px))}.chat .mit:nth-child(3) svg{margin-top:calc(-1*clamp(50px,6vw,90px));max-height:330px}
+.blattbild{width:min(100%,520px);margin:0 auto 40px}#tasche{max-width:300px}.guck{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}#tasche:hover .guck{transform:translateY(-16px)}#tasche:hover .sack{transform:none}
+.set svg{max-height:440px!important}
+@media(max-width:700px){.chat .mit,.chat .mit:first-child,.chat .mit:nth-child(even){grid-template-columns:minmax(0,1fr)}.chat .mit svg,.chat .mit:nth-child(even) svg{order:-1;height:230px;max-height:none;margin-top:0!important}.chat .mit:nth-child(3) svg{margin-top:-50px!important;height:260px}.chat .mit:first-child svg{height:280px}.set svg{max-height:270px!important}}
+@media(min-width:941px){.ws>div:first-child{position:sticky;top:44px}}
+@media(max-width:700px){.set{grid-template-columns:minmax(0,1fr);border-radius:28px}.set svg{max-height:210px}}
+.kontakt{margin-top:clamp(190px,37vw,420px)}
+.uz{font-size:clamp(22px,2.3vw,34px)!important;letter-spacing:-.02em;margin-top:14px}.uz i{font-style:italic}.laden .set{margin-top:0}
+.oben45{background:var(--obenbg)}.einstieg{width:min(1320px,100% - 2*max(4.5vw,18px));margin-inline:auto;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,70px);align-items:center;padding-block:clamp(30px,5vw,80px) clamp(50px,7vw,110px)}.einstieg h1{font-size:clamp(40px,5.3vw,84px);text-align:left;text-wrap:balance}.einstieg .gr{font-weight:700;font-size:clamp(18px,1.6vw,23px);margin-top:20px}.einstieg .lead{margin-top:14px;max-width:34em}.einstieg .btn{margin-top:24px}.motiv{width:100%;height:auto;display:block}
+.slot{border-left:7px solid var(--gelb);background:#fff;color:var(--dunkel);border-radius:0 18px 18px 0;padding:16px 20px;margin-top:22px;max-width:640px}.slot b{color:var(--blau)}.slot p{margin:4px 0 0!important;font-size:17px}.slot small{display:block;font-size:14px;margin-top:6px;color:var(--blau)}
+.slogan{margin-bottom:44px}.slogan .slot{margin-top:0}.chat .btn{margin-top:20px}.chat .mit .motiv{height:auto;max-height:none}.chat .mit:first-child{grid-template-columns:1fr clamp(190px,24vw,340px)!important}.chat .mit:first-child{align-items:center}
+.inputs{margin-top:clamp(44px,5vw,70px);display:grid;gap:14px}.inputs h3{font-size:clamp(24px,2.4vw,34px)}details{box-shadow:inset 0 0 0 3px #86a8f5;border-radius:24px;padding:18px 24px}summary{font:700 clamp(19px,1.7vw,24px)/1.2 Bricolage,sans-serif;cursor:pointer}details p{margin-top:12px;max-width:48em}
+.detail .lead{max-width:46em;margin-top:22px}.schritte{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(34px,4.4vw,60px)}.schritte article{background:var(--hell);border-radius:32px;padding:clamp(20px,2.2vw,32px)}.schritte svg{width:100%;height:clamp(130px,14vw,200px);margin-bottom:22px}.schritte .tv{margin-top:14px;font-size:17px}.zuzweit{margin-top:clamp(34px,4.4vw,60px);max-width:50em}.zuzweit .btn{margin-top:24px}
+.ab{font-size:clamp(26px,2.9vw,44px)!important;letter-spacing:-.03em}.sup .stempel{margin-top:30px}.sup .ab{margin-top:18px}.sup{padding-bottom:clamp(40px,5vw,80px)!important}.fach{padding-top:0!important}.fach .zwei{grid-template-columns:.8fr 1fr;align-items:center}.fach .btn{margin-top:24px}.fach .motiv{max-width:420px;margin:auto}
+.unter .unt+.unt{margin-top:clamp(40px,5vw,72px)}.unter .unt .lead{margin-top:0}.unter .ab+.lead{margin-top:14px!important}.unter .unt .btn{margin-top:20px}.unter .slot{margin-top:0}
+.probier{margin-bottom:clamp(34px,4.4vw,60px);max-width:46em}.probier .tv{font-size:clamp(20px,2vw,28px);line-height:1.35}
+.drei{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin-top:28px}.drei .btn{margin-top:20px}.drei p{margin-top:10px}.drei .lead{margin-top:0}.links{display:flex;flex-wrap:wrap;gap:8px 20px}
+.zeug article:nth-child(4),.zeug article:nth-child(5){background:var(--creme)}
+@media(max-width:800px){.einstieg,.schritte,.drei,.fach .zwei{grid-template-columns:minmax(0,1fr)}.fach .motiv{max-width:260px}.slot{padding:14px 16px}}
+@media(max-width:700px){.chat .mit:first-child{grid-template-columns:minmax(0,1fr)!important}.chat .mit .motiv{width:min(230px,80%)!important;margin:0 auto;height:auto!important}}
+body,.t-creme{--mittel:#86a8f5;--f1:#2046be;--f2:#ffe269;--f3:#dcecff;--haut:#fff9ed;--haut2:#fff9ed;--tinte:#2046be;--papier:#fff9ed;--kontur:#0f1f5c;--nase:#2046be;--stuhl:#2046be;--tasche:#ffe269;--taschentext:#2046be;--vinyl:#0f1f5c;--rille:#4a6be0;--laub:#2046be;--stamm:#0f1f5c;--seil:#fff1d2;--dreh:#c79f62;--dl:#0f1f5c;--strich:#fff9ed;--f3k:#b4ccff;--stiel:#c79f62}
+.t-hell{--mittel:#86a8f5;--f1:#2046be;--f2:#ffe269;--f3:#ffffff;--haut:#fff9ed;--haut2:#fff9ed;--tinte:#2046be;--papier:#fff9ed;--kontur:#0f1f5c;--nase:#2046be;--stuhl:#2046be;--tasche:#ffe269;--taschentext:#2046be;--vinyl:#0f1f5c;--rille:#4a6be0;--laub:#2046be;--stamm:#0f1f5c;--seil:#fff1d2;--dreh:#c79f62;--dl:#0f1f5c;--strich:#fff9ed;--f3k:#b4ccff;--stiel:#c79f62}
+.t-gelb{--mittel:#86a8f5;--f1:#2046be;--f2:#fff9ed;--f3:#dcecff;--haut:#fff9ed;--haut2:#fff9ed;--tinte:#2046be;--papier:#fff9ed;--kontur:#0f1f5c;--nase:#2046be;--stuhl:#2046be;--tasche:#fff9ed;--taschentext:#2046be;--vinyl:#0f1f5c;--rille:#4a6be0;--laub:#2046be;--stamm:#0f1f5c;--seil:#fff1d2;--dreh:#c79f62;--dl:#0f1f5c;--strich:#fff9ed;--f3k:#b4ccff;--stiel:#c79f62}
+.t-blau{--mittel:#86a8f5;--f1:#86a8f5;--f2:#ffe269;--f3:#dcecff;--haut:#fff9ed;--haut2:#fff9ed;--tinte:#2046be;--papier:#fff9ed;--kontur:#0f1f5c;--nase:#2046be;--stuhl:#ffe269;--tasche:#ffe269;--taschentext:#2046be;--vinyl:#0f1f5c;--rille:#4a6be0;--laub:#86a8f5;--stamm:#0f1f5c;--seil:#fff1d2;--dreh:#c79f62;--dl:#0f1f5c;--strich:#fff9ed;--f3k:#dcecff;--stiel:#c79f62}
+body{--schild:var(--creme);--boden:var(--blau);--wahl:#fff;--blatttext:var(--dunkel);--vor:#dcecff;--obenbg:var(--hell)}
+.chat .mit:nth-child(2) svg{margin-top:0!important}
+</style></head><body>
+<div class="oben t-hell"><header id="start"><a class="logo" href="#start">coachery.</a><button id="menu" aria-expanded="false" aria-controls="nav">Menü</button><nav id="nav"><a href="#workshops">Workshops</a><a href="#supervision">Supervision</a><a href="#unterwegs">Unterwegs</a><a href="#gast">Zu Gast</a><a href="#lesestoff">Lesestoff</a><a href="#laedeli">Lädeli</a><a href="#ich">Über mich</a><a href="#kontakt">Kontakt</a></nav></header>
+<div class="titel"><h1 aria-live="polite"><span id="satz">Wo sagst du Ja, obwohl in dir ein Nein steht?</span></h1><p>Für Fachpersonen und Teams in der Sozialen Arbeit</p><a class="btn" href="#workshops">Zu den Workshops</a></div>
+<div class="stage"><svg id="buehne" role="group" aria-label="Zwei Menschen, Ja und Nein, halten ein Seil"></svg><button class="karte" id="haenge" data-zieh>Frage ziehen</button></div></div>
+<main>
+<section class="band blau t-blau" id="workshops"><div class="in ws"><div><h2>Workshops &amp; Inputs</h2><p class="lead">Ich begegne dir professionell auf Augenhöhe, und wir reflektieren gemeinsam, welche fachlichen Perspektiven für die Situation sinnvoll erscheinen.</p></div>
+<div class="chat"><article class="mit t-gelb"><div><h3>Selbstfürsorgliche Grenzen setzen</h3><p><b>im Kontext von mehrdimensionalen Problemstellungen</b></p><p>Wenn unterschiedliche Bedürfnisse, hohe Erwartungen und komplexe Lebenslagen aufeinandertreffen, können die eigenen Grenzen im Berufsalltag aus dem Blick geraten. Dieser Workshop unterstützt Ihr Team dabei, innezuhalten, den eigenen Raum wahrzunehmen, klare Grenzen zu setzen und dabei in Beziehung zu bleiben sowie Verantwortung zu klären. Mit drei einfachen Tools erkunden Sie, wie Sie bewusst wählen, bei sich bleiben und Ihrem Gegenüber zugewandt begegnen können. Durch Selbsterfahrung und die Arbeit an eigenen beruflichen Situationen entstehen konkrete Impulse für einen selbstfürsorglichen Umgang mit Nähe und Distanz.</p><p>Für Fachpersonen, Führungspersonen und Teams, die professionell mit Menschen arbeiten – etwa in Sozialer Arbeit, Schule, Beratung, Pflege oder Polizei. Dauer &amp; Kosten nach Absprache.</p><p>Workshop kurz (60 Min.) · intensiv (3 Std.) · Input nach Absprache</p></div><svg data-bild="teller" data-pass aria-hidden="true"></svg></article>
+<article class="mit t-hell"><div><h3>Stressbewältigung und Burnout-Prävention</h3><p>Ihr Team erkundet, wie es Belastungssignale frühzeitig wahrnehmen, persönliche und gemeinsame Ressourcen stärken und Selbstfürsorge im Arbeitsalltag verankern kann. Ein Input mit kurzen Übungen für Fachpersonen und Teams, Dauer &amp; Kosten nach Absprache.</p></div><svg data-bild="rucksack" data-pass aria-hidden="true"></svg></article>
+<article class="mit t-creme"><div><h3>Fragen in der Sozialen Arbeit</h3><p>Dieser Input lädt dazu ein, die Freude des Fragens in die professionelle Beziehungsgestaltung einfliessen zu lassen und eine offene, neugierige Haltung zu leben, die Raum für eigene Antworten schafft. Für Fachpersonen, Führungspersonen und Teams, die professionell mit Menschen arbeiten – etwa in Sozialer Arbeit, Schule, Beratung, Pflege oder Polizei. Dauer &amp; Kosten nach Absprache.</p></div><svg data-bild="fragezeichen" data-pass aria-hidden="true"></svg></article>
+<article><h3>Umgang mit Scham</h3><p>Wie kann ich als junger Mensch lernen, mit Scham umzugehen? Ein Workshop für Jugendliche in Klassen und Gruppen – und für Teams aus Schulen, Heimen und Institutionen, die junge Menschen begleiten. Dauer &amp; Kosten nach Absprache.</p></article>
+<article class="leer"><div class="tv "><small>Weiterer Workshop: Titel und Praxisbeispiel, 2 Sätze</small><i>(Professionell handlungsfähig bleiben. Eine Familie braucht Unterstützung, die Schule drängt und der Auftrag ist unklar. Am Beispiel klären wir, wer wofür Verantwortung trägt und was als Nächstes möglich ist.)</i></div></article>
+<article class="leer"><div class="tv "><small>Weiterer Workshop: Titel und Übung, 2 Sätze</small><i>(Beziehung gestalten • Die Kunst des Zuhörens. Wir spielen ein schwieriges Gespräch zweimal durch. Was verändert sich, wenn ich mit meinem ersten Ratschlag warte und noch einmal nachfrage?)</i></div></article></div></div></section>
+<section class="band sup" id="supervision"><div class="in zwei"><div><span class="stempel">Ab Herbst 2027 · geplantes Angebot</span><h2>Systemische Supervision</h2><p>Für Führungspersonen und Teams, die professionell mit Menschen arbeiten – etwa in Sozialer Arbeit, Schule, Beratung, Pflege oder Polizei. Wir schauen auf Fälle, Rollen, Teamentwicklung und Zusammenarbeit, damit neue Perspektiven entstehen, Reflexion stattfinden kann und ihr handlungsfähig und gesund bleibt.</p><button class="btn klein-btn" id="seite" aria-pressed="false">Perspektive wechseln</button></div><svg id="paar" viewBox="-10 0 880 482" role="img" aria-label="Eine Figur hat sich in ein Seil verwickelt, eine zweite hilft beim Entwirren"></svg></div></section>
+<section class="band hell raum t-hell" id="raum"><div class="in"><svg class="blattbild" data-bild="blattbild" data-pass aria-hidden="true"></svg><h2 class="tv "><small>Titel der Übung</small><i>(Mein Raum im Wald)</i></h2><svg class="strich" data-strich aria-hidden="true"></svg><p class="lead">Wir ergründen die Fähigkeiten, Erfahrungen und Ressourcen, die du mitbringst und die dir in deiner aktuellen Situation nützlich sein können.</p><p class="tv mitte"><small>Anleitung zur Übung, 2 Sätze</small><i>(Du legst mit einem Seil einen Kreis. Für alles, was dir Freude bereitet, dir leichtfällt oder dich ausmacht, legst du ein Blatt hinein.)</i></p>
+<form id="blattform" autocomplete="off" novalidate><div class="frage" style="margin-top:0"><span class="tv"><small id="impulsart">Frage zum Einstieg</small><span id="impuls" aria-live="polite"></span></span><button type="button" id="andere" aria-label="Andere Frage" title="Andere Frage"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11A8 8 0 1 0 18 17M20 4V11H13"/></svg></button></div><label for="wort" style="margin-top:12px">Eine Ressource, Fähigkeit oder was mir leicht fällt</label><div><input type="text" id="wort" maxlength="20" placeholder="Hier ein Wort eintragen" aria-describedby="meldung"><button class="btn" id="legen">Blatt hineinlegen</button></div><p id="meldung" role="status"></p></form>
+<svg id="kreis" viewBox="0 100 680 660" role="group" aria-label="Seilkreis für deine Blätter"></svg>
+<div class="leiste" id="leiste"></div>
+<p class="merk tv"><small>Schlussfrage</small><span><i>(Was fällt dir auf, wenn du das Ganze vor dir siehst?)</i></span></p>
+<div class="leiste"><button class="btn" id="bild">Bild herunterladen</button><button class="btn hohl" id="voll" aria-pressed="false">Gross anzeigen</button><button class="btn hohl" id="leer">Neu beginnen</button></div><p id="bildmeldung" role="status" style="font-size:16px"></p><small>Deine Wörter bleiben nur auf deinem Bildschirm.</small></div></section>
+<section class="band unter" id="unterwegs"><div class="in"><h2>Unterwegs</h2><div class="unt"><p class="gross">Wir sind mit einem Thema unterwegs. Ich gehe mit dir mit – und mit den Dingen, die da sind.</p><p class="lead">Wir nutzen die Bewegung des Körpers, um auch innere Prozesse in Bewegung zu bringen – und den Ausgleich, die Gelassenheit und die Kraft des Waldes. Unterwegs in der Natur begleite ich dich ein Stück auf deinem Weg.</p></div></div><svg class="weg" data-bild="weg" viewBox="0 0 1300 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></section>
+<section class="band blau gast t-blau" id="gast" style="overflow:clip"><div class="in zwei"><div><h2>Zu Gast</h2><p class="tv lead"><small>Einladung, 2 Sätze</small><i>(Lesungen, Gespräche und Schallplatten. Die Idee für «i dä Stubä» ist eine gemütlich eingerichtete Garage mit Teppich, warmem Licht und einem Plattenspieler.)</i></p><p class="tv "><small>Motto des Abends, 1 Zeile</small><i>(Ein Abend, eine Platte, eine Frage.)</i></p><p class="tv "><small>Ablauf des Abends, 3 bis 4 Sätze</small><i>(Zum Auftakt ein kurzer Essay über innere Freundschaft. Dann eine Plattenseite lang Zeit für die Frage «Wie rede ich mit mir, wenn mir etwas misslingt?» Wer mag, erzählt. Zuhören reicht auch.)</i></p></div><div class="hoeren"><svg data-bild="stuhlfigur" viewBox="-4 0 208 306" aria-hidden="true"></svg><div class="dreher"><button class="platte" id="platte" aria-pressed="false" aria-label="Platte auflegen"><svg data-bild="platte" viewBox="-250 -250 500 500" aria-hidden="true"></svg></button><svg class="arm" data-bild="tonarm" viewBox="0 0 160 260" aria-hidden="true"></svg><p id="plattentext">Platte auflegen</p></div></div></div></section>
+<section class="band essays" id="lesestoff"><div class="in"><div><h2>Lesestoff</h2><svg class="strich" data-strich aria-hidden="true"></svg><p class="tv" style="margin-top:26px"><small>Titel deiner Essays</small></p><ul><li><i>(Wann habe ich eigentlich angefangen, mich für mich zu schämen?)</i></li><li><i>(Wie viel Verantwortung für dich gehört eigentlich mir?)</i></li><li><i>(Würde ich mit einem Freund so sprechen, wie ich mit mir spreche?)</i></li><li><i>(Was kostet mich mein Ja?)</i></li><li><i>(Kann ich bei mir bleiben und gleichzeitig bei dir sein?)</i></li><li><i>(Was, wenn ich dich einfach mal verstehen möchte?)</i></li><li><i>(Über die Schwierigkeit, nichts tun zu müssen.)</i></li></ul></div><svg data-bild="stuhlbuecher" viewBox="0 0 200 304" aria-hidden="true"></svg></div></section>
+<section class="band gelb t-gelb" id="laedeli"><div class="in"><div class="packen"><div><h2>Lädeli</h2><h3 class="uz">Zeugs für Coaches</h3><p class="tv lead"><small>Untertitel, 1 Zeile</small><i>(Werkzeuge für Menschen, die mit Menschen arbeiten)</i></p><button class="btn" id="packen">Tasche auspacken</button><button class="btn hohl" id="alles">Alles auf einmal</button><p id="packmeldung" role="status" style="min-height:1.5em;margin-top:14px;font-weight:600"></p></div><button id="tasche" aria-label="Etwas aus der Tasche nehmen"><svg data-bild="taschenbild" data-pass aria-hidden="true"></svg></button></div>
+<div class="zeug"><article class="breit zu t-blau"><button class="stapel ding" data-zieh aria-label="Frage ziehen"><svg data-bild="karten" viewBox="0 0 210 190" aria-hidden="true"></svg></button><div><h3>systemische Fragekarten</h3><small>Tippe auf den Stapel und zieh eine Frage.</small></div></article>
+<article class="breit zu t-creme"><div class="ding"><svg id="skalabild" viewBox="0 0 620 300" aria-hidden="true"></svg><input type="range" id="skala" min="0" max="10" step="1" value="6" aria-label="Skala von 0 bis 10"></div><div class="fuss1"><h3>Skalierungswerkzeuge</h3><output id="wert" for="skala" class="ding">6</output></div></article>
+<article class="klein zu t-creme"><svg class="ding" data-bild="blase" viewBox="0 0 200 160" aria-hidden="true"></svg><div><h3>Fragenset für Coaches</h3><small><a href="#fragenset">Mehr erfahren</a></small></div></article>
+<article class="klein zu t-hell"><svg class="ding" data-bild="material" viewBox="0 0 210 190" aria-hidden="true"></svg><div><h3>Workshop&shy;materialien</h3><small>Beschreibung, 1 bis 2 Sätze</small></div></article>
+<article class="klein zu t-hell"><svg class="ding" data-bild="heft" viewBox="20 6 180 176" aria-hidden="true"></svg><div><h3>Reflexions&shy;hefte</h3><small>Beschreibung, 1 bis 2 Sätze</small></div></article>
+<article class="klein zu t-creme"><svg class="ding" data-bild="publi" viewBox="0 6 200 160" aria-hidden="true"></svg><div><h3>kleine Publikationen mit Fragerei</h3><small>Beschreibung, 1 bis 2 Sätze</small></div></article></div></div></section>
+<section class="band laden" id="fragenset"><div class="in"><article class="set t-hell"><svg data-bild="kartenbild" data-pass aria-hidden="true"></svg><div><h3>Fragenset für Coaches</h3><p class="tv "><small>Beschreibung, 2 bis 3 Sätze</small></p><p class="tv "><small>Inhalt: Anzahl Karten, Themen, Format</small></p><p class="tv "><small>Anwendung: für welche Situation, 1 Satz</small></p><p class="tv "><small>Preis</small></p></div></article></div></section>
+<section class="band ich t-gelb" id="ich"><div class="in zwei"><div><h2 style="font-size:clamp(42px,5.6vw,84px)">Valentin Lerchi</h2><h3 style="margin-top:20px">Sozialarbeiter FH, Fragender, Herzmensch</h3><p class="lead" style="margin-top:18px">Ich setze mich dafür ein, einen Raum zu schaffen, in dem andere Perspektiven eingenommen werden, Begegnung stattfindet und Platz für dich ist – wo Entwicklung möglich wird, Kompetenzen und Ressourcen sichtbar gemacht werden, Selbstwirksamkeit trainiert und Eigenverantwortung übernommen wird. Ein Ort, an dem zugehört und genau hingeschaut wird, an dem Konfrontation möglich ist und Humor gelebt wird und der Vertrauen, Zuversicht und Herzlichkeit vermittelt.</p></div><img class="valentin" src="bilder/valentin-raster.webp" width="1584" height="1568" alt="Valentin Lerchi lacht, als blauer Siebdruck auf Gelb"></div></section>
+</main>
+<footer class="band blau kontakt" id="kontakt"><svg class="enden" id="enden" viewBox="0 0 1000 400" aria-hidden="true"></svg><div class="in"><h3 style="font-size:clamp(28px,3.4vw,48px)">Lernen wir uns kennen</h3><p class="lead" style="margin-top:12px">Wir schauen gemeinsam, ob eine Wegbegleitung stimmig ist. Unverbindlich und kostenlos.</p><p class="tv "><small>Leitsatz, 1 Zeile</small><i>(Bei sich bleiben und in Beziehung sein.)</i></p><a class="mail" style="display:inline-block;margin-top:18px" href="mailto:kontakt@idechraft.ch">kontakt@idechraft.ch</a><div class="fuss"><span>Valentin Lerchi / Winterthur</span><a href="#start">Nach oben</a></div></div></footer>
+<dialog aria-label="Frage ziehen"><div class="zieh"><svg class="t-blau" data-bild="ratlos" viewBox="60 20 290 462" aria-hidden="true"></svg><h3 id="frage" aria-live="polite"></h3><div><button class="btn" data-zieh>Nächste Frage</button><button class="btn hohl" id="zu">Schliessen</button></div></div></dialog>
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const menu=o=>{$('#nav').classList.toggle('offen',o);$('#menu').setAttribute('aria-expanded',o);$('#menu').textContent=o?'Schliessen':'Menü'};
+$('#menu').onclick=()=>menu(!$('#nav').classList.contains('offen'));$('#nav').onclick=()=>menu(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,NS='http://www.w3.org/2000/svg';
+const teil=(z,o)=>{const p=document.createElementNS(NS,'path');p.setAttribute('fill','none');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');for(const k in o)p.setAttribute(k,o[k]);z.append(p);return p};
+const strich=(x,y,t,w)=>{const c=Math.cos(t+1.02)*w*.44,q=Math.sin(t+1.02)*w*.44;return`M${(x-c).toFixed(1)} ${(y-q).toFixed(1)}L${(x+c).toFixed(1)} ${(y+q).toFixed(1)}`};
+// Zeichnet ein gedrehtes Seil durch eine Punktliste
+const seilbild=(z,w)=>{const rand=teil(z,{stroke:'var(--dreh)','stroke-width':w+3}),a=teil(z,{stroke:'var(--seil)','stroke-width':w}),b=teil(z,{stroke:'var(--dreh)','stroke-width':w*.13});
+ return(p,zu)=>{let d=`M${p[0].x.toFixed(1)} ${p[0].y.toFixed(1)}`;for(let i=1;i<p.length-1;i++)d+=`Q${p[i].x.toFixed(1)} ${p[i].y.toFixed(1)} ${((p[i].x+p[i+1].x)/2).toFixed(1)} ${((p[i].y+p[i+1].y)/2).toFixed(1)}`;const l=p[p.length-1];d+=`L${l.x.toFixed(1)} ${l.y.toFixed(1)}`;
+ let k='',rest=w*.6;const s=w*.62;for(let i=1;i<p.length;i++){const x=p[i-1].x,y=p[i-1].y,dx=p[i].x-x,dy=p[i].y-y,L=Math.hypot(dx,dy)||1,t=Math.atan2(dy,dx);while(rest<L){k+=strich(x+dx*rest/L,y+dy*rest/L,t,w);rest+=s}rest-=L}
+ rand.setAttribute('d',d);a.setAttribute('d',d);b.setAttribute('d',k);return d}};
+$$('[data-seil]').forEach(g=>{const m=teil(g,{d:g.dataset.seil}),L=m.getTotalLength(),n=Math.max(3,Math.ceil(L/7)),p=[];for(let i=0;i<=n;i++)p.push(m.getPointAtLength(L*i/n));m.remove();seilbild(g,+g.dataset.w||22)(p)});
+// Bewegliches Seil (Verlet)
+class Seil{constructor(n,a,b,len){this.p=Array.from({length:n},(_,i)=>{const t=i/(n-1),x=a.x+(b.x-a.x)*t,y=a.y+(b.y-a.y)*t;return{x,y,u:x,v:y}});this.s=len/(n-1);this.a=a;this.b=b;this.boden=1e9;this.gr=.55}
+ schritt(){const p=this.p,n=p.length,g=this.g;let e=0;for(const q of p){const vx=(q.x-q.u)*.975,vy=(q.y-q.v)*.975;q.u=q.x;q.v=q.y;q.x+=vx;q.y+=vy+this.gr;}
+ for(let k=0;k<26;k++){p[0].x=this.a.x;p[0].y=this.a.y;p[n-1].x=this.b.x;p[n-1].y=this.b.y;if(g){p[g.i].x=g.x;p[g.i].y=g.y}
+ for(let i=1;i<n;i++){const o=p[i-1],q=p[i],dx=q.x-o.x,dy=q.y-o.y,l=Math.hypot(dx,dy)||1;if(l<=this.s)continue;const f=(l-this.s)/l/2;o.x+=dx*f;o.y+=dy*f;q.x-=dx*f;q.y-=dy*f}}
+ p[0].x=this.a.x;p[0].y=this.a.y;p[n-1].x=this.b.x;p[n-1].y=this.b.y;for(const q of p){if(q.y>this.boden){q.y=this.boden;q.u=q.x-(q.x-q.u)*.6}e+=Math.abs(q.x-q.u)+Math.abs(q.y-q.v)}return e}}
+const laeufer=tick=>{let an=0,still=0;const lauf=()=>{still=tick()?still+1:0;if(still<25)requestAnimationFrame(lauf);else an=0};return()=>{still=0;if(!an){an=1;requestAnimationFrame(lauf)}}};
+
+// Coachery-Welt: Figuren und Gegenstände. stil = frech, linie oder druck
+const welt=stil=>{const KS=stil==='siebklecks',KL=stil==='klecks'||KS,FS=stil==='siebfrech',KO=stil==='korn'||FS,F=true,L=false,D=false,V=c=>`var(--${c})`,z=n=>+n.toFixed(1);
+// Grundformen: Fläche, runder Stab, Detailstrich
+const form=(d,c='f1',lw=6)=>KL?(KS&&lw>5?`<path d="${d}" fill="var(--versatz)" transform="translate(7 6)"/>`:'')+`<path d="${d}" fill="${V(c)}"/>`:KO?`<path d="${d}" fill="${V(c)}" transform="translate(4 4)"/><path d="${d}" fill="none" stroke="var(--dunkel)" stroke-width="${lw*.7}" stroke-linejoin="round"/>`:F?`<path d="${d}" fill="${V(c)}" stroke="var(--dunkel)" stroke-width="${lw*.78}" stroke-linejoin="round"/>`:L?`<path d="${d}" fill="${c==='f2'?V('f2'):c==='dunkel'?V('tinte'):V('papier')}" stroke="var(--tinte)" stroke-width="${lw*.8}" stroke-linejoin="round"/>`:`<path d="${d}" fill="${V(c)}"/><path d="${d}" transform="translate(5 -4)" fill="none" stroke="var(--kontur)" stroke-width="2.6" stroke-linejoin="round"/>`;
+const zug=(d,w=6,c)=>`<path d="${d}" fill="none" stroke="${c?V(c):L?V('tinte'):V('kontur')}" stroke-width="${L?w*.8:w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const rohr=(d,w,c='f1')=>KL?zug(d,w+3,c):D?zug(d,w+3,c):zug(d,F?w+9:(w+8)/.8,F?'dunkel':'tinte')+zug(d,L?(w-1)/.8:w,L&&c!=='f2'?'papier':c);
+const kreis=(x,y,a,b=a)=>`M${z(x-a)} ${z(y)}A${a} ${b} 0 1 1 ${z(x+a)} ${z(y)}A${a} ${b} 0 1 1 ${z(x-a)} ${z(y)}Z`;
+const bei=(x,y,s,t,dreh=0,um)=>`<g transform="translate(${x} ${y}) rotate(${dreh}) scale(${um?-s:s} ${s})">${t}</g>`;
+// Gedrehtes Seil durch Punkte [x,y,...]; stk teilt es, damit es sich selbst überkreuzt
+const kurve=(q,n=12)=>{const p=[];for(let i=0;i<q.length;i+=2)p.push([q[i],q[i+1]]);const o=[];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],d=p[i+2]||c;for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t;o.push([0,1].map(j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t2+(3*b[j]-a[j]-3*c[j]+d[j])*t3)))}}o.push(p[p.length-1]);return o};
+const seil=(q,w=16,stk=1,fertig)=>{const p=fertig?q:kurve(q),m=Math.ceil((p.length-1)/stk);let s='',rest=w*.6;for(let a=0;a<p.length-1;a+=m){const e=Math.min(p.length,a+m+2),c=p.slice(a,e),d='M'+c.map(v=>z(v[0])+' '+z(v[1])).join('L');let k='';for(let i=1;i<Math.min(c.length,m+1);i++){const[x,y]=c[i-1],dx=c[i][0]-x,dy=c[i][1]-y,l=Math.hypot(dx,dy)||1,t=Math.atan2(dy,dx)+1.02;while(rest<l){const X=x+dx*rest/l,Y=y+dy*rest/l,u=Math.cos(t)*w*.42,v=Math.sin(t)*w*.42;k+=`M${z(X-u)} ${z(Y-v)}L${z(X+u)} ${z(Y+v)}`;rest+=w*.62}rest-=l}
+ const cap=stk>1?'butt':'round';s+=`<g fill="none" stroke-linejoin="round" stroke-linecap="${cap}"><path d="${d}" stroke="var(--dreh)" stroke-width="${w+(F?7:4)}"/><path d="${d}" stroke="var(--seil)" stroke-width="${w}"/><path d="${k}" stroke="var(--dreh)" stroke-width="${z(w*.14)}" stroke-linecap="round"/></g>`}return s};
+
+// ---- Menschen ----
+const LEUTE={ja:{haar:'locken',top:'f2',hose:'f1',haut:D?'mittel':'haut'},nein:{haar:'muetze',top:'f1',hose:'dunkel',haut:D?'f2':'haut'},carl:{haar:'bart',top:'f3',hose:'f1',haut:D?'mittel':'haut'},mia:{haar:'lang',top:'f2',hose:'dunkel',haut:D?'f3':'haut'}};
+const POSE={
+guckt:{h:[204,88,5],n:[200,152],b:[200,298],al:[112,214,112,262],ar:[288,214,288,262],bl:[170,384,170,466,-1],br:[230,384,230,466,1],m:'freut'},
+hoch:{h:[204,108,4],n:[200,170],b:[200,304],al:[66,140,92,6],ar:[334,140,308,6],bl:[142,394,136,466,-1],br:[258,394,264,466,1],m:'nachdenklich',ha:'f',hb:'f'},
+beladen:{h:[208,94,7],n:[200,158],b:[196,302],al:[92,250,146,306],ar:[308,250,262,306],bl:[140,396,146,466,-1],br:[256,396,250,466,1],m:'nachdenklich'},
+liegt:{h:[200,88,-6],n:[200,154],b:[200,298],al:[84,150,164,64],ar:[316,150,236,64],bl:[176,384,224,462,1],br:[226,384,170,466,-1],m:'ruhig'},
+traegt:{h:[210,88,8],n:[200,154],b:[200,298],al:[100,250,26,300],ar:[300,250,376,270],bl:[140,398,136,466,-1],br:[260,398,266,466,1],m:'klar'},
+traegts:{h:[216,86,4],n:[206,152],b:[192,298],al:[176,296,372,250],ar:[296,258,392,212],bl:[152,376,92,452,1],br:[254,366,262,466,1],m:'offen'},
+gefesselt:{h:[206,90,-9],n:[200,154],b:[196,298],al:[104,240,128,316],ar:[278,238,352,196],bl:[186,390,160,466,-1],br:[206,390,224,466,1],m:'oh'},
+seilrechts:{h:[210,86,5],n:[200,150],b:[196,298],al:[118,240,112,312],ar:[296,250,396,200],bl:[164,384,150,466,-1],br:[232,384,250,466,1],m:'zweifel',ha:'o'},
+seillinks:{h:[208,88,-3],n:[212,154],b:[222,298],al:[112,256,4,200],ar:[322,250,232,214],bl:[190,384,172,466,-1],br:[256,384,276,466,1],m:'klar',hb:'o',wb:3.35},
+jubel:{h:[200,84,-4],n:[200,150],b:[200,298],al:[112,232,62,214],ar:[288,232,338,214],bl:[168,384,154,466,-1],br:[232,384,246,466,1],m:'offen',ha:'o',hb:'o'},
+ratlos:{h:[206,90,7],n:[200,154],b:[200,298],al:[114,226,108,312],ar:[322,170,254,132],bl:[172,384,172,466,-1],br:[230,384,234,466,1],m:'nachdenklich',ha:'o',hb:'f'},
+ruhe:{h:[200,88,0],n:[200,154],b:[200,298],al:[112,238,172,272],ar:[288,238,228,272],bl:[168,384,154,466,-1],br:[232,384,246,466,1],m:'ruhig'},
+zeigen:{h:[226,92,10],n:[206,156],b:[178,298],al:[150,256,262,292],ar:[278,238,352,196],bl:[144,384,120,466,1],br:[212,380,228,466,1],m:'nachdenklich',hb:'f'},
+denken:{h:[222,94,12],n:[204,158],b:[180,298],al:[122,262,214,250],ar:[290,262,212,146],bl:[150,384,132,466,1],br:[214,384,232,466,1],m:'klar',ha:'f',hb:'f'},
+gehen:{h:[218,84,4],n:[208,150],b:[196,298],al:[128,232,120,312],ar:[290,240,322,186],bl:[158,372,84,440,1],br:[258,366,276,466,1],m:'offen',hb:'o'},
+reichen:{h:[232,92,8],n:[210,156],b:[184,298],al:[128,226,104,302],ar:[292,250,372,214],bl:[150,384,124,466,1],br:[222,384,246,466,1],m:'offen',hb:'f'},
+stolpern:{h:[306,150,30],n:[256,196],b:[162,290],al:[196,130,152,92],ar:[330,250,378,214],bl:[84,300,26,348,0],br:[206,374,176,466,1],m:'oh',ha:'o',hb:'o'},
+hocken:{h:[200,86,5],n:[200,152],b:[200,298],al:[116,236,160,300],ar:[284,236,240,300],bl:[166,330,164,402,-1],br:[234,330,236,402,1],m:'ruhig'},
+sitzen:{h:[200,88,-4],n:[200,154],b:[200,300],al:[112,222,162,208],ar:[288,222,238,208],bl:[104,328,96,466,-1],br:[296,328,304,466,1],m:'ruhig'}};
+if(FS){Object.assign(POSE.seilrechts,{h:[210,84,9],al:[108,206,72,112]});Object.assign(POSE.jubel,{h:[203,84,-7],al:[104,216,56,146],ar:[296,220,340,158]});Object.assign(POSE.gehen,{h:[220,84,7],ar:[292,224,330,146]});LEUTE.mia.top='f3';LEUTE.carl.top='f1';LEUTE.carl.hose='dunkel'}
+const HAAR={
+locken:c=>form('M-43 0C-64-12-58-40-40-40-42-64-12-72 0-58 14-73 45-62 40-40 60-38 64-12 43 0 42-20 26-26 0-26-26-26-42-18-43 0Z',c),
+muetze:()=>form('M-42-10C-46-76 46-76 42-10Z',D||FS?'f3':'f2')+form('M-47-20Q0-34 47-20V-4Q0-18-47-4Z',D?'f1':'f3')+form(kreis(0,-66,13),D?'f1':'f3'),
+bart:c=>form('M-38 6C-38 60 38 60 38 6 30 20 18 18 2 17-14 18-28 20-38 6Z',c)+zug('M-14-44Q-18-60-6-62M2-45Q2-62 14-64',6,L?'tinte':c),
+lang:c=>form('M-42 2C-46-62 46-62 42 2 34-14 14-26-2-34-14-26-32-14-42 2Z',c)};
+const MIEN={
+offen:{li:.2,re:.2,un:.16,b:'M-29-21Q-18-31-6-25M9-25Q21-31 32-21',mu:'M-14 26Q3 40 21 24',f:'M-20 22Q-22 26-19 30M26 19Q29 23 27 28',g:[0,1]},
+zweifel:{li:.15,re:.15,un:.1,b:'M-29-19Q-19-24-7-31M10-30Q22-24 33-19',mu:'M-13 30Q-2 35 8 31T21 26',f:'M26 21Q29 25 27 29',g:[3,-1]},
+klar:{li:.09,re:.09,un:.17,b:'M-29-22Q-18-31-6-26M9-26Q21-31 32-22',mu:'M-13 27Q4 39 21 26',f:'M-18 24Q-20 28-17 31M25 23Q28 27 25 31',g:[0,0]},
+nachdenklich:{li:.34,re:.18,un:0,b:'M-29-20Q-18-24-6-21M10-28Q22-38 33-27',mu:'M-8 31Q5 29 19 27',f:'',g:[3,-4]},
+beruehrt:{li:.36,re:.36,un:.18,b:'M-29-17Q-18-22-7-30M10-30Q21-22 32-17',mu:'M-9 30Q3 37 16 29',f:'M-15 26Q-17 30-14 33M21 25Q24 29 21 33',g:[-1,3]},
+freut:{li:.1,re:.1,un:.38,b:'M-29-24Q-18-34-6-27M9-27Q21-34 32-24',mu:'M-15 24Q3 30 22 22C18 41-9 42-15 24Z',voll:1,f:'M-21 20Q-24 25-20 30M28 17Q31 23 28 28',g:[0,0]},
+oh:{li:0,re:0,un:0,b:'M-29-25Q-18-35-6-30M9-30Q21-36 32-26',mu:'M-2 30A6 7 0 1 0 10 30A6 7 0 1 0-2 30Z',voll:1,f:'',g:[2,2]},
+ruhig:{zu:1,b:'M-28-20Q-17-27-6-22M9-22Q20-27 31-20',mu:'M-11 28Q4 37 18 26',f:'M-17 24Q-19 28-16 31M23 22Q26 26 23 30'}};
+const segm=(x,y,r,yy,ob)=>{const h=Math.sqrt(Math.max(0,r*r-(yy-y)**2));return[`M${z(x-h)} ${z(yy)}A${r} ${r} 0 0 ${ob?1:0} ${z(x+h)} ${z(yy)}`,`Q${x} ${z(yy+(ob?-3:-4))} ${z(x-h)} ${z(yy)}Z`,`M${z(x-h)} ${z(yy)}Q${x} ${z(yy+(ob?-3:-4))} ${z(x+h)} ${z(yy)}`]};
+const auge=(x,y,r,ob,un,g,haut,t,w)=>{const o=segm(x,y,r+.6,y-r+2*r*ob,1),u=segm(x,y,r+.6,y+r-2*r*un,0);return`<g class="auge" data-r="${z(r*.36)}"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><g transform="translate(${g[0]} ${g[1]})"><circle cx="${x}" cy="${y}" r="${z(r*.56)}" fill="var(--dunkel)"/><circle cx="${x+r*.2}" cy="${y-r*.22}" r="${z(r*.17)}" fill="#fff"/></g></g><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${V(t)}" stroke-width="${z(w*.62)}"/>`+(ob?`<path d="${o[0]}${o[1]}" fill="${haut}" stroke="${haut}" stroke-width="1"/><path d="${o[2]}" stroke="${V(t)}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`:'')+(un?`<path d="${u[0]}${u[1]}" fill="${haut}" stroke="${haut}" stroke-width="1"/><path d="${u[2]}" stroke="${V(t)}" stroke-width="${z(w*.6)}" fill="none" stroke-linecap="round"/>`:'')};
+// Weiches Auge für Menschen: Pupille unter einem Lidstrich
+const sanftauge=(x,y,ob,un,g,t)=>{const h=y-11+ob*7;return`<g class="auge" data-r="2.4"><circle cx="${x}" cy="${y}" r="9" fill="none"/><g transform="translate(${z(g[0]*.8)} ${z(g[1]*.5)})"><circle cx="${x}" cy="${y+1}" r="5.8" fill="${V(t)}"/><circle cx="${x+1.9}" cy="${y-1}" r="1.8" fill="#fff"/></g></g>`+zug(`M${x-10} ${z(y-1+ob*3)}Q${x} ${z(h-2)} ${x+10} ${z(y-1+ob*3)}`,3.2,t)+(un>.2?zug(`M${x-7} ${y+9}Q${x} ${y+5} ${x+7} ${y+9}`,2.6,t):'')};
+// haut = Farbe der Lider, t = Strichfarbe, mund = eigene Mundfarbe im Bart
+const gesicht=(m,bart,haut=V('haut'),t='dunkel',nase=1)=>{const M=MIEN[m]||MIEN.offen,mt=bart?'haut2':t,w=3.6;return(M.zu?zug('M-26-4Q-16 5-6-4M8-4Q18 5 28-4',w+.4,t):nase?sanftauge(FS?-16:-15,FS?-6:-4,M.li,M.un,M.g,t)+sanftauge(FS?18:17,FS?-3:-4,M.re,M.un,M.g,t):auge(-16,-5,11.5,M.li,M.un,M.g,haut,t,w)+auge(18,-5,11.5,M.re,M.un,M.g,haut,t,w))+(nase?`<g transform="translate(0 2)">${zug(M.b,w,t)}</g>`:zug(M.b,w+.4,t))+(nase?FS?form('M-8 8C-9-1 9-4 14 6 17 17-5 21-8 8Z','haut',4.4):zug('M1 3Q8 13-1 14',w,t):'')+(M.voll?`<path d="${M.mu}" fill="${V(mt)}"/>`:zug(M.mu,w+.6,mt))+(M.f&&!nase?zug(M.f,2.2,t):'')};
+const hand=(x,y,w,c,art)=>{const k=FS?1.14:.98,r=22*k;if(L&&art!=='o')return form(kreis(x,y,9),'haut',6);let d='';if(art==='o')for(const q of[-1.25,-.42,.06,.52])d+=`M${z(x)} ${z(y)}L${z(x+Math.cos(w+q)*(q<-1?36:43)*k)} ${z(y+Math.sin(w+q)*(q<-1?36:43)*k)}`;
+ if(L)return zug(d,6)+form(kreis(x,y,5),'haut',5);
+ if(D)return(d?zug(d,9,c):'')+`<path d="${kreis(x,y,r+2)}" fill="${V(c)}"/>`;
+ if(!d)return bei(z(x),z(y),.84,form('M-27 6C-32-8-26-20-15-19-11-29 1-29 6-21 14-28 27-20 26-7 32 6 22 25 2 25-16 26-25 20-27 6Z',c,5.4)+zug('M-6 2Q8-2 12 12',4,'dunkel'));
+ return zug(d,22,'dunkel')+`<path d="${kreis(x,y,r)}" fill="${V(c)}" stroke="var(--dunkel)" stroke-width="11"/>`+(d?zug(d,13,c)+`<path d="${kreis(x,y,r)}" fill="${V(c)}"/>`:zug(`M${x-10} ${y-13}V${y+6}M${x+1} ${y-15}V${y+8}M${x+12} ${y-12}V${y+6}`,4.5,'dunkel'))};
+// Zeichnet eine Figur im Feld 400 x 480; o: rueck (von hinten), rolle (Seil über der Schulter), teil (Stuhl dazwischen)
+const mensch=(wer,pose,o={})=>{const K=LEUTE[wer],p={...POSE[pose],...o.p},[nx,ny]=p.n,[bx,by]=p.b,l=Math.hypot(bx-nx,by-ny),ux=(bx-nx)/l,uy=(by-ny)/l,P=(u,v)=>`${z(nx+ux*u*l-uy*v)} ${z(ny+uy*u*l+ux*v)}`,Q=(u,v)=>P(u,v).split(' ').map(Number);
+ // v zeigt nach links, darum links = positiv
+ const bein=(g,s)=>{const[kx,ky,fx,fy,r]=g,[hx,hy]=Q(1,s*(L?17:24)),c=K.hose,sx=r||1,schuh=r===0?`M${fx+8} ${fy-22}C${fx-20} ${fy-30} ${fx-44} ${fy-22} ${fx-38} ${fy+2}L${fx+4} ${fy+22}Z`:D?`M${fx-sx*18} ${fy+14}A${28} 26 0 0 ${sx>0?1:0} ${fx+sx*38} ${fy+14}Z`:`M${fx-sx*18} ${fy+14}V${fy-12}C${fx+sx*6} ${fy-18} ${fx+sx*46} ${fy-10} ${fx+sx*(F?50:34)} ${fy+14}Z`;
+  const d=D?`M${hx} ${hy}L${kx} ${ky}L${fx} ${fy}`:`M${hx} ${hy}Q${kx} ${ky} ${fx} ${fy}`;return(L?zug(d,8):rohr(d,F?30:24,c))+form(schuh,L?'dunkel':D?'dunkel':'f3')};
+ const arm=(g,s,h,wi)=>{const[ex,ey,hx,hy]=g,[sx,sy]=Q(.13,s*42),w=Math.atan2(hy-ey,hx-ex),d=D?`M${sx} ${sy}L${ex} ${ey}L${hx} ${hy}`:`M${sx} ${sy}Q${ex} ${ey} ${hx} ${hy}`;return(L?zug(d,8):D?zug(d,24,K.haut):rohr(d,25,K.top))+(o.hand===s?'':hand(hx,hy,wi??w,K.haut,h))};
+ const rumpf=D?`M${P(-.02,50)}L${P(1.12,wer==='mia'?74:44)}L${P(1.12,wer==='mia'?-74:-44)}L${P(-.02,-50)}Z`:L?`M${P(0,20)}C${P(.04,38)} ${P(.3,38)} ${P(.6,34)}L${P(1.08,wer==='mia'?52:34)}Q${P(1.16,0)} ${P(1.08,wer==='mia'?-52:-34)}L${P(.6,-34)}C${P(.3,-38)} ${P(.04,-38)} ${P(0,-20)}Z`:`M${P(0,34)}C${P(.06,64)} ${P(.7,76)} ${P(1.1,60)}C${P(1.22,26)} ${P(1.22,-26)} ${P(1.1,-60)}C${P(.7,-76)} ${P(.06,-64)} ${P(0,-34)}Q${P(-.08,0)} ${P(0,34)}Z`;
+ const muster=wer==='mia'&&!L?[.3,.55,.8].map(u=>zug(`M${P(u,F?56:46)}Q${P(u+.06,0)} ${P(u,F?-56:-46)}`,F?9:7,'f1')).join(''):wer==='nein'&&!L?zug(`M${P(.28,0)}L${P(1.1,0)}`,5,D?'f2':'dunkel'):wer==='carl'&&!L?['.35','.6','.85'].map(u=>`<path d="${kreis(...Q(+u,0),6)}" fill="var(--dunkel)"/>`).join(''):L&&wer==='carl'?zug(`M${P(.3,30)}Q${P(.36,0)} ${P(.3,-30)}M${P(.5,30)}Q${P(.56,0)} ${P(.5,-30)}M${P(.7,30)}Q${P(.76,0)} ${P(.7,-30)}`,5):'';
+ const[hx,hy,hr]=p.h,ks=1.14,hc=wer==='carl'?(L?'f3':D?'f1':'f1'):'dunkel';
+ const kopf=`<g transform="translate(${hx} ${hy}) rotate(${hr}) scale(${ks})">${K.haar==='lang'?form('M-42-8C-46-64 46-64 44-8L54 58Q30 74 0 62-30 74-54 58Z',hc):''}${form(D?kreis(0,0,40):FS?'M-37-4C-38-34-18-44 2-43 26-42 39-24 37 2 36 28 20 43 0 43-22 42-36 24-37-4Z':kreis(0,0,37,42),o.rueck&&K.haar!=='bart'?hc:K.haut)}${o.rueck?'':gesicht0()}${o.rueck?(K.haar==='muetze'?HAAR.muetze():K.haar==='bart'?zug('M-30 14Q0 30 30 14',7,L?'tinte':hc):HAAR[K.haar](hc)):K.haar==='bart'?'':`<g transform="translate(0 ${K.haar==='lang'?-3:K.haar==='muetze'?-16:-10})">${HAAR[K.haar](hc)}</g>`}</g>`;
+ function gesicht0(){const m=o.m||p.m;return(K.haar==='bart'?HAAR.bart(hc):'')+gesicht(m,K.haar==='bart',V(K.haut))}
+ const hals=L?zug(`M${P(0,0)}L${hx} ${hy+36}`,8):rohr(`M${P(.05,0)}L${hx} ${hy+30}`,F?16:18,K.haut);
+ const rolle=o.rolle?[0,1,2].map(i=>seil([nx+34-i*7,ny+4+i*3,nx+66-i*9,ny+52,nx+34-i*4,ny+132+i*5,nx-28+i*2,ny+168-i*6,nx-62+i*7,ny+126,nx-34+i*7,ny+50,nx+16-i*4,ny+4+i*3,nx+34-i*7,ny+4+i*3],F?13:10)).join(''):'';
+ const u=bein(p.bl,1)+bein(p.br,-1),r=hals+form(rumpf,L&&wer!=='ja'&&wer!=='mia'?'f3':K.top)+muster+rolle,a=arm(p.al,1,p.ha,p.wa)+arm(p.ar,-1,p.hb,p.wb);
+ return o.teil?u+r+kopf+o.teil+a:pose==='ratlos'||pose==='denken'?u+r+kopf+a:u+r+a+kopf};
+
+
+// ---- Ja und Nein vom Anfang, mit Armen, Beinen und den neuen Gesichtern ----
+// d Körper, c Farbe, l/r Schultern, sy Schulterhöhe, by Hand am Bauch, kx/ky/ks Gesicht
+const WES={
+ja:{top:150,d:'M96 414C58 372 62 262 104 202 142 150 224 134 278 172 330 210 340 300 326 366 321 392 312 408 296 416 230 426 150 426 96 414Z',c:'f2',l:76,r:322,sy:296,by:374,kx:203,ky:256,ks:1.95},
+nein:{top:76,d:'M118 414C106 320 104 190 114 112 118 90 134 82 158 82L256 74C282 74 292 88 294 112 302 210 298 320 288 412 230 424 170 424 118 414Z',c:'f1',l:114,r:292,sy:270,by:322,kx:203,ky:176,ks:1.95},
+carl:{top:220,d:'M66 412C52 350 50 290 60 252 66 232 84 226 110 228L300 218C326 218 338 230 342 252 350 300 346 360 336 410 250 424 150 424 66 412Z',c:'f3k',l:62,r:340,sy:316,by:386,kx:202,ky:296,ks:1.95},
+mia:{top:56,d:'M134 412C118 320 116 200 132 130 146 78 178 54 212 58 254 64 274 108 280 172 288 260 284 350 272 412 230 424 176 424 134 412Z',c:'mittel',l:130,r:276,sy:262,by:308,kx:203,ky:160,ks:1.72},
+pico:{top:126,d:'M108 412C84 360 104 290 146 232 168 200 176 160 204 134 218 124 232 132 238 152 250 196 272 226 296 276 322 330 318 380 298 412 236 424 166 424 108 412Z',c:'f3',l:108,r:302,sy:330,by:388,kx:203,ky:292,ks:1.62}};
+const ARME={seilrechts:['u',[396,200]],seillinks:[[4,200],'b'],jubel:['h','h'],ratlos:['u','b'],ruhe:['m','m'],zeigen:['u',[352,196]],gehen:['u','h'],reichen:['u',[372,214]],hocken:['m','m'],guckt:['u','u'],hoch:['o','o'],beladen:['v','v'],liegt:['m','m'],traegt:[[26,338],[376,312]],traegts:['u',[392,212]],gefesselt:['u',[352,196]]};
+const armort=(w,a,s)=>{const x=s>0?w.l:w.r,n=-s,y=w.sy;return a==='u'?[x+n*30,y+46,x+n*16,y+92]:a==='h'?[x+n*36,y+24,x+n*44,y-34]:a==='b'?[x+n*62,w.by+6,x-n*34,w.by,1]:a==='o'?[x+n*46,(w.top+y)/2,x+n*2,w.top-40]:a==='v'?[x+n*44,w.by+8,203+n*56,w.by+14,1]:a==='m'?[x+n*40,w.by+4,203+n*34,w.by,1]:[(x+a[0])/2,Math.max(y,a[1])+16,...a]};
+const wesen=(wer,pose,o={})=>{const w=WES[wer],p=POSE[pose]||POSE.ruhe,m=o.m||p.m,dk='dl',st=d=>zug(d,14,dk),hd=(x,y)=>`<circle cx="${x}" cy="${y}" r="16" fill="${V(dk)}"/>`;
+ const arm=(a,s)=>st(`M${s>0?w.l+8:w.r-8} ${w.sy}Q${a[0]} ${a[1]} ${a[2]} ${a[3]}`)+(o.hand===s?'':a[4]?hd(a[2],a[3])+zug(`M${a[2]+s*-4} ${a[3]-7}h${s*22}M${a[2]-s*4} ${a[3]}h${s*25}M${a[2]-s*4} ${a[3]+7}h${s*21}`,6,dk):hd(a[2],a[3]));
+ const A=ARME[pose]||ARME.ruhe,al=armort(w,A[0],1),ar=armort(w,A[1],-1),geh=pose==='gehen'||pose==='traegts',sitz=pose==='hocken',mx=(w.l+w.r)/2,b=Math.min(44,(w.r-w.l)*.2),fuss=(x,y,s)=>`<path d="M${x-s*13} ${y+14}V${y-6}C${x+s*8} ${y-14} ${x+s*36} ${y-8} ${x+s*30} ${y+14}Z" fill="${V(dk)}"/>`,bein=(x,fx,s)=>st(`M${x} 400L${fx} ${sitz?440:458}`)+fuss(fx,sitz?440:466,s);
+ const beine=geh?bein(mx-b,mx-b-40,1)+bein(mx+b,mx+b+28,1):bein(mx-b,mx-b-4,-1)+bein(mx+b,mx+b+4,1);
+ const kopf=o.rueck?'':`<g transform="translate(${w.kx} ${w.ky}) scale(${w.ks})">${gesicht(m,0,V(w.c),wer==='nein'?'strich':'dunkel',0)}</g>`;
+ const rx=al[2]-46,ry=al[3]-388,seile=o.rolle?[0,1,2].map(i=>seil([64-i*5,262+i*3,100-i*5,304,82-i*3,374+i*4,50+i*2,392-i*4,22+i*5,360,30+i*5,290,64-i*5,262+i*3].map((v,k)=>v+(k%2?ry:rx)),10)).join(''):'';
+ return beine+(al[4]?'':arm(al,1))+(ar[4]?'':arm(ar,-1))+(KS?`<path d="${w.d}" fill="var(--versatz)" transform="translate(9 7)"/>`:'')+`<path d="${w.d}" fill="${V(w.c)}"/>`+kopf+(o.teil||'')+(al[4]?arm(al,1):'')+(ar[4]?arm(ar,-1):'')+seile};
+const wegstart=()=>{const a=armort(WES.mia,'u',1);return[a[2]-4,a[3]+4,a[2]+10,462]};
+const fig=KL?wesen:mensch;
+// ---- Gegenstände ---- Stuhl: 200 x 300, Sitz bei y 166
+const lehne=(c='stuhl')=>rohr('M66 160C58 104 70 46 100 46S142 104 134 160',8,c)+rohr('M40 166C26 92 38 8 100 8S174 92 160 166',11,c);
+const stuhl=(c='stuhl')=>rohr('M66 180C66 220 62 250 56 284M134 180C134 220 138 250 144 284',10,c)+rohr('M38 226C70 246 130 246 162 226',7,c)+lehne(c)+form('M26 166A74 21 0 0 1 174 166V174A74 21 0 0 1 26 174Z',c)+zug('M46 165Q100 184 154 165',4,F?'dunkel':D?'kontur':'tinte')+rohr('M42 186C40 224 30 262 20 298M158 186C160 224 170 262 180 298',11,c);
+const verkehrt=wer=>bei(110,172,.98,rohr('M42 180C40 224 34 262 26 296M158 180C160 224 166 262 174 296',11,'stuhl')+form('M18 160A82 20 0 0 1 182 160V170A82 20 0 0 1 18 170Z','stuhl'))+mensch(wer,'sitzen',{teil:bei(100,206,1,rohr('M66 160C58 104 70 46 100 46S142 104 134 160',8,'stuhl')+rohr('M34 170C22 92 34 8 100 8S178 92 166 170',12,'stuhl'))});
+const tasche=(t=1,c='tasche')=>rohr('M58 74C54-14 146-14 142 74',10,c)+form('M14 70Q100 82 186 70L176 226Q100 242 24 226Z',c)+(t?`<text x="100" y="${F?170:168}" font-size="30" fill="${L?V('tinte'):V('taschentext')}">coachery.</text>`:'')+zug('M58 84V100M142 84V100',7);
+const rolle=()=>[0,1,2,3].map(i=>seil([30+i*4,60-i*9,90,28-i*9,150-i*4,60-i*9,90,94-i*9,30+i*4,60-i*9],15)).join('')+seil([140,72,176,96,160,120,196,128],15);
+const buch=(x,y,w,h,c)=>form(`M${x} ${y}H${x+w}Q${x+w+9} ${y+h/2} ${x+w} ${y+h}H${x}Q${x-9} ${y+h/2} ${x} ${y}Z`,c)+zug(`M${x+16} ${y+2}V${y+h-2}M${x+w-20} ${y+2}V${y+h-2}`,4);
+const buecher=()=>buch(14,78,152,28,'f1')+buch(26,50,128,28,'f2')+buch(18,20,140,30,'f3')+seil([124,24,132,54,122,84,136,122],9);
+const blatt=(c='f2')=>form('M-84 0C-46-56 40-58 84 0 40 58-46 56-84 0Z',c)+zug('M-110 10Q-94 6-70 0H56M-30 0L-8-24M-30 0L-8 24M8 0L28-20M8 0L28 20',5);
+const platte=()=>{let r='';for(let i=0;i<5;i++)r+=`<circle r="${218-i*25}" fill="none" stroke="var(--rille)" stroke-width="9" stroke-dasharray="${11+i%2*3} 7"/>`;return form(kreis(0,0,242),'vinyl')+r+(L?'':`<path d="M0 0L-126-203A239 239 0 0 1-36-236ZM0 0L126 203A239 239 0 0 0 36 236Z" fill="#fff" opacity=".16"/>`)+form(kreis(0,0,92),'f2')+`<g transform="scale(1.85) translate(-1 -4)">${gesicht('ruhig',0,V('f2'),'dunkel',0)}</g>`};
+const spieler=()=>form('M10 60H290V150Q290 162 278 162H22Q10 162 10 150Z','f3')+form(kreis(120,60,100,22),'vinyl')+form(kreis(120,59,34,8),'f2',4)+rohr('M262 60V20L190 48',6,'f1')+form(kreis(250,118,14),'f2',5);
+const karten=(t='?')=>bei(76,96,1,form('M-46-64Q-52-64-52-56V56Q-52 64-44 64H44Q52 64 52 56V-56Q52-64 44-64Z','f3'),-18)+bei(134,96,1,form('M-46-64Q-52-64-52-56V56Q-52 64-44 64H44Q52 64 52 56V-56Q52-64 44-64Z','f1'),15)+bei(104,92,1,form('M-46-64Q-52-64-52-56V56Q-52 64-44 64H44Q52 64 52 56V-56Q52-64 44-64Z','f2')+`<text y="30" font-size="88" fill="${F?V('dunkel'):V('blau')}">${t}</text>`,-3);
+const heft=()=>bei(88,94,1,form('M-54-74H46Q56-74 56-64V64Q56 74 46 74H-54Z','f1')+zug('M-36-72V72',6)+form('M-16-46H38V-8H-16Z','f3',5)+zug('M-6-32H28M-6-20H16',5),-7)+bei(166,92,1,form('M-9-66H9V44L0 64-9 44Z','f2',5)+zug('M-9 40H9M-9-50H9',4),24);
+const papier=()=>bei(80,60,1,form('M-60-24L44-34 66 22-46 34Z','f3')+zug('M-40-10L34-18M-34 6L22-1',5),0)+bei(120,54,.8,form('M-9-66H9V44L0 64-9 44Z','f2',5),62);
+const massstab=()=>bei(100,92,1,form('M-92-22H92V22H-92Z','f3')+zug([...Array(11)].map((_,i)=>`M${-80+i*16}-20V${i%5?-8:0}`).join(''),5)+form(kreis(48,0,17),'f2'),-8);
+const blase=()=>form('M36 18H164Q190 18 190 44V94Q190 120 164 120H98L58 152V120H36Q10 120 10 94V44Q10 18 36 18Z','f1')+`<text x="100" y="104" font-size="94" fill="${L?V('tinte'):V('f2')}">?</text>`;
+const publi=()=>form('M100 40C74 20 42 18 10 26V140C42 132 74 134 100 154Z','f1')+form('M100 40C126 20 158 18 190 26V140C158 132 126 134 100 154Z','f3')+`<text x="55" y="110" font-size="70" fill="${L?V('tinte'):V('f2')}">&amp;</text>`+zug('M120 62C138 54 156 52 172 54M120 86C138 78 156 76 172 78M120 110C134 104 146 102 156 102',6,L?'tinte':'dunkel');
+const material=()=>bei(0,56,.98,rolle())+bei(140,34,.62,blatt('f2'),-24);
+const baum=(k=0)=>zug('M100 210V400',L?0:1)+rohr('M100 200V396',16,'stamm')+rohr('M100 270L138 232',9,'stamm')+form(['M100 8C150 4 176 44 164 80 204 108 194 176 146 184 130 214 72 214 56 184 8 178-4 110 36 82 24 42 54 6 100 8Z','M100 0C132 60 178 130 172 180 166 226 34 226 28 180 22 130 68 60 100 0Z'][k%2],'laub')+(k%2?zug('M100 60V190M100 120L128 96M100 150L70 122',5):zug('M100 80V196M100 140L134 108M100 160L64 128',5));
+// Knoten zwischen zwei Händen, k 0 = verknotet, 1 = gelöst
+const knotenpunkte=(ax,ay,bx,by,k,g=1)=>{const o=[],m=1-k,cx=(ax+bx)/2,cy=(ay+by)/2+34;for(let i=0;i<=150;i++){const t=i/150,w=Math.max(0,Math.sin(Math.PI*Math.min(1,Math.max(0,(t-.14)/.72))))**.6*m,a=t*Math.PI*6-.6,x=ax+(bx-ax)*t,y=ay+(by-ay)*t+Math.sin(t*Math.PI)*(34+k*62);o.push([x+w*(cx-x)*.86+w*g*(72*Math.sin(a*1.02)+18*Math.sin(a*2.3)),y+w*(cy-y)+w*g*(46*Math.cos(a*1.36+.5))])}return o};
+const knoten=(k=0)=>seil(knotenpunkte(0,0,400,0,k),17,15,1);
+const mitStuhl=t=>stuhl()+t;
+const sitzbild=wer=>stuhl()+(KL?bei(15,-6,.425,fig(wer,'hocken')):bei(9,20,.455,fig(wer,'hocken')));
+const ALLES={
+'figur-ja':()=>fig('ja','jubel'),'figur-ja-seil':()=>fig('ja','seilrechts',{rolle:1}),'figur-nein':()=>fig('nein','seillinks'),'figur-ratlos':()=>fig('carl','ratlos'),'figur-ruhig':()=>fig('mia','ruhe'),'figur-unterwegs':()=>fig('mia','gehen',{rolle:1}),'figur-stolpert':()=>seil([-20,462,60,474,140,452,190,440,240,470,330,460,420,474],13)+fig('nein','stolpern'),'figur-auf-stuhl':()=>sitzbild('mia'),
+'paar-knoten':()=>fig('ja','zeigen')+bei(860,0,1,fig('carl','zeigen'),0,1)+seil(knotenpunkte(352,196,508,196,.1,.8),14,15,1),
+'stuhl':()=>stuhl(),'stuhl-tasche':()=>mitStuhl(bei(76,-18,.72,tasche(),4)),'stuhl-seil':()=>mitStuhl(bei(12,84,.92,rolle())),'stuhl-buecher':()=>mitStuhl(bei(12,62,.98,buecher())),'stuhl-papier':()=>mitStuhl(bei(18,104,.98,papier())),
+'tasche':()=>tasche(),'seil':()=>rolle(),'knoten':()=>knoten(),'blatt':()=>blatt(),'platte':()=>platte(),'plattenspieler':()=>spieler(),'fragekarten':()=>karten(),'reflexionsheft':()=>heft(),'skala':()=>massstab(),'publikation':()=>publi(),'sprechblase':()=>blase(),'baum':()=>baum()};
+return{kl:KL,sitz:KL?414:322,rand:KL?262:200,oben:w=>KL?WES[w].top-46:0,wickel:KL?[[70,330,392,-8],[66,334,362,10],[98,300,158,-4]]:[[136,268,206,14],[126,276,240,-10],[122,280,272,12],[138,258,392,-10]],schilda:KL?36:-96,schildb:KL?-38:-96,hoehe:KL?532:590,gast:KL?'pico':'mia',ende:KL?'ja':'mia',hockt:sitzbild,start:KL?wegstart():[126,322,134,420],form,zug,rohr,kreis,bei,seil,kurve,mensch:fig,hand:KL?(x,y)=>`<circle cx="${x}" cy="${y}" r="17" fill="var(--dl)"/>`:hand,stuhl,verkehrt,tasche,rolle,buecher,blatt,platte,spieler,karten,heft,papier,massstab,blase,publi,material,baum,knoten,knotenpunkte,gesicht,LEUTE,ALLES}};
+
+
+// ---- Szenen: Figuren und zu grosse Dinge, jede erzählt etwas zum Thema daneben ----
+const szenen=W=>{const{form,zug,rohr,seil,bei,kreis,mensch,kl}=W,faust=(x,y,s=1)=>bei(x,y,s,W.hand(0,0,0,'haut','f'));
+// Dreht eine Figur um ihre Mitte und legt sie auf den Punkt cx, cy
+const mitte=(cx,cy,s,t,d,fx=200,fy=250)=>{const a=d*Math.PI/180;return bei((cx-s*(fx*Math.cos(a)-fy*Math.sin(a))).toFixed(1),(cy-s*(fx*Math.sin(a)+fy*Math.cos(a))).toFixed(1),s,t,d)};
+const ruck=c=>rohr('M-16-90C-20-120 20-120 16-90',7,c)+form('M-70 88C-86 20-76-68-42-86-16-100 18-98 42-84 74-66 84 24 72 90 40 104-42 102-70 88Z',c)+zug('M-74-14Q-4 22 74-16',5,'dunkel')+form('M-44 28Q0 40 46 26L42 76Q0 88-42 76Z',c,5)+zug('M-12-4V22M14-4V22',7,'dunkel');
+const karte=(x,y,w,h,gr)=>form(`M${x+26} ${y+3}Q${x+w/2} ${y-4} ${x+w-24} ${y+2} ${x+w+1} ${y+2} ${x+w} ${y+28}L${x+w-3} ${y+h-24}Q${x+w-4} ${y+h} ${x+w-28} ${y+h}L${x+24} ${y+h-3}Q${x-1} ${y+h-3} ${x+1} ${y+h-28}L${x} ${y+26}Q${x} ${y+3} ${x+26} ${y+3}Z`,'f2')+`<text x="${x+w/2}" y="${y+h/2+gr*.35}" font-size="${gr}" fill="var(--blau)">?</text>`;
+return{
+// Fragen: klein vor einer grossen Frage
+fragezeichen:()=>rohr('M80 156C74 66 126 20 204 22 292 24 338 84 322 158 308 226 206 236 204 322',64,'f1')+form(kreis(204,434,46,44),'f1')+bei(204-200*.42,-12-W.sitz*.42,.42,mensch('ja','hocken',{m:'nachdenklich'})),
+// Grenzen: Was alles auf dem Teller landet
+teller:()=>{const y=W.oben('nein');return bei(0,y,1,bei(40,-226,.8,W.blase(),-7)+bei(222,-150,.72,W.heft(),6)+bei(28,-128,1.02,W.buecher(),-3)+form('M8-22Q200 6 392-22 372 20 300 26 200 34 100 26 28 20 8-22Z','f3'))+mensch('nein','hoch',{m:'nachdenklich'})+bei(352,y+66,.62,W.publi(),24)+zug(`M372 ${y+44}V${y+18}M404 ${y+48}V${y+24}M434 ${y+58}V${y+36}`,5,'dunkel')},
+// Belastung: trägt zwei Rucksäcke
+rucksack:()=>{const wer=kl?'mia':'carl';return mitte(200,kl?150:150,1.92,ruck('f1'),-5,0,0)+mensch(wer,'beladen',{m:'nachdenklich',teil:bei(203,kl?322:278,kl?.86:1.06,ruck('f2'),3)})},
+// Ressourcen: liegt auf einem riesigen Blatt
+blatt:()=>zug('M-372 40Q-330 22-292 12',13,'dunkel')+form('M-300 12C-190-176 130-214 306-14 160 176-170 196-300 12Z','f2')+zug('M-292 12Q0-10 226-10M-214 9L-184-44M-214 9L-178 60M206-10L240-48M206-10L238 34',6,'dunkel')+mitte(4,-6,kl?.7:.74,mensch(kl?'mia':'carl','liegt',{m:'ruhig'}),kl?-76:-78),
+// Tasche: jemand schaut heraus
+tasche:()=>{const c='tasche';return rohr(kl?'M84 148C70-60 330-60 316 148':'M116 148C108-32 292-32 284 148',18,c)+`<g class="guck">${bei(40,150-W.rand*.8,.8,mensch('nein','guckt',{m:'freut'}))}</g>`+form('M24 142Q200 166 376 140L354 450Q200 482 46 452Z',c)+`<text x="200" y="336" font-size="62" fill="var(--taschentext)">coachery.</text>`+faust(112,152,.86)+faust(290,152,.86)},
+// Fragenset: die Karte ist grösser als gedacht
+karte:()=>mensch(kl?'mia':'ja','traegt',{m:'klar'})+`<g transform="rotate(-5 200 280)">${kl?karte(18,222,366,206,190):karte(22,132,356,292,250)}</g>`+faust(24,kl?338:300)+faust(378,kl?312:270),
+// Valentin: ausgeschnitten im Seilring, Ja zieht am Seil, Nein sitzt auf der Schulter
+valentin:(rand,bild,bw,bh)=>{const ring=(a,b,n=40)=>Array.from({length:n+1},(_,i)=>{const t=(a+(b-a)*i/n)*Math.PI/180;return[500+Math.cos(t)*404,560+Math.sin(t)*404]}),oben=1000-480*.6;
+return{hinten:form(kreis(500,560,400),'scheibe')+seil(ring(138,382),19,1,1),mann:`<path d="${rand}" transform="translate(32 31) scale(.95)" fill="var(--rand)" stroke="var(--randlinie)" stroke-width="${kl?0:9}" stroke-linejoin="round"/>`,
+bild:`<image href="${bild}" x="32" y="31" width="${bw*.95}" height="${bh*.95}"/>`,vorn:seil([...ring(20,150),[104,792],[64,818],[27,832]],19,2,1)+bei(804-200*.5,578-W.sitz*.5,.5,mensch('nein','hocken',{m:'freut'}))+bei(-212,oben,.6,mensch('ja','seilrechts',{m:'freut',hand:-1}))+faust(28,oben+120,.62)}},
+// Unterwegs: zu zweit einen riesigen Stuhl tragen
+traeger:()=>mensch('ja','traegts',{m:'freut'})+`<g data-um>${bei(1018,0,1,mensch('nein','traegts'),0,1)}</g>`+`<g transform="rotate(-2.5 509 212)">${bei(349,-63,1.6,W.stuhl()+bei(30,92,.72,W.rolle()))}</g>`+faust(392,212)+faust(626,212)
+}};
+const W=welt('klecks'),SZ=szenen(W),X=t=>'<g>'+t+'</g>',B=(x,y,s,t,d,u)=>W.bei(x,y,s,t,d,u);
+addEventListener('pointermove',(()=>{let r;return e=>{if(r)return;r=requestAnimationFrame(()=>{r=0;$$('.auge').forEach(g=>{const b=g.firstChild.getBoundingClientRect();if(!b.width||b.bottom<-200||b.top>innerHeight+200)return;const a=Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2),k=+g.dataset.r,m=g.closest('[data-um]')?-1:1;g.lastChild.setAttribute('transform',`translate(${(Math.cos(a)*k*m).toFixed(1)} ${(Math.sin(a)*k).toFixed(1)})`)})})}})());
+// Feste Bilder
+const bogen=(x,y,a,b,v,z)=>Array.from({length:41},(_,i)=>{const t=v+(z-v)*i/40;return[x+Math.cos(t)*a,y+Math.sin(t)*b]});
+const ring=(x,y,s,wer,pose)=>W.seil(bogen(x,y,118*s,32*s,Math.PI*.98,Math.PI*2.02),13,1,1)+B(x-200*s,y-474*s,s,W.mensch(wer,pose))+W.seil(bogen(x,y,118*s,32*s,-.06,Math.PI+.06),13,1,1);
+const wegbild=()=>{const p=W.kurve([610,420,606,520,622,588,690,622,820,628,940,584,960,520,898,470,866,436,880,400,904,374]),n=p.length-1,br=i=>{const t=i/n,nah=Math.max(0,(p[i][1]-352)/280);return t<.27?14:14+(nah**1.25*112+6-14)*Math.min(1,(t-.27)/.2)};
+ const l=[],r=[];let k='';for(let i=0;i<=n;i++){const a=p[Math.max(0,i-1)],b=p[Math.min(n,i+1)],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,x=(b[0]-a[0])/d,y=(b[1]-a[1])/d,w=br(i)/2,q=i/n<.27?1:.42+.58*Math.abs(y);l.push([p[i][0]-y*w,p[i][1]+x*w*q]);r.push([p[i][0]+y*w,p[i][1]-x*w*q]);const o=1.15-i/n*2.3;if(o>.05&&i>1){const t=Math.atan2(y,x)+1.02;k+=`<path d="M${(p[i][0]-Math.cos(t)*w*.8).toFixed(1)} ${(p[i][1]-Math.sin(t)*w*.8*q).toFixed(1)}L${(p[i][0]+Math.cos(t)*w*.8).toFixed(1)} ${(p[i][1]+Math.sin(t)*w*.8*q).toFixed(1)}" opacity="${Math.min(1,o).toFixed(2)}"/>`}}
+ const d='M'+[...l,...r.reverse()].map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z',b=(x,y,s,a)=>B(x-100*s,y-396*s,s,W.baum(a));
+ return'<path d="M0 420C160 372 330 356 520 372 700 386 860 366 1010 372 1130 378 1230 396 1300 384V640H0Z" fill="var(--hell)"/>'+X(b(120,418,.8,1)+b(372,392,.86,0)+b(655,392,.66,1)+b(940,390,.83,0)+b(1190,404,.74,1))+`<path d="${d}" fill="var(--seil)" stroke="var(--dreh)" stroke-width="4" stroke-linejoin="round"/><g stroke="var(--dreh)" stroke-width="2.6" stroke-linecap="round">${k}</g>`+X(B(303,312,.6,SZ.traeger()))};
+const BILD={kreise:()=>{const b=(x,a,z)=>{const p=[];for(let i=0;i<=34;i++){const t=a+(z-a)*i/34;p.push([x+Math.cos(t)*246,474+Math.sin(t)*70])}return W.seil(p,15,1,1)},P=Math.PI;return X(b(200,P*.98,P*2.02)+b(640,P*.98,P*2.02)+W.mensch('ja','zeigen',{m:'freut'})+'<g data-um>'+B(840,0,1,W.mensch('nein','ruhe',{m:'freut'}),0,1)+'</g>'+b(200,-.06,P+.06)+b(640,-.06,P+.06))},
+b1:()=>X(W.form('M8-22Q200 6 392-22 372 20 300 26 200 34 100 26 28 20 8-22Z','f3')+B(40,-226,.8,W.blase(),-7)+B(222,-150,.72,W.heft(),6)+B(28,-128,1.02,W.buecher(),-3)),
+b2:()=>{const p=[];for(let i=0;i<=60;i++){const t=-.95+i/60*Math.PI*2;p.push([200+Math.cos(t)*190,130+Math.sin(t)*92])}return X(W.seil(p,17,1,1)+W.form('M92 132C120 78 176 78 204 124 176 166 122 172 92 132Z','f2')+W.form('M204 160C226 116 280 112 316 150 288 194 236 200 204 160Z','laub'))},
+b3:()=>{const k=x=>{const p=[];for(let i=0;i<=60;i++){const t=-.95+i/60*Math.PI*2;p.push([x+Math.cos(t)*122,120+Math.sin(t)*92])}return W.seil(p,15,1,1)};return X(k(130)+k(360)+W.form(W.kreis(130,120,34),'f2')+W.form(W.kreis(360,120,34),'f1'))},teller:()=>X(SZ.teller()),rucksack:()=>X(SZ.rucksack()),fragezeichen:()=>X(SZ.fragezeichen()),blattbild:()=>X(SZ.blatt()),taschenbild:()=>X(SZ.tasche()),kartenbild:()=>X(SZ.karte()),ringe:()=>ring(330,268,.55,'mia','ruhe')+ring(142,444,.72,'ja','jubel')+ring(494,452,.72,'carl','ratlos'),weg:wegbild,stuhlfigur:()=>X(W.hockt(W.gast)),platte:()=>X(W.platte()),tonarm:()=>X(W.rohr('M124 34L112 150 58 226',9,'f3')+W.form(W.kreis(124,34,26),'f2')+W.form('M66 204L84 218 58 246 40 232Z','f3')),
+stuhlbuecher:()=>X(W.stuhl()+B(12,62,.98,W.buecher())),stuhltasche:()=>X(W.stuhl()+'<g class="sack">'+B(58,-22,.84,W.tasche(),4)+'</g>'),karten:()=>X(W.karten()),blase:()=>X(W.blase()),material:()=>X(W.material()),heft:()=>X(W.heft()),publi:()=>X(W.publi()),tasche:()=>X(W.tasche()),
+stolpern:()=>X(W.seil([-20,462,60,474,140,452,190,440,240,470,330,460,420,474],13)+W.mensch('nein','stolpern')),ratlos:()=>X(W.mensch('carl','ratlos')),rand:()=>W.seil([570,20,430,30,330,84,230,70,190,28,240,10,282,44,220,96,90,92],17,12)};
+$$('[data-bild]').forEach(s=>s.innerHTML=BILD[s.dataset.bild]());
+$$('[data-pass]').forEach(s=>{const b=s.firstChild.getBBox();s.setAttribute('viewBox',[b.x-8,b.y-8,b.width+16,b.height+16].map(Math.round).join(' '))});
+$$('[data-strich]').forEach(s=>{s.setAttribute('viewBox','0 0 330 22');s.innerHTML=W.seil([6,12,70,8,150,14,230,8,324,13],11)});
+// Platte auflegen
+$('#platte').onclick=()=>{const o=$('#platte').classList.toggle('an');$('#platte').setAttribute('aria-pressed',o);$('#plattentext').textContent=o?'Platte anhalten':'Platte auflegen'};
+// Knoten löst sich beim Scrollen, Perspektive lässt sich wechseln
+{const s=$('#paar');let k=-1,hinten=false,froh;s.innerHTML='<g class="d"><g class="f"></g><g class="k"></g></g>';const d=s.firstChild;
+ const leute=()=>{const o={rueck:hinten,...(froh?{m:'freut'}:{})};d.firstChild.innerHTML=X(W.mensch('ja',froh?'zeigen':'gefesselt',o)+'<g data-um>'+B(860,0,1,W.mensch('carl','zeigen',{...o,...(froh?{}:{m:'klar'})}),0,1)+'</g>');d.setAttribute('transform',hinten?'translate(860 0) scale(-1 1)':'')};
+ const los=()=>{const r=s.getBoundingClientRect(),n=Math.max(0,Math.min(1,(innerHeight*.74-(r.top+r.height*.4))/(innerHeight*.48)));if(Math.abs(n-k)>.008||n!==k&&(n===0||n===1)){k=n;const w=W.wickel.slice(0,Math.ceil(W.wickel.length*(1-k*1.12)-.001)),l=w[w.length-1];d.lastChild.innerHTML=X((k>.04?B(430-98*(.35+k*.45),474-126*(.35+k*.45),.35+k*.45,W.rolle()):'')+(l?W.seil([l[1]-6,l[2]+l[3],l[1]+34,l[2]+l[3]+26,Math.max(l[1]+44,336),(l[2]+196)/2+20,352,196],13):'')+w.map(([a,b,y,t])=>W.seil([a,y,a+8,y+13,(a+b)/2,y+24+t/2,b-8,y+t+13,b,y+t],14)).join('')+W.seil(W.knotenpunkte(352,196,508,196,k*k*(3-2*k),.86),14,k>.96?1:15,1));if(froh!==k>.9){froh=k>.9;leute()}}};
+ let r;addEventListener('scroll',()=>{r=r||requestAnimationFrame(()=>{r=0;los();enden()})},{passive:true});leute();los();
+ $('#seite').onclick=()=>{hinten=!hinten;$('#seite').setAttribute('aria-pressed',hinten);leute()}}
+// Zwei lose Seilenden nähern sich
+function enden(){const s=$('#enden'),r=s.getBoundingClientRect(),t=Math.max(0,Math.min(1,(innerHeight-r.top)/(Math.max(r.height,200)*1.5))),e=400+t*84;if(!s.firstChild)s.innerHTML=X(B(0,16,.8,W.mensch(W.ende,'reichen'))+'<g data-um>'+B(1000,16,.8,W.mensch('nein','reichen'),0,1)+'</g>')+'<g></g>';
+ const h=[[298,188],[312,250],[298+(e-298)*.5,300-t*20],[e-20,250-t*40],[e,232-t*30]].flat();s.lastChild.innerHTML=W.seil(h,14)+W.seil(h.map((v,i)=>i%2?v:1000-v),14)}enden();addEventListener('resize',enden);
+
+// Einstieg: Figuren halten ein Seil, daran hängt die Fragekarte
+{const b=$('#buehne'),karte=$('#haenge'),SATZ={'':'Wo sagst du Ja, obwohl in dir ein Nein steht?',a:'Was brauchst du wirklich – jetzt gerade?',b:'Welche Grenze spürst du längst, sprichst sie aber noch nicht aus?'};let stand='',BR=0,H=0,s,ger,mal,hit,L,R,oj=0,on=0,ruck=0,weck=()=>{};const M=17;
+const stell=()=>{const[j,n]=b.querySelectorAll('.wer'),[p,q]=b.querySelectorAll('.h>g'),y=H-20-480*s;for(const[g,o]of[[j,oj],[n,on]])g.setAttribute('transform',`translate(${+g.dataset.x+o} ${y}) scale(${s}) rotate(${o/9/s} 200 480)`);
+ const h=280*s,k=196*s,l=oj/9/s*Math.PI/180,r=on/9/s*Math.PI/180;ger.a.x=L.x+oj+h*Math.sin(l);ger.a.y=L.y+k*Math.sin(l);ger.b.x=R.x+on+h*Math.sin(r);ger.b.y=R.y-k*Math.sin(r);
+ p.setAttribute('transform',`translate(${ger.a.x} ${ger.a.y}) scale(${s})`);q.setAttribute('transform',`translate(${ger.b.x} ${ger.b.y}) scale(${s})`);hit.setAttribute('d',mal(ger.p));
+ const m=ger.p[M],v=ger.p[M-3],w=ger.p[M+3];karte.style.transform=`translate(${m.x-karte.offsetWidth/2}px,${m.y+3}px) rotate(${Math.atan2(w.y-v.y,w.x-v.x)*40-3}deg)`};
+const bau=()=>{const w=b.clientWidth,h=b.clientHeight;if(!w||w===BR&&Math.abs(h-H)<3)return;BR=w;H=h;const eng=w<760;s=Math.min(.95,(h-(eng?26:34))/W.hoehe,w/(eng?1010:1150));const gap=eng?w-808*s:Math.min(w*.33,520),x0=(w-gap-792*s)/2,dick=eng?9:13;
+ L={x:x0+396*s,y:H-20-280*s};R={x:w-L.x,y:L.y};const kw=Math.max(74,Math.min(132,230*s));karte.style.width=kw+'px';karte.style.height=kw*1.24+'px';karte.style.fontSize=kw*.215+'px';
+ b.innerHTML='<g class="wer" data-w="a" tabindex="0" role="button" aria-label="Ja" aria-pressed="false"></g><g class="wer" data-w="b" tabindex="0" role="button" aria-label="Nein" aria-pressed="false"></g><g class="s"></g><g class="h"></g>';
+ const[j,n]=b.querySelectorAll('.wer');j.dataset.x=x0;n.dataset.x=w-x0-400*s;j.innerHTML=X(W.mensch('ja','seilrechts',{rolle:1,hand:-1}));n.innerHTML=X(W.mensch('nein','seillinks',{hand:1}));
+ for(const g of[j,n]){g.insertAdjacentHTML('afterbegin','<rect x="60" y="20" width="280" height="460" fill="transparent"/>');g.innerHTML+=g===j?schild('Ja',138,W.schilda):schild('Nein',290,W.schildb,1)}
+ b.querySelector('.h').innerHTML=[W.LEUTE.ja,W.LEUTE.nein].map(l=>'<g>'+W.hand(0,0,0,l.haut,'f')+'</g>').join('');
+ ger=new Seil(35,{...L},{...R},gap*(eng?1.1:1.09));ger.last=M;const z=b.querySelector('.s');mal=seilbild(z,dick);hit=teil(z,{class:'griff',stroke:'transparent','stroke-width':dick+34});for(let i=0;i<1500;i++)ger.schritt();karte.style.height=Math.min(kw*1.24,H-20-ger.p[M].y)+'px';stell();
+ for(const g of[j,n]){const los=()=>{const k=stand===g.dataset.w?'':g.dataset.w;stand=k;$('#satz').textContent=SATZ[k];for(const x of[j,n])x.setAttribute('aria-pressed',x.dataset.w===k);if(!ruhig)ruck=(g===j?-1:1)*60*s;weck()};g.onclick=los;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();los()}}}};
+// Kleine Sprechblase mit Ja oder Nein über der Figur
+function schild(t,x,y,re){const w=t.length*30+56;return`<g transform="translate(${re?x-w:x} ${y})"><path d="M22 0H${w-22}Q${w} 0 ${w} 22V56Q${w} 78 ${w-22} 78H${re?w-34:96}L${re?w-62:62} 102V78H22Q0 78 0 56V22Q0 0 22 0Z" fill="var(--${re?'dunkel':'schild'})"/><text x="${w/2}" y="57" font-size="54" fill="var(--${re?'creme':'blau'})">${t}</text></g>`}
+weck=laeufer(()=>{const g=ger.g;let zj=ruck,zn=ruck;if(g){const l1=ger.s*g.i,l2=ger.s*34-l1,m=Math.min(90*s,BR*.1),u=Math.hypot(g.x-L.x,g.y-L.y)-l1,v=Math.hypot(g.x-R.x,g.y-R.y)-l2;if(u>0)zj+=Math.min(m,u)*Math.sign(g.x-L.x);if(v>0)zn+=Math.min(m,v)*Math.sign(g.x-R.x)}
+ ruck*=.9;if(Math.abs(ruck)<.3)ruck=0;oj+=(zj-oj)*.16;on+=(zn-on)*.16;const e=ger.schritt();stell();return!g&&e<1.2&&Math.abs(oj)+Math.abs(on)<.3});
+const ort=e=>{const r=b.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+b.addEventListener('pointerdown',e=>{if(e.target!==hit)return;const o=ort(e);let i=2,d=1e9;ger.p.forEach((q,k)=>{const l=Math.hypot(q.x-o.x,q.y-o.y);if(l<d&&k>1&&k<33){d=l;i=k}});ger.g={i,...o};b.setPointerCapture(e.pointerId);weck()});
+b.addEventListener('pointermove',e=>{if(!ger.g)return;const o=ort(e);ger.g.x=Math.max(8,Math.min(BR-8,o.x));ger.g.y=Math.max(-40,Math.min(H-24,o.y));weck()});for(const t of['pointerup','pointercancel'])b.addEventListener(t,()=>{ger.g=null;weck()});
+const ro=new ResizeObserver(bau);ro.observe(b);bau();document.fonts.ready.then(stell)}
+
+// Fragen ziehen
+const F=["Was würdest du tun, wenn du dir vertrauen würdest?", "Wo sagst du Ja, obwohl in dir ein Nein steht?", "Was hältst du noch fest, obwohl du spürst, dass es vorbei ist?", "Wo machst du dein Wohlbefinden gerade von etwas oder jemandem im Aussen abhängig?", "Welcher Frage weichst du gerade aus?", "Was brauchst du wirklich – jetzt gerade?", "Wo hältst du die Handbremse angezogen – und wovor schützt sie dich?", "Wenn dein Körper sprechen könnte: Was würde er dir heute sagen?", "Was tust du nur, weil du es immer so getan hast?", "Welchen Rat gibst du anderen, den du selbst nicht befolgst?", "Was wäre so klein, dass du es heute noch tun könntest?", "Worauf wartest du – und was hält dich wirklich zurück?", "Was macht dir Freude – und wann hast du es zuletzt getan?", "Wovon willst du mehr in deinem Leben – und wovon weniger?", "Wo bist du gerade nicht ganz ehrlich mit dir?", "Welche Grenze spürst du längst, sprichst sie aber noch nicht aus?", "Was trägst du noch mit dir herum, obwohl du es eigentlich nicht mehr brauchst?", "Wem möchtest du eigentlich etwas sagen – und was hält dich davon ab?"];let f=Math.floor(Math.random()*F.length);
+$$('[data-zieh]').forEach(b=>b.addEventListener('click',()=>{$('#frage').textContent=F[f++%F.length];const d=$('dialog');if(!d.open)d.showModal()}));$('#zu').onclick=()=>$('dialog').close();
+
+// Skala: Figur balanciert auf dem Seil
+{const v=$('#skalabild'),r=$('#skala');let x=0,ziel,an=0,laune='';v.innerHTML='<g class="s"></g><g class="z"></g><svg class="m" width="150" height="180" viewBox="-10 0 420 482"></svg>';const mal=seilbild(v.querySelector('.s'),11),m=v.querySelector('.m');
+ v.querySelector('.z').innerHTML=Array.from({length:11},(_,i)=>`<text x="${60+i*50}" y="288" font-size="25" fill="var(--blau)">${i}</text>`).join('');
+ const bild=()=>{const tief=26*Math.sin((x-20)/580*Math.PI)+8,p=[];for(let i=0;i<=40;i++){const q=i/40*600+10;p.push({x:q,y:208+tief*(q<x?(q-10)/(x-10):(610-q)/(610-x))})}mal(p);m.setAttribute('x',x-75);m.setAttribute('y',208+tief-183)};
+ const lauf=()=>{x+=(ziel-x)*(ruhig?1:.18);if(Math.abs(ziel-x)<.4){x=ziel;an=0}bild();if(an)requestAnimationFrame(lauf)};
+ const neu=()=>{const n=+r.value,l=n<4?'grummel':n<7?'neugierig':'froh';$('#wert').textContent=n;ziel=60+n*50;if(l!==laune){laune=l;m.innerHTML=X(W.mensch('ja',l==='froh'?'jubel':'ruhe',{m:l==='grummel'?'beruehrt':l==='froh'?'freut':'nachdenklich'}))}if(!an){an=1;requestAnimationFrame(lauf)}};r.addEventListener('input',neu);x=60+6*50;neu()}
+
+
+// Tasche auspacken: ein Gegenstand nach dem anderen fliegt an seinen Platz
+{const a=$$('.zeug article'),namen=a.map(x=>x.querySelector('h3').textContent.replace(/\u00ad/g,''));const sperr=(x,z)=>x.querySelectorAll('button,input').forEach(e=>e.disabled=z);a.forEach(x=>sperr(x,true));
+ const raus=(x,still)=>{if(!x.classList.contains('zu'))return;x.classList.remove('zu');sperr(x,false);const d=x.querySelector('.ding'),v=$('#tasche').getBoundingClientRect(),n=d.getBoundingClientRect();if(!ruhig)d.animate([{transform:`translate(${v.left+v.width/2-n.left-n.width/2}px,${v.top+v.height*.2-n.top-n.height/2}px) scale(.12) rotate(-40deg)`,opacity:0},{opacity:1,offset:.2},{transform:'none'}],{duration:850,easing:'cubic-bezier(.3,1.25,.5,1)',delay:still||0,fill:'backwards'});
+  if(!ruhig)$('.guck')?.animate([{},{transform:'translateY(-44px)'},{}],{duration:420,delay:still||0,easing:'ease-out'});const r=a.filter(y=>y.classList.contains('zu')).length;$('#packmeldung').textContent=r?`${namen[a.indexOf(x)]}. Noch ${r} in der Tasche.`:'Die Tasche ist leer.';$('#packen').textContent=r?'Noch etwas herausnehmen':'Wieder einpacken';$('#alles').hidden=!r};
+ const ein=()=>{a.forEach(x=>{x.classList.add('zu');sperr(x,true)});$('#packmeldung').textContent='';$('#packen').textContent='Tasche auspacken';$('#alles').hidden=false};
+ const los=()=>{const x=a.find(y=>y.classList.contains('zu'));x?raus(x):ein()};$('#packen').onclick=los;$('#tasche').onclick=los;$('#alles').onclick=()=>a.forEach((x,i)=>raus(x,i*110));a.forEach(x=>x.addEventListener('click',()=>raus(x)))}
+
+// Mein Raum: ein Wort auf ein Blatt schreiben und in den Seilkreis legen
+{const k=$('#kreis'),wort=$('#wort'),meldung=$('#meldung'),CX=340,CY=430,RX=318,RY=306,STIL='klecks';
+ const IMPULS=['Was macht dir Freude – und wann hast du es zuletzt getan?','Was macht dich aus?','Was bereitet dir Freude?','Was fällt dir leicht?','Was kannst du gut?','Was machst du gerne?','Welche Fähigkeiten und Ressourcen bringst du mit?'];let im=0;const impuls=()=>{const n=im++%IMPULS.length,e=document.createElement(n?'i':'span');e.textContent=n?`(${IMPULS[n]})`:IMPULS[n];$('#impuls').replaceChildren(e);$('#impulsart').textContent=n?`Frage zum Einstieg, Vorschlag ${n} von 6`:'Aus deinem Fragenkiosk'};impuls();$('#andere').onclick=impuls;
+ k.innerHTML='<g class="s"></g><g class="b"></g><g class="v"></g>';
+ const N=60,pt=Array.from({length:N+4},(_,i)=>{const a=-.95+i/N*Math.PI*2,z=1+.012*Math.sin(a*3)+(i>N-1?.012*(i-N+1):0);return{x:CX+Math.cos(a)*RX*z,y:CY+Math.sin(a)*RY*z}});
+ const boden=teil(k.querySelector('.s'),{});boden.setAttribute('fill','var(--boden)');boden.setAttribute('d',seilbild(k.querySelector('.s'),19)(pt)+'Z');
+ const FARBE=STIL==='nie'?['#ffe269','#ffffff','#dcecff']:['#ffe269','#fff9ed','#dcecff','#ffffff','#a9c2fa'],bl=[],lg=k.querySelector('.b'),vg=k.querySelector('.v'),mess=document.createElement('canvas').getContext('2d');let wahl=null,aendern=null;
+ const breite=t=>{mess.font='800 27px Bricolage';return Math.max(70,mess.measureText(t).width)+80};
+ // Vier Blattformen: Buche, Eiche, Weide, Linde
+ const umriss=(a,h,o)=>{if(a===1){const n=5,p=[];for(const s of[1,-1]){for(let i=0;i<n;i++){const q=s>0?i:n-i,x0=-h+q/n*2*h,x1=x0+s*2*h/n,e=x=>o*(.22+.9*Math.sin(Math.acos(Math.max(-1,Math.min(1,x/h))))),y=i===n-1?0:-s*e(x1)*.78;p.push(`C${x0+s*h*.02} ${-s*e((x0+x1)/2)*1.45} ${x1-s*h*.02} ${-s*e((x0+x1)/2)*1.45} ${x1} ${y}`)}}return`M${-h} 0${p.join('')}Z`}
+  if(a===2)return`M${-h*1.08} 4C${-h*.5} ${-o*1.05} ${h*.5} ${-o*1.1} ${h*1.12} -6 ${h*.5} ${o*1.1} ${-h*.5} ${o*1.05} ${-h*1.08} 4Z`;if(a===3)return`M${-h*.94} 0C${-h*1.1} ${-o*1.7} ${h*.3} ${-o*1.7} ${h*1.1} 0 ${h*.3} ${o*1.7} ${-h*1.1} ${o*1.7} ${-h*.94} 0Z`;return`M${-h} 0C${-h*.55} ${-o*1.3} ${h*.5} ${-o*1.35} ${h} 0 ${h*.5} ${o*1.35} ${-h*.55} ${o*1.3} ${-h} 0Z`};
+ const form=(g,t,w,farbe,a=0,gr=1)=>{const h=w/2,o=Math.min(46,31+w*.06)*gr,d=umriss(a,h,o),st=STIL==='nie'?'var(--blau)':'var(--dunkel)',stiel=`M${-h-24} 9Q${-h-8} 7 ${-h+16} 0M${h-22} 0H${h-4}`;
+  g.innerHTML=farbe?(STIL==='korn'?`<g filter="url(#korn)"><path class="u" d="${d}" fill="${farbe}"/></g><path d="${d}" transform="translate(5 -4)" stroke="#0f1f5c" stroke-width="2.4" fill="none"/>`:`<path class="u" d="${d}" fill="${farbe}" stroke="${st}" stroke-width="4.5" stroke-linejoin="round"/>`)+`<path d="${stiel}" stroke="${STIL==='korn'?'#c79f62':st}" stroke-width="5" stroke-linecap="round" fill="none"/><text></text>`:`<path d="${d}" stroke="var(--vor)" stroke-width="4" stroke-dasharray="3 11" stroke-linecap="round" fill="none"/><text style="fill:var(--vor)"></text>`;g.lastChild.textContent=t};
+ const drin=(x,y,w)=>[-1,1].every(d=>((x+d*w*.46-CX)/(RX-20))**2+((y-CY)/(RY-40))**2<1);
+ const platz=w=>{let best={x:CX,y:CY},bd=-1e9;for(let i=0;i<600;i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random()),x=CX+Math.cos(a)*r*RX,y=CY+Math.sin(a)*r*RY;if(!drin(x,y,w))continue;const d=Math.min(260,...bl.map(b=>Math.max(Math.abs(b.x-x)-(b.w+w)/2,(Math.abs(b.y-y)-102)*1.5)));const g=Math.min(d,14)-Math.hypot(x-CX,y-CY)*.02;if(g>bd){bd=g;best={x,y}}}return best};
+ let naechst;const vorschau=()=>{if(aendern){vg.replaceChildren();return}const t=wort.value.trim(),w=breite(t||'Dein Wort');if(!naechst||Math.abs(naechst.w-w)>1)naechst={...platz(w),w};form(vg,t||'Dein Wort',w,0,bl.length%4);vg.setAttribute('transform',`translate(${naechst.x} ${naechst.y})`)};
+ const setz=b=>b.g.setAttribute('transform',`translate(${b.x} ${b.y}) rotate(${b.d})`),mal=b=>{form(b.g,b.t,b.w,b.f,b.a,b.gr);b.g.setAttribute('aria-label',`Blatt ${b.t}`)};
+ const stand=()=>$('.merk').classList.toggle('an',bl.length>=3);
+ const waehle=b=>{wahl=b;bl.forEach(x=>x.g.classList.toggle('an',x===b));const l=$('#leiste');l.replaceChildren();if(!b){if(bl.length)l.textContent='Verschiebe deine Blätter oder tippe eines an, um es zu ändern.';return}
+  const s=document.createElement('span');s.textContent=`«${b.t}»`;const kn=(t,f)=>{const q=document.createElement('button');q.className='btn hohl';q.textContent=t;q.onclick=f;return q};l.append(s,kn('Wort ändern',()=>{aendern=b;wort.value=b.t;$('#legen').textContent='Wort ändern';vorschau();wort.focus();wort.select()}),kn('Blatt entfernen',()=>weg(b)))};
+ const fertig=()=>{aendern=null;wort.value='';naechst=null;$('#legen').textContent='Blatt hineinlegen'};
+ const weg=b=>{bl.splice(bl.indexOf(b),1);b.g.remove();if(aendern===b)fertig();meldung.textContent=`«${b.t}» ist weg.`;waehle(null);stand();naechst=null;vorschau()};
+ const lege=t=>{const w=breite(t),n=bl.length,b={...(naechst&&Math.abs(naechst.w-w)<2?naechst:platz(w)),w,d:[-9,6,-3,11,-6,3][n%6],t,a:n%4,gr:[1,1.08,.92,.96,1.12][n%5],f:FARBE[n%FARBE.length],g:document.createElementNS(NS,'g')},g=b.g;g.setAttribute('class','blatt');g.setAttribute('tabindex',0);g.setAttribute('role','button');mal(b);lg.append(g);bl.push(b);setz(b);
+  let z;g.addEventListener('pointerdown',e=>{const o=ort(e);z={x:o.x-b.x,y:o.y-b.y,a:o};g.setPointerCapture(e.pointerId);if(lg.lastChild!==g)for(const q of[...lg.children])if(q!==g)lg.insertBefore(q,g)});
+  g.addEventListener('pointermove',e=>{if(!z)return;const o=ort(e);schieb(b,o.x-z.x,o.y-z.y)});g.addEventListener('pointerup',e=>{const o=ort(e);if(z&&Math.hypot(o.x-z.a.x,o.y-z.a.y)<8)waehle(wahl===b?null:b);z=null});g.addEventListener('pointercancel',()=>z=null);
+  g.addEventListener('keydown',e=>{const r={ArrowLeft:[-14,0],ArrowRight:[14,0],ArrowUp:[0,-14],ArrowDown:[0,14]}[e.key];if(r){e.preventDefault();schieb(b,b.x+r[0],b.y+r[1])}else if(e.key==='Enter'||e.key===' '){e.preventDefault();waehle(b)}else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();weg(b)}});
+  if(!ruhig)g.animate([{translate:'-30px -420px',rotate:'-50deg',opacity:0},{translate:'46px -270px',rotate:'28deg',opacity:1,offset:.35},{translate:'-34px -120px',rotate:'-20deg',offset:.7},{translate:'0 0',rotate:'0deg'}],{duration:1500,easing:'ease-in-out'})};
+ const schieb=(b,x,y)=>{if(drin(x,y,b.w)){b.x=x;b.y=y;setz(b)}};
+ const ort=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(k.getScreenCTM().inverse());
+ wort.addEventListener('input',()=>{meldung.textContent='';vorschau()});
+ $('#blattform').addEventListener('submit',e=>{e.preventDefault();const t=wort.value.trim();if(!t){meldung.textContent='Schreib zuerst ein Wort auf dein Blatt.';wort.focus();return}
+  if(aendern){const b=aendern;b.t=t;b.w=breite(t);if(!drin(b.x,b.y,b.w))Object.assign(b,platz(b.w));mal(b);setz(b);fertig();meldung.textContent=`Jetzt steht «${t}» auf dem Blatt.`;waehle(null)}else{lege(t);wort.value='';naechst=null;meldung.textContent=`«${t}» liegt in deinem Kreis.`;waehle(null);impuls()}stand();vorschau();wort.focus({preventScroll:true})});
+ $('#leer').onclick=()=>{bl.length=0;lg.replaceChildren();fertig();meldung.textContent='';$('#bildmeldung').textContent='';waehle(null);stand();vorschau()};
+ // Grosse Ansicht für Workshops
+ const voll=o=>{$('#raum').classList.toggle('voll',o);document.body.style.overflow=o?'hidden':'';$('#voll').textContent=o?'Schliessen':'Gross anzeigen';$('#voll').setAttribute('aria-pressed',o);if(o)$('#raum').scrollTop=0;else $('#raum').scrollIntoView({behavior:'instant'})};
+ $('#voll').onclick=()=>voll(!$('#raum').classList.contains('voll'));addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#raum').classList.contains('voll')&&!$('dialog').open)voll(false)});
+ // Bild herunterladen: alles entsteht im Browser, nichts wird verschickt
+ let schrift,laden=window.claude?.use?window.claude.use('downloads').catch(()=>null):null;
+ const alsBild=async()=>{schrift??=await fetch('fonts/bricolage-grotesque.woff2').then(r=>r.blob()).then(b=>new Promise(o=>{const f=new FileReader;f.onload=()=>o(f.result);f.readAsDataURL(b)})).catch(()=>'');
+  const st=getComputedStyle($('#raum')),inn=(k.querySelector('.s').innerHTML+lg.innerHTML).replace(/var\(--([\w-]+)\)/g,(_,n)=>st.getPropertyValue('--'+n).trim().replace(/var\(--([\w-]+)\)/g,(_,m)=>st.getPropertyValue('--'+m).trim())),farbe=getComputedStyle(k).getPropertyValue('--blatttext').trim().replace(/var\(--([\w-]+)\)/,(_,m)=>st.getPropertyValue('--'+m).trim());
+  const s=`<svg xmlns="${NS}" width="1360" height="1640" viewBox="0 0 680 820"><defs>${$('#filter defs')?.innerHTML||''}</defs><style>@font-face{font-family:Bricolage;font-weight:200 800;src:url(${schrift})}text{font-family:Bricolage,sans-serif;font-weight:800;text-anchor:middle;font-size:27px;letter-spacing:-.02em;dominant-baseline:central;fill:${farbe}}</style><rect width="680" height="820" fill="#dcecff"/><g transform="translate(0 -60)">${inn}</g><text x="340" y="782" style="font-size:28px;fill:#2046be">coachery.</text></svg>`;
+  const i=new Image;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);await i.decode();const c=document.createElement('canvas');c.width=1360;c.height=1640;const x=c.getContext('2d');x.drawImage(i,0,0);await new Promise(o=>setTimeout(o,120));x.drawImage(i,0,0);return new Promise(o=>c.toBlob(o,'image/png'))};
+ $('#bild').onclick=async()=>{const m=$('#bildmeldung');if(!bl.length){m.textContent='Leg zuerst ein Blatt in deinen Kreis.';return}m.textContent='Dein Bild wird gemacht …';try{const data=await alsBild();if(laden){const d=await laden;if(!d){m.textContent='Herunterladen geht in dieser Ansicht nicht.';return}await d.save({filename:'mein-raum.png',data})}else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download='mein-raum.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}m.textContent='Dein Bild ist bereit.'}catch(e){m.textContent=e?.code==='declined'?'':'Das Bild konnte nicht gespeichert werden. Versuch es nochmals.'}};
+ vorschau();document.fonts.load('800 27px Bricolage').then(()=>{naechst=null;vorschau()})}
+}</script></body></html>
