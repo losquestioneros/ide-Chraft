@@ -12,4 +12,15 @@ Von Valentin, 31.12.2026. Seit Badi v14 auf der Website.
 | Gegenüber. | Der Handspiegel | Wem begegne ich, wenn ich mich selbst anschaue? |
 | Gesprächsstoff. | Das Stoffetui mit Fragekarten | |
 
-Mögliche gemeinsame Signatur auf den Produkten, noch offen: «Hab & Gut. by coachery.» oder «coachery. Hab & Gut.»
+## Signatur auf den Produkten
+
+Entschieden am 31.12.2026: Jedes Produkt trägt seinen eigenen Namen, darunter «by coachery.»
+
+> Denkzettel.
+> by coachery.
+
+«Hab & Gut. by coachery.» steht nur auf dem Organizer.
+
+## Kartenformat
+
+Entschieden am 31.12.2026: A7 (74 × 105 mm). Die Druckvorlagen unter `entwuerfe/druck` sind dafür berechnet.
