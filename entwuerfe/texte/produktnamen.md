@@ -31,3 +31,13 @@ Seit Badi v15 als Kombi, dieselben Karten in zwei Ausführungen:
 ## Kartenformat
 
 Entschieden am 31.12.2026: A7 (74 × 105 mm). Die Druckvorlagen unter `entwuerfe/druck` sind dafür berechnet.
+
+## coachery. Alltagszeug.
+
+Kleine Kollektion mit Alltagsgegenständen, seit Badi v22 im Lädely. Schlichte Namen ohne eigenen Produktnamen.
+
+| Nr. | Name | Ausführung | Alternative Namen |
+|---|---|---|---|
+| 01 | coachery. Etui | Petrolfarbener Canvas, korallfarbener Reissverschluss, kleine Schlaufe aus Naturseil, dezentes aufgesticktes Coachery-C, Innenfutter in Wasserblau | Kleinkram. · Stiftsache. · Allerlei. · Zeugs. |
+| 02 | coachery. Shopper | Naturbelassener, schwerer Baumwollstoff, dicke Henkel aus weichem Hanfseil, grosszügiger petrolfarbener Schriftzug mit korallfarbenem Punkt, kleine Innentasche für Fragekarten, innen die versteckte Frage «Was trägst du mit dir?» | Tragwerk. · Mittragen. · Tragbar. · Habseligkeiten. · Sack & Pack. |
+| 03 | coachery. Stift | Matter, nachfüllbarer Kugelschreiber, Petrol mit warmweissem Schriftzug, korallfarbener Druckknopf, weitere Farben Koralle, Wasserblau und Warmweiss | Schreibzeug. |
