@@ -523,7 +523,7 @@ BILD.stuhlbuecher=()=>{const T=584,b=[['(Scham)',112,400,'blau','#fff'],['(Grenz
  b.forEach(([n,w,h,f,c],i)=>{const g=i===4?52:0;t+=`<g transform="translate(${x+g} ${T})${g?' rotate(-7.4)':''}"><rect width="${w}" height="${h}" y="${-h}" rx="6" fill="var(--${f})"/><path d="M14 ${-h+30}H${w-14}M14-30H${w-14}" stroke="${c}" stroke-width="4" stroke-linecap="round" opacity=".55"/><text transform="translate(${w/2} ${-h/2}) rotate(-90)" y="13" font-size="39" fill="${c}">${n}</text></g>`;x+=w+5+g});
  return`<path d="M-3000 ${T}H4000V${T+18}H-3000Z" fill="var(--blau)"/>`+t};
 // ---- Licht und Schatten: Gegenstände statt Figuren ----
-const LS=(()=>{const{form,zug,rohr,kreis,bei,seil}=W,P=Math.PI,tint=(t,c)=>t.replace(/<text.*?<\/text>/g,'').replace(/(fill|stroke)="(?!none)[^"]*"/g,`$1="${c}"`);
+const LS=(()=>{const{form,zug,rohr,kreis,bei,seil}=W,P=Math.PI,tint=(t,c)=>t.replace(/<text.*?<\/text>/g,'').replace(/ class="auge"[^>]*/g,'').replace(/(fill|stroke)="(?!none)[^"]*"/g,`$1="${c}"`);
 // Fensterlicht: schräge Felder an der Wand, darin der Schatten eines Zweigs und eines Gegenstands
 let nr=0;const weich=(id,s)=>`<filter id="${id}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${s}"/></filter>`;
 const licht=(x,y,b,h,was='',farbe='var(--licht)',unten=9999)=>{const id='li'+nr++,g=b*.055,m=`transform="matrix(1 .36 0 1 ${x} ${y})"`,r=[[0,0],[1,0],[0,1],[1,1]].map(q=>`<rect ${m} x="${q[0]*(b+g)}" y="${q[1]*(h+g)}" width="${b}" height="${h}" rx="5"/>`).join('');
