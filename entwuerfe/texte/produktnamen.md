@@ -32,7 +32,7 @@ Seit Badi v15 als Kombi, dieselben Karten in zwei Ausführungen:
 
 Entschieden am 31.12.2026: A7 (74 × 105 mm). Die Druckvorlagen unter `entwuerfe/druck` sind dafür berechnet.
 
-## coachery. Alltagszeug.
+## coachery. Alltagszeug
 
 Kleine Kollektion mit Alltagsgegenständen, seit Badi v22 im Lädely. Schlichte Namen ohne eigenen Produktnamen.
 
