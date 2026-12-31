@@ -21,6 +21,13 @@ Entschieden am 31.12.2026: Jedes Produkt trägt seinen eigenen Namen, darunter �
 
 «Hab & Gut. by coachery.» steht nur auf dem Organizer.
 
+## Fragwürdig. und Gesprächsstoff.
+
+Seit Badi v15 als Kombi, dieselben Karten in zwei Ausführungen:
+
+- «Fragwürdig.» ist das Fragenkartenset, mit Papierband.
+- «Gesprächsstoff.» ist das Stoffetui, gefüllt mit «Fragwürdig.»
+
 ## Kartenformat
 
 Entschieden am 31.12.2026: A7 (74 × 105 mm). Die Druckvorlagen unter `entwuerfe/druck` sind dafür berechnet.
