@@ -41,3 +41,4 @@ Kleine Kollektion mit Alltagsgegenständen, seit Badi v22 im Lädely. Schlichte 
 | 01 | coachery. Etui | Petrolfarbener Canvas, korallfarbener Reissverschluss, kleine Schlaufe aus Naturseil, dezentes aufgesticktes Coachery-C, Innenfutter in Wasserblau | Kleinkram. · Stiftsache. · Allerlei. · Zeugs. |
 | 02 | coachery. Shopper | Naturbelassener, schwerer Baumwollstoff, dicke Henkel aus weichem Hanfseil, grosszügiger petrolfarbener Schriftzug mit korallfarbenem Punkt, kleine Innentasche für Fragekarten, innen die versteckte Frage «Was trägst du mit dir?» | Tragwerk. · Mittragen. · Tragbar. · Habseligkeiten. · Sack & Pack. |
 | 03 | coachery. Stift | Matter, nachfüllbarer Kugelschreiber, Petrol mit warmweissem Schriftzug, korallfarbener Druckknopf, weitere Farben Koralle, Wasserblau und Warmweiss | Schreibzeug. |
+| 04 | Mein Platz. by coachery. | Der Coachery-Holzstuhl in Orange, vorerst nur als Idee und als Schatten gezeichnet | |
