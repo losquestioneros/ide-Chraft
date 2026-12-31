@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8">
+<title>Coachery kreativ professionell</title>
+<meta name="claude:search" content="Homepage-Entwurf für die Coachery, Version kreativ professionell. Eine gezeichnete Stube mit zwei Sesseln, Plattenspieler und Blick in den Wald eröffnet die Seite, darunter sieben nummerierte Angebote. Bordeaux, Mint und Gelb, markante Serifenschrift.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Young;src:url(../fonts/young-serif.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Hanken;src:url(../fonts/hanken-grotesk.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--wein:#4b0f2b;--dunkel:#340719;--mint:#c4e6dd;--gelb:#ffc933;--rosa:#f58f9d;--weiss:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:var(--weiss);color:var(--wein);font:17.5px/1.6 Hanken,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1,h2,h3,.logo,.nr,.zitat,li{font-family:Young,Georgia,serif;font-weight:400}
+h1,h2{line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,66px)}h3{font-size:clamp(21px,1.9vw,26px);line-height:1.22;text-wrap:balance}
+a{color:inherit}:focus-visible{outline:3px solid var(--gelb);outline-offset:4px;border-radius:4px}
+svg,img{display:block}
+.band{padding:clamp(60px,8vw,124px) max(5vw,20px)}.in{max-width:1240px;margin:auto}
+.lead{font-size:clamp(19px,1.7vw,22px);line-height:1.5;max-width:34em}
+.wein{background:var(--wein);color:var(--weiss)}.mint{background:var(--mint)}.gelb{background:var(--gelb)}
+.hero{background:var(--wein);color:var(--weiss)}
+header{max-width:1240px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0}
+.hero{padding:0 max(5vw,20px)}
+.logo{font-size:29px;text-decoration:none;display:flex;align-items:center;letter-spacing:-.02em;min-height:44px}.logo svg{width:.6em;height:.6em;margin:.2em .04em 0}
+nav{display:flex;gap:26px}nav a{text-decoration:none;font-weight:500;font-size:16px;line-height:44px}nav a:hover{color:var(--gelb)}
+.szene{max-width:1240px;margin:auto;display:grid;grid-template-columns:1fr 1.12fr;gap:30px 4vw;align-items:end;min-height:min(800px,calc(100svh - 90px))}
+.szene>div{align-self:center;padding:30px 0 60px}
+h1{font-size:clamp(42px,5.7vw,84px)}
+.szene p{margin-top:28px}
+.knopf{display:inline-block;margin-top:34px;background:var(--gelb);color:var(--dunkel);font-weight:650;text-decoration:none;border-radius:99px;padding:13px 26px}.knopf:hover{background:var(--weiss)}
+.szene svg{width:100%;overflow:visible}
+.nr{display:block;font-size:20px;margin-bottom:12px}
+.kopf{display:grid;grid-template-columns:1.2fr 1fr;gap:24px 6vw;align-items:end}
+.vier{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:clamp(40px,5vw,72px)}
+.vier article{border-radius:200px 200px 22px 22px;padding:0 24px 34px;display:flex;flex-direction:column}
+.vier svg{width:100%;height:auto;margin:34px auto 24px;max-width:200px}.vier p{margin-top:12px;font-size:16.5px;line-height:1.5}
+.vier article:nth-child(1){background:var(--gelb)}.vier article:nth-child(2){background:var(--mint)}.vier article:nth-child(3){background:var(--rosa);color:var(--dunkel)}.vier article:nth-child(4){background:var(--wein);color:#fff}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:44px 6vw}
+.zwei h2+p{margin-top:24px}
+.plan{font:600 16px/1 Hanken,sans-serif;letter-spacing:0;background:var(--wein);color:#fff;border-radius:99px;padding:8px 14px;display:inline-block;margin-top:16px}
+.koop h2{font-size:clamp(30px,3.6vw,46px)}.koop h3{margin-top:28px}.koop h3+p{margin-top:6px}
+.wald{display:grid;grid-template-columns:.85fr 1fr;gap:44px 6vw;align-items:center}
+.wald img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;border-radius:999px 999px 22px 22px}
+.wald h3{margin:38px 0 10px}.wald h2+p{margin-top:24px}
+.gast h3{color:var(--gelb);font-size:clamp(27px,3.2vw,42px);margin-bottom:16px}
+.gast .zwei{align-items:center}
+.dreh{animation:dreh 9s linear infinite;transform-origin:226px 220px}@keyframes dreh{to{transform:rotate(1turn)}}
+.text2{display:grid;grid-template-columns:1fr;gap:40px}
+.gast h2+p{margin-top:22px}
+.essays .in{display:grid;grid-template-columns:.6fr 1.6fr;gap:30px 5vw}
+ul{list-style:none;margin:0;padding:0}li{font-size:clamp(23px,2.7vw,37px);line-height:1.18;padding:.6em 0;border-bottom:1.5px solid var(--wein);text-wrap:balance}li:first-child{padding-top:0}li:last-child{border:0}
+.shop .zwei{align-items:center}.shop h3{margin:24px 0 10px}
+footer .in{display:grid;grid-template-columns:auto 1fr;gap:28px 5vw;align-items:center}
+footer img{width:clamp(130px,17vw,220px);aspect-ratio:1;object-fit:cover;object-position:48% 30%;border-radius:50%}
+.zitat{font-size:clamp(28px,4vw,54px);line-height:1.1;text-wrap:balance}footer .mail{display:inline-block;margin-top:22px;font-size:20px;font-weight:600;text-underline-offset:5px;color:var(--gelb)}
+.fuss{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:40px}
+@media(max-width:1020px){.vier{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){nav a:not(:last-child){display:none}.szene,.kopf,.zwei,.wald,.essays .in{grid-template-columns:minmax(0,1fr)}.szene{min-height:0}.szene>div{padding:24px 0 10px}}
+@media(max-width:520px){.vier{grid-template-columns:1fr}footer .in{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="tanne"><path d="M-6 0h12v60h-12z" fill="#5b2a2c"/><path d="M0-190C22-140 40-108 62-84 46-82 40-82 34-84 50-50 66-26 86-6 62 2 30 14 0 14S-62 2-86-6C-66-26-50-50-34-84-40-82-46-82-62-84-40-108-22-140 0-190Z"/><path d="M0-190C22-140 40-108 62-84 46-82 40-82 34-84 50-50 66-26 86-6 62 2 30 14 0 14Z" fill="#06302f" opacity=".22"/></g>
+<g id="sessel"><path d="M22 150l-8 44M150 150l10 44" stroke="#2a0413" stroke-width="9" stroke-linecap="round"/><path d="M8 8C24-16 62-16 70 12L88 104H168C182 104 186 116 184 128L180 152C178 162 170 166 160 166H26C10 166 2 156 0 140L-8 40C-9 26 0 16 8 8Z"/><path d="M88 104H168C182 104 186 116 184 128H70L60 88C70 86 82 92 88 104Z" fill="#fff" opacity=".28"/><path d="M34 78C52 70 70 78 74 96L78 118H150C164 118 168 134 156 140 150 143 144 142 136 142H40Z" fill="#2a0413" opacity=".2"/></g>
+</defs></svg>
+<div class="hero" id="start"><header><a class="logo" href="#start" aria-label="Coachery"><span>C</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#ffc933"/><circle cx="50" cy="50" r="35" fill="none" stroke="#4b0f2b" stroke-width="4"/><circle cx="50" cy="50" r="17" fill="#4b0f2b"/></svg><span>achery</span></a><nav><a href="#workshops">Workshops</a><a href="#supervision">Supervision</a><a href="#unterwegs">Unterwegs</a><a href="#zugast">Zu Gast</a><a href="#essays">Essays</a><a href="#shop">Shop</a><a href="#kontakt">Kontakt</a></nav></header>
+<div class="szene"><div><h1>Manchmal tut es gut, ein Stück gemeinsam zu gehen.</h1><p class="lead">Bei sich bleiben und in Beziehung sein.</p><a class="knopf" href="#kontakt">Kontakt</a></div>
+<svg viewBox="0 0 700 690" role="img" aria-label="Zeichnung: zwei Sessel und ein Plattenspieler vor einem grossen Bogenfenster mit Blick in den Wald">
+<defs><clipPath id="bogen"><path d="M110 560V280a240 240 0 0 1 480 0V560Z"/></clipPath><linearGradient id="himmel" x2="0" y2="1"><stop stop-color="#a8dcd6"/><stop offset="1" stop-color="#fdeec2"/></linearGradient></defs>
+<path d="M92 566V280a258 258 0 0 1 516 0V566Z" fill="#340719"/>
+<g clip-path="url(#bogen)"><path d="M100 30h500v540H100z" fill="url(#himmel)"/><circle cx="420" cy="210" r="62" fill="#ffc933"/>
+<path d="M100 380C200 320 300 350 380 330S540 300 600 340V570H100Z" fill="#8cc9b6"/>
+<g fill="#6ab5a0"><use href="#tanne" transform="translate(300 350) scale(.55)"/><use href="#tanne" transform="translate(240 366) scale(.7)"/><use href="#tanne" transform="translate(500 346) scale(.62)"/><use href="#tanne" transform="translate(360 346) scale(.42)"/></g>
+<path d="M100 430C220 380 330 400 420 385S560 380 600 400V570H100Z" fill="#3f9180"/>
+<path d="M372 388C392 410 330 430 340 460S430 510 380 570H250C330 510 270 480 290 446S360 420 362 388Z" fill="#fbe3b0"/>
+<g fill="#1f6d62"><use href="#tanne" transform="translate(180 440) scale(1.15)"/><use href="#tanne" transform="translate(545 440) scale(1.3)"/><use href="#tanne" transform="translate(462 420) scale(.8)"/></g>
+<path d="M100 520C180 490 240 520 270 560V570H100ZM600 510C520 490 450 520 420 570H600Z" fill="#124e49"/></g>
+<path d="M350 40V560" stroke="#340719" stroke-width="10"/><path d="M110 290H590" stroke="#340719" stroke-width="10"/><path d="M78 556H622V578H78Z" fill="#f58f9d"/><path d="M78 570H622V578H78Z" fill="#340719" opacity=".35"/>
+<ellipse cx="350" cy="652" rx="342" ry="36" fill="#f58f9d"/><ellipse cx="350" cy="652" rx="304" ry="27" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 13" stroke-linecap="round"/>
+<g fill="#ffc933"><use href="#sessel" transform="translate(40 446)"/></g><g fill="#c4e6dd"><use href="#sessel" transform="translate(660 446) scale(-1 1)"/></g>
+<path d="M288 586l-10 66M412 586l10 66" stroke="#2a0413" stroke-width="8" stroke-linecap="round"/><rect x="268" y="560" width="164" height="30" rx="7" fill="#e4572e"/><rect x="268" y="578" width="164" height="12" rx="6" fill="#2a0413" opacity=".25"/><ellipse cx="338" cy="558" rx="56" ry="9" fill="#1c020c"/><ellipse cx="338" cy="557" rx="17" ry="3" fill="#ffc933"/><path d="M412 560V540L372 551" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></div>
+<main>
+<section class="band" id="workshops"><div class="in"><span class="nr">01</span><div class="kopf"><h2>Workshops für Organisationen und Teams</h2><p class="lead">Wir arbeiten mit Situationen, die euch im Berufsalltag beschäftigen. Ihr bringt ein Beispiel aus eurem Fachgebiet mit und probiert aus, was ihr beim nächsten Mal anders machen möchtet.</p></div>
+<div class="vier">
+<article><svg viewBox="0 0 200 170" aria-hidden="true"><ellipse cx="100" cy="122" rx="86" ry="36" fill="#fff"/><path d="M160 96C120 76 30 86 16 120S90 160 140 150 200 120 172 88" fill="none" stroke="#e4572e" stroke-width="10" stroke-linecap="round"/><path d="M76 126C76 84 84 66 100 66S124 84 124 126Z" fill="#4b0f2b"/><circle cx="100" cy="42" r="21" fill="#4b0f2b"/></svg><h3>Bei sich bleiben • Selbstfürsorgliche Grenzen</h3><p>Mit einem Seil steckst du deinen Raum ab. Was gehört zu dir? Wo sagst du Ja, obwohl du Nein meinst? Wie klingt ein Nein, das auch ein Ja zu dir ist?</p></article>
+<article><svg viewBox="0 0 200 170" aria-hidden="true"><path d="M100 160V20" stroke="#4b0f2b" stroke-width="10" stroke-linecap="round"/><path d="M58 26H152L176 44 152 62H58Z" fill="#e4572e"/><path d="M142 72H48L24 90 48 108H142Z" fill="#4b0f2b"/><path d="M76 118H136L152 131 136 144H76Z" fill="#fff"/></svg><h3>Professionell handlungsfähig bleiben</h3><p>Eine Familie braucht Unterstützung, die Schule drängt und der Auftrag ist unklar. Am Beispiel klären wir, wer wofür Verantwortung trägt und was als Nächstes möglich ist.</p></article>
+<article><svg viewBox="0 0 200 170" aria-hidden="true"><ellipse cx="100" cy="86" rx="62" ry="76" fill="#4b0f2b"/><ellipse cx="100" cy="86" rx="50" ry="64" fill="#fff"/><path d="M60 126C64 104 82 98 100 98S136 104 140 126A50 64 0 0 1 60 126Z" fill="#e4572e"/><circle cx="100" cy="70" r="22" fill="#e4572e"/><path d="M64 58L82 34M72 72L98 38" stroke="#c4e6dd" stroke-width="6" stroke-linecap="round" opacity=".8"/></svg><h3>Scham und Selbstwert</h3><p>Was geschieht, wenn sich jemand nach einer Rückmeldung zurückzieht? Wir üben, das Beobachtete anzusprechen und der Person Raum für ihre eigene Sicht zu lassen.</p></article>
+<article><svg viewBox="0 0 200 170" aria-hidden="true"><path d="M22 20H122C134 20 140 28 140 38V78C140 90 132 96 122 96H60L34 118V96H22C12 96 6 88 6 78V38C6 28 12 20 22 20Z" fill="#ffc933"/><path d="M84 66H178C188 66 194 74 194 84V122C194 132 188 140 178 140H168V162L142 140H84C74 140 68 132 68 122V84C68 74 74 66 84 66Z" fill="#c4e6dd"/><g fill="#4b0f2b"><circle cx="106" cy="103" r="7"/><circle cx="131" cy="103" r="7"/><circle cx="156" cy="103" r="7"/></g></svg><h3>Beziehung gestalten • Die Kunst des Zuhörens</h3><p>Wir spielen ein schwieriges Gespräch zweimal durch. Was verändert sich, wenn ich mit meinem ersten Ratschlag warte und noch einmal nachfrage?</p></article>
+</div></div></section>
+
+<section class="band mint" id="supervision"><div class="in zwei"><div><span class="nr">02</span><h2>Supervision</h2><span class="plan">in Planung</span><p class="lead" style="margin-top:24px">Systemische Supervision für Fachpersonen und Teams. Im Einzelgespräch geht es um die eigene Rolle und die eigenen Grenzen. In der Fallsupervision betrachten wir eine Situation aus mehreren Blickwinkeln. In der Teamsupervision klären wir, wie wir zusammenarbeiten und welche Absprachen uns fehlen.</p></div>
+<div class="koop"><span class="nr">03</span><h2>Mögliche Kooperationen</h2><h3>Coachery × Kumea</h3><p>Nähe und Distanz in der Familienbegleitung. Ein Workshop für soziale Teams.</p><h3>Coachery × Fragerei</h3><p>Die Kunst des Fragens (&amp; des Nachfragens &amp; des Zuhörens) für Familien, Paare und Freundschaften.</p></div></div></section>
+
+<section class="band" id="unterwegs"><div class="in wald"><img src="../bilder/wald-geste.jpg" alt="Valentin Lerchi lädt auf einem Waldweg zum Mitgehen ein"><div><span class="nr">04</span><h2>Unterwegs</h2><p class="lead">Systemisches Einzelcoaching im Wald, bei dir zu Hause oder «i dä Stubä». Du bestimmst, wo wir uns treffen und worüber du sprechen möchtest.</p><h3>Mein Raum im Wald</h3><p>Du legst mit einem Seil einen Kreis. Für alles, was dir Freude bereitet, dir leichtfällt oder dich ausmacht, legst du ein Blatt hinein. Was fällt dir auf, wenn du das Ganze vor dir siehst?</p></div></div></section>
+
+<section class="band wein gast" id="zugast"><div class="in zwei"><div class="text2"><div><span class="nr">05</span><h2>Zu Gast</h2><p class="lead">Lesungen, Gespräche und Schallplatten. Die Idee für «i dä Stubä» ist eine gemütlich eingerichtete Garage mit Teppich, warmem Licht und einem Plattenspieler.</p></div><div><h3>Ein Abend, eine Platte, eine Frage.</h3><p>Zum Auftakt ein kurzer Essay über innere Freundschaft. Dann eine Plattenseite lang Zeit für die Frage «Wie rede ich mit mir, wenn mir etwas misslingt?» Wer mag, erzählt. Zuhören reicht auch.</p></div></div>
+<svg viewBox="0 0 500 440" aria-hidden="true"><rect y="12" width="500" height="428" rx="30" fill="#2a0413"/><rect width="500" height="424" rx="30" fill="#e4572e"/><circle cx="226" cy="220" r="190" fill="#c23f1a"/><g class="dreh"><circle cx="226" cy="220" r="178" fill="#1c020c"/><g fill="none" stroke="#4b2434" stroke-width="2"><circle cx="226" cy="220" r="162"/><circle cx="226" cy="220" r="146"/><circle cx="226" cy="220" r="130"/><circle cx="226" cy="220" r="114"/><circle cx="226" cy="220" r="98"/></g><path d="M226 220L140 64A178 178 0 0 1 196 45ZM226 220L312 376A178 178 0 0 1 256 395Z" fill="#fff" opacity=".12"/><circle cx="226" cy="220" r="66" fill="#ffc933"/><path d="M226 154a66 66 0 0 1 0 132Z" fill="#f58f9d"/><circle cx="226" cy="220" r="7" fill="#1c020c"/></g><circle cx="436" cy="84" r="34" fill="#340719"/><path d="M436 84V250L352 316" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M366 288l24 26-40 34-22-26Z" fill="#c4e6dd"/><circle cx="436" cy="84" r="14" fill="#c4e6dd"/><circle cx="440" cy="368" r="22" fill="#ffc933"/></svg></div></section>
+
+<section class="band gelb essays" id="essays"><div class="in"><div><span class="nr">06</span><h2>Essays</h2></div><ul><li>Wann habe ich eigentlich angefangen, mich für mich zu schämen?</li><li>Wie viel Verantwortung für dich gehört eigentlich mir?</li><li>Würde ich mit einem Freund so sprechen, wie ich mit mir spreche?</li><li>Was kostet mich mein Ja?</li><li>Kann ich bei mir bleiben und gleichzeitig bei dir sein?</li><li>Was, wenn ich dich einfach mal verstehen möchte?</li><li>Über die Schwierigkeit, nichts tun zu müssen.</li></ul></div></section>
+
+<section class="band shop" id="shop"><div class="in zwei"><div><span class="nr">07</span><h2>Shop</h2><h3>Werkzeuge für Menschen, die mit Menschen arbeiten</h3><p>Fragen für Coaches, systemische Fragekarten, Skalierungswerkzeuge, Workshopmaterialien, Reflexionshefte und kleine Publikationen mit Fragerei.</p></div>
+<svg viewBox="0 0 500 330" aria-hidden="true"><g font-family="Young,serif" text-anchor="middle"><g transform="rotate(-13 130 180)"><rect x="50" y="54" width="170" height="240" rx="16" fill="#c4e6dd"/><text x="135" y="212" font-size="120" fill="#4b0f2b">?</text></g><g transform="rotate(12 370 180)"><rect x="284" y="50" width="170" height="240" rx="16" fill="#4b0f2b"/><path d="M310 230H428M310 230V216M349 230V216M389 230V216M428 230V216" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="389" cy="180" r="19" fill="#f58f9d"/></g><rect x="160" y="26" width="180" height="256" rx="16" fill="#ffc933"/><text x="250" y="210" font-size="160" fill="#e4572e">?</text></g></svg></div></section>
+</main>
+<footer class="band wein" id="kontakt"><div class="in"><img src="../bilder/portrait.jpg" alt="Porträt von Valentin Lerchi"><div><p class="zitat">Bei sich bleiben und in Beziehung sein.</p><a class="mail" href="mailto:kontakt@idechraft.ch">kontakt@idechraft.ch</a></div><div class="fuss"><span>Valentin Lerchi / Winterthur</span><a href="#start">Nach oben</a></div></div></footer>
+</body></html>
