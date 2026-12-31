@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de-CH"><head><meta charset="utf-8">
 <title>Coachery 09 Papeterie Extended</title>
-<meta name="claude:search" content="Homepage-Entwurf für Coachery in der Farbwelt Papeterie Extended: kastanienbraune Schrift auf Papierweiss, dazwischen Hafermilch, Pistazienmilch, Puderblau und Vanille wie verschiedene Papiersorten. Gelber Stuhl, Figuren, Bücherregal, Lädely und Theke.">
+<meta name="claude:search" content="Homepage-Entwurf für Coachery in der Farbwelt Papeterie Extended: kastanienbraune Schrift auf Papierweiss, dazwischen Hafermilch, Pistazienmilch, Puderblau und Vanille wie verschiedene Papiersorten. Stuhl mit Fragekarten, Figuren, Bücherregal, Lädely und Theke.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <style>
 @font-face{font-family:Bricolage;src:url(fonts/bricolage-grotesque.woff2) format('woff2');font-weight:200 800;font-display:swap}
@@ -296,24 +296,25 @@ body{--weiss7:var(--creme)}#laedeli{overflow:clip;isolation:isolate}#laedeli .in
 .punkt{color:var(--gelb)}#laedeli .kiosk-im-laden{margin-top:clamp(28px,3vw,44px)}
 .leer .kante{background:none;box-shadow:none;border:2px dashed;margin-top:26px;display:grid;gap:8px;align-content:start;justify-items:center}.leer .kante h3{font-size:clamp(19px,1.7vw,25px);line-height:1.1;margin:0}.leer .kante h3::first-letter{text-transform:uppercase}.leer .kante a{font-weight:600;line-height:32px}.preisfeld{font-weight:700;border:2px dashed;border-radius:8px;padding:2px 12px}
 @media(max-width:800px){.brett.vier{row-gap:36px}.brett.vier,.brett.leer{grid-template-columns:repeat(2,minmax(0,1fr))}.brett{--bild:120px;margin-inline:-6px}.platz>svg{width:96%}}
-body{--karte2:#b7e3d2}
+body{--karte2:#b7e3d2}body{--t1:#eadcc6;--t2:#fffefa;--t3:#d6c3a5}.gezogen{margin-top:18px}
+
 /* 09 Papeterie Extended: Papierweiss dominiert, dazwischen vier helle Papiersorten, klare Kanten */
 body{--hafer:#f8f1e5;--pistazie:#edf6ef;--vanille:#fff6d9;--puder:#eaf1f8;--hell:#f8f1e5;--weiss5:#fff6d9;--karte2:#b7e3d2;background:var(--creme)}
 body,.t-creme,.t-hell{--mittel:#b7e3d2;--f3:#f8f1e5;--schatten:#e9dcc6;--stift:#a5dcc8;--deck:.82}
 .haf{background:var(--hafer)}.pis{background:var(--pistazie)}.van{background:var(--vanille)}
-.oben45{background:var(--creme)!important;--licht:#fff6d9;--schatten:#eedfb3}#zweikarten{--stuhl:#ffd449}.antwort.ja{background:var(--blau)!important;color:#fffefa}
+.oben45{background:var(--creme)!important;--licht:#fff6d9;--schatten:#eedfb3}body{--t1:#f8f1e5;--t2:#b7e3d2;--t3:#ebdec9}
 .slot,.chat article,.chat article p,input,textarea{color:var(--blau)!important}.slot{background:var(--hafer)}.haf .slot,.pis .slot,.essays .slot,.van .slot{background:#fffefa!important}
 #workshops{--schatten:#eee4d3}.chat article:not(.leer){background:var(--creme)!important}.chat article.leer{color:var(--blau);box-shadow:inset 0 0 0 3px #e6d8c1}.chat article.leer h3{color:var(--blau)}.leer .art,.inputs .art{background:var(--blau);color:#fffefa}.haf details{box-shadow:inset 0 0 0 3px #e6d8c1}.haf details.ganz,.haf details.ueb,.haf .ueb details{box-shadow:none}
 #supervision,#coaches{--hell:#f8f1e5;--schatten:#e9dcc6}
 .raum form{background:var(--hafer)}#raum{--boden:#f8f1e5;--wahl:#603b2d;--vor:#603b2d;--blatttext:#603b2d}
-.weg{--stuhl:#ffd449;--creme:#edf6ef;--hell:#fffefa;--schatten:#dbeadf}
+.weg{--creme:#edf6ef;--hell:#fffefa;--schatten:#dbeadf}
 .gast h3,.lauf{color:var(--blau)}.gast{--f3:#b7e3d2}.gast .druck{fill:#b7e3d2}
 .essays{background:var(--puder);--licht:#fffefa;--schatten:#cad9e9;--deck:.92}.pis{--deck:.95}
 #laedeli{--hell:#fff6d9;--licht:#fffefa;--schatten:#f0e0ad;--schatten5:#ead596}
 .set{background:var(--hafer);--licht:#fffefa;--schatten:#e6d8c0}
 .ich{background:var(--creme);--stift:#a5dcc8;--deck:.82;position:relative}.fusslogo{--logo:#603b2d}
 .kontakt{position:relative}.kontakt::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:var(--blau)}
-:root{--navbg:#f8f1e5;--navink:#603b2d}.gezogen{margin-top:18px}
+:root{--navbg:#f8f1e5;--navink:#603b2d}
 .klingel{position:absolute;bottom:0;left:calc(50% - 104px);width:clamp(74px,7.4vw,112px);height:auto;z-index:2}
 @media(max-width:800px){.klingel{left:max(4.5vw,18px);width:78px}}
 </style></head><body>
@@ -599,11 +600,11 @@ $('#platte').onclick=()=>{const o=$('#platte').classList.toggle('an'),a=$('#ton'
  k.onclick=()=>{hinten=!hinten;if(!hinten)froh=true;k.setAttribute('aria-pressed',hinten);s.setAttribute('aria-label',hinten?'Dieselben Rucksäcke, jetzt offen: Fragekarte, Seil, Blatt und Heft schauen heraus':'Ein grosser und ein kleiner Rucksack, beide zu');if(ruhig)return zeig();s.classList.add('dreht');setTimeout(()=>{zeig();s.classList.remove('dreht')},190)}}
 // Zwei Figuren halten je eine Karte, nur eine davon lässt sich ziehen
 {const s=$('#zweikarten'),feld=$('.gezogen'),P=Math.PI,R=200,X2=446,FRAGE={ja:'Welcher Frage weichst du gerade aus?',nein:'Welchen Rat gibst du anderen, den du selbst nicht befolgst?'};
- const SX=150,SY=66,SS=2.12,WAND=596,karte=(x,y,d,f,wer)=>`<g class="zugkarte" data-wer="${wer}" role="button" tabindex="0" aria-label="Karte ${wer==='ja'?'links':'rechts'}: Frage ziehen" transform="translate(${x} ${y}) rotate(${d})"><rect x="-90" y="-112" width="180" height="224" fill="transparent"/><g class="wipp">${W.form('M-62-88Q-70-88-70-78V78Q-70 88-60 88H60Q70 88 70 78V-78Q70-88 60-88Z',f)}<text y="42" font-size="120" fill="${f==='blau'?'#fffefa':'var(--blau)'}" text-anchor="middle">?</text></g></g>`;
+ const SX=150,SY=66,SS=2.12,WAND=596,karte=(x,y,d,f,wer)=>`<g class="zugkarte" data-wer="${wer}" role="button" tabindex="0" aria-label="Karte ${wer==='ja'?'links':'rechts'}: Frage ziehen" transform="translate(${x} ${y}) rotate(${d})"><rect x="-90" y="-112" width="180" height="224" fill="transparent"/><g class="wipp">${W.form('M-62-88Q-70-88-70-78V78Q-70 88-60 88H60Q70 88 70 78V-78Q70-88 60-88Z',f)}<text y="42" font-size="120" fill="var(--blau)" text-anchor="middle">?</text></g></g>`;
  const SCHILDCHEN=true?`<a href="#laedeli" class="amstuhl" aria-label="Lädely"><rect x="466" y="214" width="190" height="170" fill="transparent"/><g class="pendelt"><path d="M486 226C500 262 520 276 545 288" fill="none" stroke="var(--dreh)" stroke-width="5" stroke-linecap="round"/><g transform="translate(540 284) rotate(9)"><path d="M0 0L26-34H150Q160-34 160-24V24Q160 34 150 34H26Z" fill="var(--creme)"/><path d="M0 0L26-34H150Q160-34 160-24V24Q160 34 150 34H26Z" fill="none" stroke="var(--blau)" stroke-width="4" stroke-linejoin="round"/><circle cx="24" cy="0" r="7" fill="var(--blau)"/><text x="94" y="13" font-size="35" fill="var(--blau)">Lädely<tspan fill="var(--gelb)">.</tspan></text></g></g></a>`:'';
  const mal=g=>{const st=B(SX,SY,SS,W.stuhl()),sch=LS.tint(B(SX+128,SY+162,SS*1.04,W.stuhl()),'var(--schatten)');
   const beine=[[20,298],[56,284],[144,284],[180,298]].map(([a,b])=>{const x=SX+a*SS,y=SY+b*SS,q=x+176*.62;return`M${x-9} ${y}L${q-9} ${WAND}H${q+13}L${x+13} ${y+6}Z`}).join('');
-  s.innerHTML=LS.licht(70,-210,390,300,sch,'var(--licht)')+`<ellipse cx="362" cy="688" rx="322" ry="62" fill="#f8f1e5"/><ellipse cx="362" cy="688" rx="292" ry="50" fill="none" stroke="#b7e3d2" stroke-width="7"/><ellipse cx="392" cy="690" rx="196" ry="30" fill="#ebdec9"/>`+st+(g?'':karte(288,318,-8,'blau','ja')+karte(442,322,10,'karte2','nein'))+SCHILDCHEN};
+  s.innerHTML=LS.licht(70,-210,390,300,sch,'var(--licht)')+`<ellipse cx="362" cy="688" rx="322" ry="62" fill="var(--t1)"/><ellipse cx="362" cy="688" rx="292" ry="50" fill="none" stroke="var(--t2)" stroke-width="7"/><ellipse cx="392" cy="690" rx="196" ry="30" fill="var(--t3)"/>`+st+(g?'':karte(288,318,-8,'f2','ja')+karte(442,322,10,'karte2','nein'))+SCHILDCHEN};
  mal();s.setAttribute('viewBox','40 20 720 744');
  const zieh=k=>{const wer=k.dataset.wer,von=k.getBoundingClientRect(),q=document.createElement('p');q.className='antwort '+wer;q.tabIndex=-1;q.textContent=FRAGE[wer].replace(' –','\u00a0–');feld.replaceChildren(q);mal(wer);s.setAttribute('aria-label','Eine Karte ist gezogen');q.focus({preventScroll:true});
   if(!ruhig){const n=q.getBoundingClientRect();q.animate([{transform:`translate(${von.left+von.width/2-n.left-n.width/2}px,${von.top+von.height/2-n.top-n.height/2}px) scale(.2) rotate(-14deg)`,opacity:.4},{opacity:1,offset:.3},{transform:'none'}],{duration:750,easing:'cubic-bezier(.3,1.25,.5,1)'})}};
