@@ -1,4 +1,4 @@
-# Baut Badi v37: eine Vorschau-Datei (badi-v37.html) und die echten Seiten als Ordner (badi-v37/workshops/index.html …)
+# Baut Badi v38: eine Vorschau-Datei (badi-v38.html) und die echten Seiten als Ordner (badi-v38/workshops/index.html …)
 import os, re, shutil, sys
 from urllib.parse import quote
 H = os.path.dirname(os.path.abspath(__file__)) + '/'
@@ -70,7 +70,7 @@ def nur(wo, h):
     return f'<!--nur:{wo}-->{h}<!--/nur-->'
 
 
-e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v37</title>')
+e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v38</title>')
 e('<html lang="de-CH">', '<html lang="de-CH" data-basis="">')
 
 e('<section class="band fach gischt" id="fachbegleitung">', '<section class="band fach gischt" id="fach">')
@@ -81,14 +81,14 @@ j = t.index('</div><div class="aktion">', i)
 t = t[:i] + '<p class="lead">Ein Ort für Begegnung, Austausch und persönliche wie professionelle Entwicklung.</p><p class="lead">Hier wird gelacht, gefragt &amp; nachgefragt, zugehört und Wissen geteilt.</p></div>' + t[j:]
 i = t.index('<h1><span class="rundums">')
 j = t.index('</h1>', i)
-t = t[:i] + '<h1><span class="rundums">Workshops,</span> <span class="rundums">systemische Supervision</span> <span class="rundums">&amp; <span class="m">' + STRICH + 'Coaching</span>' + P + '</span>' + t[j:]
+t = t[:i] + '<h1><span class="rundums">Workshops,</span> <span class="rundums">systemische Supervision</span> <span class="rundums">&amp; nat<span class="uepunkte">ü</span>rlich <span class="m">' + STRICH + 'Coaching</span>.</span>' + t[j:]
 i = t.index('<div class="in einstieg">')
 j = t.index('<main>', i)
 held = t[i:j].rstrip()
 assert held.endswith('</div>')
 t = t[:i] + marke('start', held[:-6].replace('<div class="in einstieg">', '<div class="in einstieg" data-auf="start">', 1)) + '</div>\n' + t[j:]
 e('<a class="btn" href="#workshops">Angebote entdecken', '<a class="btn" href="#angebote">Angebote entdecken')
-_h = lambda d, w=5: f'<path d="{d}" stroke="#8a6431" stroke-width="{w}"/><path d="{d}" stroke="#dcb878" stroke-width="{w - 1.6}"/><path d="{d}" stroke="#a87b3e" stroke-width="{w - 1.4}" stroke-linecap="butt" stroke-dasharray="1.3 3"/>'
+_h = lambda d, w=5: f'<path d="{d}" stroke="#b3a486" stroke-width="{w}"/><path d="{d}" stroke="#fbf4e4" stroke-width="{w - 1.6}"/><path d="{d}" stroke="#cdbd9c" stroke-width="{w - 1.4}" stroke-linecap="butt" stroke-dasharray="1.3 3"/>'
 SCHLAUFE = '<svg class="schlaufe" viewBox="0 0 22 50" aria-hidden="true"><circle cx="11" cy="8" r="4.600" fill="#04252b" opacity=".45"/><circle cx="11" cy="42" r="4.600" fill="#04252b" opacity=".45"/><g fill="none" stroke-linecap="round">' + _h('M11 8V42', 4.6) + '</g></svg>'
 AUFHAENGER = ('<svg class="aufhaenger" viewBox="0 0 600 124" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">' + _h('M300 22L30 112', 6) + _h('M300 22L570 112', 6)
               + _h('M22 104C18 116 40 122 40 110C40 100 20 104 26 116L16 124', 5) + _h('M578 104C582 116 560 122 560 110C560 100 580 104 574 116L584 124', 5)
@@ -340,8 +340,9 @@ CSS = '''
 .wseite .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(34px,5vw,90px);align-items:start}.wseite{overflow:clip;scroll-margin-top:10px}.wtext{padding-top:clamp(0px,7vw,110px)}.wgross{margin:0;font:800 clamp(24px,2.3vw,35px)/1.16 Bricolage,sans-serif;letter-spacing:-.032em;text-wrap:pretty}.wtext details.ganz{margin-top:28px}.wseite .tafelwerk{width:100%}.wseite .ttitel{font-size:clamp(31px,3.7vw,52px)}.wseite .thinweis{font-style:normal}.wtext .finger{display:block;width:min(58%,230px);height:auto;margin:0 0 26px}.wtext .querlink{margin-top:18px}.wumgekehrt .wtext{order:2}
 .fakt{display:block;cursor:default;min-height:0;padding:28px var(--einzug) 24px}.fakt>b{display:block;font-size:clamp(22px,2vw,28px)}.fakt>span{display:block;margin-top:6px;font-size:clamp(17px,1.3vw,19px);line-height:1.42}.rolle li:nth-child(2) .fakt{background:var(--apri)}.rolle li:nth-child(3) .fakt{background:var(--wasser)}.brettli.anfrage{background:#ff8f66;min-height:0;padding:28px var(--einzug) 24px}.anfrage>span{display:block}.anfrage b{display:block;font-size:clamp(22px,2vw,28px)}.anfrage b+span{display:block;margin-top:5px;font-size:17px;text-decoration:underline;text-underline-offset:.2em}
 .etikett .schlaufe{left:80%}.etikett>span{display:block;width:fit-content;margin-left:80%;transform:translateX(-50%);white-space:nowrap;padding:20px 24px 13px;border-radius:12px;background:#fffaf4;box-shadow:inset 0 0 0 3px var(--blau);font:800 18px/1.1 Bricolage,sans-serif;letter-spacing:-.02em}
-.probierraum{text-align:center}.probierraum .lead{margin:16px auto 0}.probierraum svg#raumbild{display:block;width:min(100%,720px);height:auto;margin:clamp(6px,1vw,16px) auto 0;overflow:visible}.regler{display:flex;align-items:center;gap:16px;width:min(100%,520px);margin:18px auto 0;font-size:18px}.regler input{flex:1;appearance:none;-webkit-appearance:none;height:48px;margin:0;background:none;cursor:pointer}.regler input::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:repeating-linear-gradient(115deg,#fbeccd 0 7px,#d9bb88 7px 9px);box-shadow:0 0 0 2px #d3b078}.regler input::-moz-range-track{height:12px;border-radius:9px;background:repeating-linear-gradient(115deg,#fbeccd 0 7px,#d9bb88 7px 9px);box-shadow:0 0 0 2px #d3b078}.regler input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-16px;border:4px solid var(--blau);border-radius:50%;background:#ff8f66}.regler input::-moz-range-thumb{width:36px;height:36px;border:4px solid var(--blau);border-radius:50%;background:#ff8f66}.regler input:focus-visible{outline:3px solid var(--blau);outline-offset:4px;border-radius:30px}
+.probierraum{text-align:center}.probierraum .lead{margin:16px auto 0}.probierraum svg#raumbild{display:block;width:min(100%,720px);height:auto;margin:clamp(6px,1vw,16px) auto 0;overflow:visible}.regler{display:flex;align-items:center;gap:16px;width:min(100%,520px);margin:18px auto 0;font-size:18px}.regler input{flex:1;appearance:none;-webkit-appearance:none;height:48px;margin:0;background:none;cursor:pointer}.regler input::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:repeating-linear-gradient(115deg,#fbf4e4 0 7px,#d3c4a5 7px 9px);box-shadow:0 0 0 2px #c3b393}.regler input::-moz-range-track{height:12px;border-radius:9px;background:repeating-linear-gradient(115deg,#fbf4e4 0 7px,#d3c4a5 7px 9px);box-shadow:0 0 0 2px #c3b393}.regler input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-16px;border:4px solid var(--blau);border-radius:50%;background:#ff8f66}.regler input::-moz-range-thumb{width:36px;height:36px;border:4px solid var(--blau);border-radius:50%;background:#ff8f66}.regler input:focus-visible{outline:3px solid var(--blau);outline-offset:4px;border-radius:30px}
 .weitere .chat{margin-top:0}
+@supports((-webkit-background-clip:text) or (background-clip:text)){.uepunkte{background:linear-gradient(#ff8f66 0 31%,var(--blau) 31%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}@media(forced-colors:active){.uepunkte{background:none;-webkit-text-fill-color:currentColor}}
 .titellink{color:inherit;text-decoration:none}.titellink:focus-visible{outline:3px solid var(--blau);outline-offset:6px;border-radius:8px}.titellink .stift{transition:fill .25s,fill-opacity .25s}@media(hover:hover){.titellink:hover .stift{fill:#7cc8c3;fill-opacity:1}}
 .stuhlband{padding-block:clamp(36px,5vw,80px)}.stuhlband svg{display:block;width:min(92%,1100px);margin-inline:auto;height:auto;overflow:visible}
 @media(max-width:1100px){}@media(max-width:800px){.bildkopf .in,.wseite .in{grid-template-columns:minmax(0,1fr)}.wtext{padding-top:0}.wumgekehrt .wtext{order:0}.kfrage{margin-top:20px}.fassung .lead,.lead{font-size:17px}.stuhlband svg{width:112%;margin-left:-6%}}@media(max-width:340px){.bbild{width:84px}.brettli{gap:12px}.tafelwerk{--einzug:32px!important}.brettli b{font-size:21px}}@media(max-width:560px){.stuhlband{overflow:clip}}
@@ -367,10 +368,12 @@ CSS = '''
 '''
 i = t.index('</style>')
 t = t[:i] + CSS + t[i:]
-open(O + 'badi-v37.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
+for _a, _b in (('#d3b078', '#c3b393'), ('#d9bb88', '#d3c4a5'), ('#fbeccd', '#fbf4e4'), ('#c79f62', '#bfae8d'), ('#8a6431', '#b3a486'), ('#dcb878', '#fbf4e4'), ('#a87b3e', '#cdbd9c'), ('--seil:#fff1d2', '--seil:#fdf6e8')):
+    t = t.replace(_a, _b)
+open(O + 'badi-v38.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
 
 # ---------- Die echten Seiten ----------
-Z = O + 'badi-v37/'
+Z = O + 'badi-v38/'
 G = Z + 'gemeinsam/'
 for d in ('fonts', 'bilder', 'ton'):
     os.makedirs(G + d, exist_ok=True)
