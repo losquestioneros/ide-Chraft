@@ -61,7 +61,7 @@ ANGEBOTE = {
  'werkzeugkasten': dict(
   titel='Interaktiver Werkzeugkasten', zusatz='ein wachsendes Toolkit', kurz='Praxiswissen und Austausch',
   anlass='Best Practice, gemeinsamer Werkzeugkoffer &amp; Austausch unter Coaches.', ziel='Von Coaches für Coaches, von Coaches für Coachees',
-  ablauf='Zwei Werkzeuge sind frei zugänglich. Weitere können nach einer Registrierung genutzt werden.', status=('plan', 'Im Aufbau, zwei Werkzeuge sind frei'), knopf='Kontakt aufnehmen', betreff='Werkzeugkasten für Coaches', etikett='Im Aufbau', liste='Was mit der Zeit dazukommt', quer=('laden', 'Zeugs für Coaches'),
+  ablauf='Zwei Werkzeuge sind frei zugänglich. Weitere können nach einer Registrierung genutzt werden.', status=('plan', 'Im Aufbau, zwei Werkzeuge sind frei'), knopf='Kontakt aufnehmen', betreff='Werkzeugkasten für Coaches', etikett='Im Aufbau', liste='Was mit der Zeit dazukommt',
   aufgaben=['Systemische Fragen', 'Coachingmethoden', 'Digitale Skalierungs&shy;instrumente', 'Seilübungen', 'Ressourcensammlungen', 'Arbeitsblätter', 'Erfahrungswissen aus der Praxis', 'Kollegialer Austausch']),
  'zu-gast': dict(
   titel='Zu Gast.', zusatz=f'by coachery{P}', kurz='Events und Lesungen', etikett='In Planung', liste='Mögliche Themenabende',

@@ -1,4 +1,4 @@
-# Baut Badi v45: eine Vorschau-Datei (badi-v45.html) und die echten Seiten als Ordner (badi-v45/workshops/index.html …)
+# Baut Badi v46: eine Vorschau-Datei (badi-v46.html) und die echten Seiten als Ordner (badi-v46/workshops/index.html …)
 import os, re, shutil, sys
 from urllib.parse import quote
 H = os.path.dirname(os.path.abspath(__file__)) + '/'
@@ -29,13 +29,8 @@ def status(o):
     return ''.join(f'<span class="stand {a}">{x}</span>' for a, x in [o['status']] + ([o['status2']] if 'status2' in o else []))
 
 
-def post(o, klasse='btn'):
-    return f'<a class="{klasse}" href="mailto:{MAIL}?subject={quote(o["betreff"])}">{o["knopf"]}</a>'
-
-
 def fakten(o):
-    z = [('Anlass', text(o['anlass'])), ('Zielgruppe', text(o['ziel'])), ('Ablauf', text(o['ablauf'])), ('Status', status(o)),
-         ('Kontakt', f'{post(o)}<a class="adresse" href="mailto:{MAIL}?subject={quote(o["betreff"])}">{MAIL}</a>')]
+    z = [('Anlass', text(o['anlass'])), ('Zielgruppe', text(o['ziel'])), ('Ablauf', text(o['ablauf'])), ('Status', status(o))]
     return '<dl class="fakten">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in z) + '</dl>'
 
 
@@ -61,7 +56,7 @@ def nur(wo, h):
     return f'<!--nur:{wo}-->{h}<!--/nur-->'
 
 
-e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v45</title>')
+e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v46</title>')
 e('<html lang="de-CH">', '<html lang="de-CH" data-basis="">')
 
 e('<section class="band fach gischt" id="fachbegleitung">', '<section class="band fach gischt" id="fach">')
@@ -131,9 +126,8 @@ FREI = ('<section class="band himmel zugang" id="zugang" data-auf="coaches"><div
 extra = {
     'supervision': raum('supervision', moebel.kartei(('fachbegleitung', 'systemische-supervision'), 'Supervision &amp; Fachbegleitung')),
     'unterwegs': raum('unterwegs', moebel.wegweiser(('sozialberatung', 'schulbesuche', 'im-wald')), kennung='wohin'),
-    'coaches': raum('coaches', f'<svg class="at-licht" data-bild="regallicht" viewBox="0 0 900 700" aria-hidden="true"></svg><div class="pl-paar"><div>{satz("werkzeugkasten")}{regal.wege()}{moebel.anfrage("werkzeugkasten")}</div>{moebel.kommode("werkzeugkasten")}</div><svg class="at-pflanze" data-bild="pflanze" viewBox="-70 -190 140 196" aria-hidden="true"></svg>', 'at-wand at-raum', 'werkzeuge') + marke('coaches', regal.html(STRICH3)),
-    'zu-gast': raum('zu-gast', moebel.plattenstaender('zu-gast') + f'<div class="pl-paar pl-angaben"><div>{satz("zu-gast")}</div><div>{moebel.angaben("zu-gast", (ANGEBOTE["zu-gast"]["liste"],))}</div></div>', kennung='plattenstaender'),
-    'essays': raum('essays', f'<div class="pl-paar"><div>{satz("essays")}</div><div>{moebel.angaben("essays")}</div></div>'),
+    'coaches': raum('coaches', f'<svg class="at-licht" data-bild="regallicht" viewBox="0 0 900 700" aria-hidden="true"></svg><div class="pl-paar"><div>{satz("werkzeugkasten")}{regal.wege()}</div>{moebel.kommode("werkzeugkasten")}</div><svg class="at-pflanze" data-bild="pflanze" viewBox="-70 -190 140 196" aria-hidden="true"></svg>', 'at-wand at-raum', 'werkzeuge') + marke('coaches', regal.html(STRICH3)),
+    'zu-gast': raum('zu-gast', moebel.plattenstaender('zu-gast') + f'<div class="pl-paar pl-angaben"><div>{satz("zu-gast")}</div><div>{moebel.angaben("zu-gast", (ANGEBOTE["zu-gast"]["liste"],), False)}</div></div>', kennung='plattenstaender'),
     'laden': band('laden', angebot('laden')),
 }
 e('Dieser Workshop unterstützt Ihr Team dabei', 'Dieser Workshop unterstützt euer Team dabei')
@@ -147,7 +141,7 @@ _inputs = re.search(r'<div class="inputs">.*?</details></div>', t[_i:], re.S)[0]
 for h in _leer + [_inputs]:
     e(h, '')
 extra['workshops'] = (raum('workshops', '<div class="fb-tisch">' + moebel.faltblatt('bei-sich-bleiben', '<svg data-bild="f-beisich" viewBox="90 0 620 580" aria-hidden="true"></svg>')
-    + moebel.faltblatt('umgang-mit-scham', _finger, um=True) + '</div><p class="querlink"><a href="#schulbesuche">Für Schulen: Schulbesuche zu spezifischen Themen (Idee)</a></p>', 'wasser', 'faltblaetter') + marke('workshops',
+    + moebel.faltblatt('umgang-mit-scham', _finger, um=True) + '</div>', 'wasser', 'faltblaetter') + marke('workshops',
     '<section class="band puder probierraum" data-auf="workshops"><div class="in"><h2>Mein Raum</h2><p class="lead"><i>(Mit einem Seil legst du deinen eigenen Raum. Wie viel Platz brauchst du?)</i></p>'
     '<svg id="raumbild" viewBox="0 0 800 590" role="img" aria-label="Eine Figur steht in ihrem Seilkreis"></svg><label class="regler"><span><i>(eng)</i></span><input type="range" id="raumregler" min="0" max="100" value="34" aria-label="Grösse des Seilkreises"><span><i>(weit)</i></span></label></div></section>')
     + marke('workshops', f'<section class="band t-creme weitere" data-auf="workshops"><div class="in"><div class="chat">{"".join(_leer)}</div>{_inputs}</div></section>'))
@@ -160,7 +154,7 @@ for sid, wo in WO:
     h = t[a:b]
     assert h.count('<section') == 1, sid
     h = h.replace('<section', f'<section data-auf="{wo.replace(",", " ")}"', 1)
-    vor = {'workshops': extra['workshops'], 'raum': extra['coaches'], 'supervision': extra['supervision'], 'unterwegs': extra['unterwegs'], 'gast': extra['zu-gast'], 'lesestoff': extra['essays'], }.get(sid, '')
+    vor = {'workshops': extra['workshops'], 'raum': extra['coaches'], 'supervision': extra['supervision'], 'unterwegs': extra['unterwegs'], 'gast': extra['zu-gast'], }.get(sid, '')
     nach = {'raum': marke('coaches', regal.gemeinschaft() + FREI), 'laedeli': extra['laden']}.get(sid, '')
     t = t[:a] + vor + marke(wo, h) + nach + t[b:]
 t = t.replace('<main>', '<main>' + nur('seite', HEIMWEG) + marke('start', einstiege) + koepfe, 1)
@@ -226,11 +220,17 @@ for sid in ('lesestoff', 'laedeli'):
     a, b = h.split('</h2>')
     drin(sid, h, nur('start', a + '</h2>') + nur('start', b))
 
+h = hole('lesestoff', r'<p class="tv "><small>Themen')
+drin('lesestoff', h, nur('seite', f'<div class="essayangaben">{satz("essays")}{moebel.angaben("essays", (), False)}</div>') + h)
 # Startseite: Überschriften führen zur Unterseite, dazu am Ende des Abschnitts ein Knopf «… im Detail»
 e(f'<h3 class="ab">coachery{P} Alltagszeug</h3>', '<h3 class="ab">Alltagszeug.</h3>' + BYLINE)
+drin('workshops', hole('workshops', r'<p class="wahl"><a class="btn"[^>]*>Workshop anfragen</a></p>'), '')
+h = hole('fach', r'<a class="btn"[^>]*>Fachbegleitung anfragen</a>')
+drin('fach', h, '')
+DAZU = {'coaches': '<a class="btn hohl" href="#laden">Zeugs für Coaches</a>', 'workshops': f'<a class="btn hohl" href="mailto:{MAIL}?subject=Workshop">Workshop anfragen</a>', 'fach': h.replace('class="btn"', 'class="btn hohl"')}
 for sid, ziel_, was in (('workshops', 'workshops', 'Workshops'), ('fach', 'supervision', 'Supervision'), ('unterwegs', 'unterwegs', 'Unterwägs'), ('coaches', 'coaches', 'Für Coaches'),
                         ('gast', 'zu-gast', 'Zu Gast'), ('lesestoff', 'essays', 'Essays'), ('laedeli', 'laden', 'Lädely')):
-    ganzunten(sid, ziel_, was + ' im Detail', '<p class="darunter"><a class="btn hohl" href="#laden">Zeugs für Coaches</a></p>' if sid == 'coaches' else '')
+    ganzunten(sid, ziel_, was + ' im Detail', DAZU.get(sid, ''))
 for sid, ziel_ in (('workshops', 'workshops'), ('supervision', 'supervision'), ('unterwegs', 'unterwegs'), ('coaches', 'coaches'), ('gast', 'zu-gast'), ('lesestoff', 'essays'), ('laedeli', 'laden')):
     h = hole(sid, r'<h2[^>]*>.*?</h2>')
     a, b = h.index('>') + 1, h.rindex('</h2>')
@@ -276,14 +276,14 @@ const korall=t=>t.replace(/var\(--blau\)|#0f505c/g,'#ff8f66').replace(/#5b9aa1|#
  // alles, was in einem Seilkreis steht
  imseil=(cx,cy,rx,ry,w,inhalt)=>{const id='se'+gfNr++,r=seilfein(Array.from({length:121},(_,i)=>{const t=-2.2+i/120*Math.PI*2;return[cx+Math.cos(t)*rx,cy+Math.sin(t)*ry]}),w);return r+inhalt+`<clipPath id="${id}"><rect x="${cx-rx-40}" y="${cy}" width="${rx*2+80}" height="${ry+40}"/></clipPath><g clip-path="url(#${id})">${r}</g>`},
  kschatten=(x,y,s=1,f='#083f49')=>`<ellipse cx="${x}" cy="${y-4*s}" rx="${104*s}" ry="${15*s}" fill="${f}" opacity=".09"/>`,
- // Rollschuh: die Öffnung liegt hinter dem Stuhlbein, der Schuh davor; k = wohin sich das Bein oben neigt
- schuhoben=(x,y,s,k)=>`<ellipse cx="${x+k*s}" cy="${y-47*s}" rx="${19*s}" ry="${6.5*s}" fill="#04252b"/>`,
- schuhvorn=(x,y,s,k)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke-linecap="round" stroke-linejoin="round"><path d="M${k-19}-47C${k-19}-30-21-22-21 10H45C45-3 34-11 21-15 16-25 ${k+19}-36 ${k+19}-47Q${k}-38 ${k-19}-47Z" fill="#083f49"/><path d="M${k-19}-47Q${k}-38 ${k+19}-47L${k+18}-38Q${k}-29 ${k-18}-38Z" fill="#fffaf4"/><path d="M30-10C39-6 45 0 45 10H27C26 2 27-5 30-10Z" fill="#ff8f66"/><path d="M-20 4C-14-8-10-16-12-26" fill="none" stroke="#7cc8c3" stroke-width="3.500"/><path d="M${k*.5+4}-27L${k*.5+18}-31M4-19L19-22M9-11L25-14M${k*.5+18}-27L4-19M19-18L9-11" fill="none" stroke="#fffaf4" stroke-width="2.300"/><rect x="-23" y="9" width="70" height="7" rx="3.500" fill="#fffaf4" stroke="#083f49" stroke-width="2"/><path d="M-16 19H40M-8 20V29M32 20V29" stroke="#083f49" stroke-width="5"/><path d="M42 18L53 24" stroke="#083f49" stroke-width="4"/><circle cx="54" cy="26" r="5.500" fill="#ff8f66" stroke="#083f49" stroke-width="2"/>${[-8,32].map(c=>`<circle cx="${c}" cy="32" r="11" fill="#ff8f66" stroke="#083f49" stroke-width="3"/><circle cx="${c}" cy="32" r="4.500" fill="#fffaf4" stroke="#083f49" stroke-width="2"/><path d="M${c-7} 28A8 8 0 0 1 ${c-1} 24.500" fill="none" stroke="#ffd2bf" stroke-width="2"/>`).join('')}</g>`,
- rollstuhlfrei=(x,y,s,a=-5)=>{const H=[[56.8,284,.84,6],[143.2,284,.84,-6]],V=[[21.6,298,1,11],[178.4,298,1,-11]];return`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s}) translate(-100 -298)">${[...H,...V].map(q=>schuhoben(...q)).join('')}${korall(stuhlfein())}${[...H,...V].map(q=>schuhvorn(...q)).join('')}</g>`},
+ // Rollschuh, schlicht: die Öffnung liegt hinter dem Stuhlbein, der Schuh davor; k = wohin sich das Bein oben neigt
+ schuhoben=(x,y,s,k)=>`<ellipse cx="${x+k*s}" cy="${y-45*s}" rx="${18*s}" ry="${5.5*s}" fill="#04252b"/>`,
+ schuhvorn=(x,y,s,k)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke-linecap="round" stroke-linejoin="round"><path d="M${k-18}-45C${k-18}-28-21-20-21 10H44C44-4 33-12 20-15 15-25 ${k+18}-34 ${k+18}-45Q${k}-37 ${k-18}-45Z" fill="#083f49"/><path d="M11-13L24-16M6-23L19-26" stroke="#fffaf4" stroke-width="3"/><rect x="-23" y="9" width="69" height="8" rx="4" fill="#fffaf4"/><circle cx="-7" cy="28" r="11" fill="#ff8f66" stroke="#083f49" stroke-width="3.500"/><circle cx="31" cy="28" r="11" fill="#ff8f66" stroke="#083f49" stroke-width="3.500"/></g>`,
+ rollstuhlfrei=(x,y,s)=>{const H=[[56.8,284,.84,6],[143.2,284,.84,-6]],V=[[21.6,298,1,11],[178.4,298,1,-11]];return`<g transform="translate(${x} ${y}) scale(${s}) translate(-100 -298)">${[...H,...V].map(q=>schuhoben(...q)).join('')}${korall(stuhlfein())}${[...H,...V].map(q=>schuhvorn(...q)).join('')}</g>`},
  // Wegweiser: Pfosten mit Hanfseil; der kleine steht in der Ferne
  wegpfosten=(x,o,u,b)=>`<path d="M${x-b/2} ${u}V${o+b*.4}Q${x-b/2} ${o} ${x} ${o}T${x+b/2} ${o+b*.4}V${u}Z" fill="#e5734a"/><path d="M${x+b*.16} ${u}V${o+b*.1}Q${x+b/2} ${o+b*.1} ${x+b/2} ${o+b*.5}V${u}Z" fill="#b9512b" opacity=".55"/><path d="M${x-b*.24} ${o+b}V${u-b}" stroke="#ffd2bf" stroke-width="${b*.08}" stroke-linecap="round"/>`,
  wickel=(x,y,b,n)=>Array.from({length:n},(_,i)=>{const Y=y+i*b*.36,d=`M${x-b*.56} ${Y+b*.12}L${x+b*.56} ${Y-b*.06}`;return`<path d="${d}" stroke="#b3a486" stroke-width="${b*.42}" stroke-linecap="round"/><path d="${d}" stroke="#fbf4e4" stroke-width="${b*.31}" stroke-linecap="round"/><path d="${[-.34,-.12,.1,.32].map(u=>`M${x+b*u} ${Y+b*(.14-.08*u)}L${x+b*(u+.1)} ${Y-b*.1}`).join('')}" stroke="#cdbd9c" stroke-width="${b*.05}"/>`}).join(''),
- wegklein=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${wegpfosten(0,-300,0,22)}${[[-262,-1,-4],[-204,1,3],[-146,-1,-2]].map(([Y,r,a])=>`<g transform="translate(0 ${Y}) rotate(${a}) scale(${r} 1)"><path d="M-46 -2H84L108 23 84 48H-46Z" transform="translate(0 4)" fill="#b9512b"/><path d="M-46 -2H84L108 23 84 48H-46Z" fill="#ff8f66"/><path d="M-32 12H66M-32 24H80M-32 36H50" stroke="#083f49" stroke-width="5" stroke-linecap="round" opacity=".55"/></g>`).join('')}${wickel(0,-82,22,4)}</g>`;
+ wegklein=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${wegpfosten(0,-300,0,22)}${[[-262,-1,-4],[-204,1,3],[-146,-1,-2]].map(([Y,r,a])=>`<g transform="translate(0 ${Y}) rotate(${a}) scale(${r} 1)"><path d="M-46 -2H84L108 23 84 48H-46Z" transform="translate(0 4)" fill="#b9512b"/><path d="M-46 -2H84L108 23 84 48H-46Z" fill="#ff8f66"/></g>`).join('')}${wickel(0,-82,22,4)}</g>`;
 // Figur im Seilkreis, v = 0 eng bis 1 weit
 const raumfigur=(v,m)=>{const a=118+v*256,h=28+v*70,P=Math.PI,ring=(x,z)=>{const p=[];for(let i=0;i<=40;i++){const t=x+(z-x)*i/40;p.push([400+Math.cos(t)*a,474+Math.sin(t)*h])}return W.seil(p,15,1,1)};return ring(P*.98,P*2.02)+B(200,0,1,W.mensch('nein','ruhe',{m}))+ring(-.06,P+.06)};
 // kleine Topfpflanze, steht auf y
@@ -292,11 +292,11 @@ const mini=(l,um=.0)=>l.map(q=>kschatten(q[0],q[1],q[2])).join('')+l.map(q=>kstu
 Object.assign(BILD,{
  'k-workshops':()=>kschatten(284,140,.38)+kstuhl(284,138,.38)+imseil(116,134,108,23,5,kschatten(76,146,.38)+kschatten(156,146,.38)+kstuhl(76,144,.38)+kkopf(156,144,.38)),
  'k-supervision':()=>mini([[160,102,.28],[106,110,.31],[214,110,.31],[40,150,.41],[280,150,.41]]),
- 'k-unterwegs':()=>rollstuhlfrei(160,142,.5,0),
+ 'k-unterwegs':()=>rollstuhlfrei(160,142,.5),
  'rw-tasse':()=>ktasse(0,0,1).replace(/stroke="#fffaf4" stroke-width="4"/,'stroke="#083f49" stroke-width="4"'),
  'st-workshops':()=>kschatten(880,400,1.05)+kstuhl(880,398,1.08)+imseil(366,408,346,66,14,kschatten(236,426,1.08)+kschatten(490,426,1.08)+kstuhl(236,424,1.08)+kkopf(490,424,1.08)),
  'st-supervision':()=>mini([[500,262,.64],[326,296,.78],[674,296,.78],[130,406,1.04],[870,406,1.04]]),
- 'st-unterwegs':()=>`<path d="M-10 440C150 446 330 440 440 380 505 345 540 312 556 288 540 292 520 300 486 318 380 372 190 392 6 396-16 400-22 434-10 440Z" fill="#dff3f0"/><path d="M60 420C200 420 330 404 420 360" fill="none" stroke="#083f49" stroke-width="3" stroke-dasharray="3 17" stroke-linecap="round" opacity=".3"/><path d="M448 296Q520 268 596 292" fill="none" stroke="#7cc8c3" stroke-width="5" stroke-linecap="round"/>${wegklein(546,292,.5)}<path d="M524 293L519 281M530 293L531 279M563 292L566 280M570 293L577 284" stroke="#083f49" stroke-width="3" stroke-linecap="round"/><g id="rolli">${rollstuhlfrei(268,374,1.06)}</g>`,
+ 'st-unterwegs':()=>kschatten(262,420,1.16)+`<ellipse cx="530" cy="421" rx="44" ry="6" fill="#083f49" opacity=".09"/>${wegklein(530,420,.62)}<g id="rolli">${rollstuhlfrei(262,376,1.08)}</g>`,
  'wg-pfosten':()=>`<ellipse cx="210" cy="536" rx="196" ry="22" fill="#dff3f0"/>${wegpfosten(210,8,536,34)}<path d="M203 470C206 440 200 430 204 404M214 500C212 480 217 462 214 440" stroke="#b9512b" stroke-width="2.500" stroke-linecap="round" fill="none" opacity=".7"/>${wickel(210,352,34,5)}${seilfein([[226,398],[236,412],[233,432],[240,452],[237,470]],10)}<g fill="none" stroke="#083f49" stroke-width="5" stroke-linecap="round"><path d="M170 537C168 520 160 512 154 506M176 537C177 518 174 508 176 498M184 537C186 526 190 520 196 514M246 537C246 522 252 512 258 506M254 537C258 526 264 522 272 520"/></g><g fill="#7cc8c3"><ellipse cx="116" cy="536" rx="20" ry="11"/><ellipse cx="312" cy="538" rx="26" ry="13"/><ellipse cx="340" cy="541" rx="13" ry="7"/></g>`,
  'f-beisich':()=>raumfigur(.62,'ruhig'),
  'st-essays':()=>kschatten(280,404,1.25)+kstuhl(280,404,1.3)+`<path d="M186 234L204 200Q244 190 280 204Q316 190 356 200L374 234Q322 224 280 238Q238 224 186 234Z" fill="#083f49" stroke="#083f49" stroke-width="7" stroke-linejoin="round"/><path d="M194 226L210 196Q246 184 280 200V230Q240 214 194 226Z" fill="#fffaf4"/><path d="M366 226L350 196Q314 184 280 200V230Q320 214 366 226Z" fill="#fff1e6"/><path d="M280 200V230" stroke="#083f49" stroke-width="2" opacity=".4"/><path d="M217 201Q244 193 268 203M212 210Q242 202 268 212M207 219Q240 210 268 220M343 201Q316 193 292 203M348 210Q318 202 292 212" fill="none" stroke="#083f49" stroke-width="2.400" stroke-linecap="round" opacity=".5"/><path d="M292 232C296 250 288 262 294 282L301 275 309 280C304 262 308 248 304 230Z" fill="#7cc8c3"/>`,
@@ -405,6 +405,13 @@ CSS = '''
 .heimweg{position:fixed;z-index:8;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 21px 0 16px;border-radius:99px;background:#fffaf4;box-shadow:0 0 0 3px #083f49;color:#083f49;font:700 18px/1 Figtree,sans-serif;text-decoration:none}.heimweg svg{width:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.heimweg:focus-visible{outline:3px solid #ff8f66;outline-offset:5px}@media(hover:hover){.heimweg:hover{background:#ff8f66}}@media print{.heimweg{display:none}}
 .skala{width:100vw;margin:-14px 0 0 calc(50% - 50vw);overflow:clip}.bildkopf .skala svg:not(.stift){display:block;width:250vw;height:auto;margin-left:-112.5vw}.skala text{font-family:Bricolage,sans-serif;font-weight:800}@media(max-width:800px){.skala{margin-top:-26px}.bildkopf .skala svg:not(.stift){width:500vw;margin-left:-325vw}.kopfbild[data-bild="st-zu-gast"]{overflow:hidden!important}}@media(min-width:801px){.rosette{display:none}}.seitenkopf.bildkopf:has(.skala){padding-bottom:22px;overflow:clip}
 .ortzeile{margin-top:16px}.darunter{margin:14px 0 0}.unter .gross{margin-top:22px;max-width:15em}.baumel{transform-box:view-box;transform-origin:204px -60px}@media(prefers-reduced-motion:no-preference){.baumel{animation:baumel 3.4s ease-in-out 4}@keyframes baumel{0%,100%{transform:none}25%{transform:rotate(3.4deg)}75%{transform:rotate(-2.6deg)}}}
+h2+.byline,h1+.byline{position:relative;z-index:1;margin-top:clamp(19px,2.3vw,34px)!important}.gast .byline+.lead{margin-top:20px}.gast .nur-start p:not(.byline)+p{margin-top:10px}.seitenkopf h1{line-height:1.09!important}#kopf-supervision h1{line-height:1.17!important}
+.in.abschluss{display:flex!important;flex-wrap:wrap;gap:12px 14px}.abschluss .btn{margin:0}#angebote{padding-bottom:clamp(20px,3vw,50px)}#workshops .abschluss{margin-top:clamp(40px,4vw,60px)}#fach .abschluss{margin-top:clamp(26px,3vw,44px)}#meldung:empty,#leiste:empty{display:none}
+.waldfrage{padding-top:0!important}.unterseite .unter{padding-top:clamp(20px,2vw,34px)}
+.unterseite .sup .in.zwei{display:block;text-align:center}.unterseite .sup .seilsatz{margin:0 auto}.unterseite .sup svg#traeger{display:block;width:min(100%,640px);height:auto;margin:clamp(18px,2vw,30px) auto 0}
+.essayangaben{margin-bottom:34px}.essayangaben .mb-reihen{margin-top:22px}.essayangaben .mb-reihen>div{grid-template-columns:110px minmax(0,1fr)}
+@media(min-width:561px) and (max-width:1000px){.dinge{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:none!important;width:auto!important}.dinge>*{grid-column:auto!important;width:auto!important;max-width:none!important}}
+@media(max-width:1000px){.pl-paar.pl-angaben{grid-template-columns:minmax(0,1fr)}}@media(max-width:800px){.pl-paar{row-gap:44px}.at-wand h2+.kfrage{margin-top:30px}}
 .titellink{color:inherit;text-decoration:none}.titellink:focus-visible{outline:3px solid var(--blau);outline-offset:6px;border-radius:8px}.titellink .stift{transition:fill .25s,fill-opacity .25s}@media(hover:hover){.titellink:hover .stift{fill:#7cc8c3;fill-opacity:1}}
 
 @media(max-width:1100px){}@media(max-width:800px){.bildkopf .in{grid-template-columns:minmax(0,1fr)}.kfrage{margin-top:20px}.fassung .lead,.lead{font-size:17px}}@media(max-width:340px){.bbild{width:84px}.brettli{gap:12px}.tafelwerk{--einzug:32px!important}.brettli b{font-size:21px}}
@@ -432,10 +439,10 @@ i = t.index('</style>')
 t = t[:i] + CSS + moebel.CSS + regal.CSS + t[i:]
 for _a, _b in (('#d3b078', '#c3b393'), ('#d9bb88', '#d3c4a5'), ('#fbeccd', '#fbf4e4'), ('#c79f62', '#bfae8d'), ('#8a6431', '#b3a486'), ('#dcb878', '#fbf4e4'), ('#a87b3e', '#cdbd9c'), ('--seil:#fff1d2', '--seil:#fdf6e8')):
     t = t.replace(_a, _b)
-open(O + 'badi-v45.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
+open(O + 'badi-v46.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
 
 # ---------- Die echten Seiten ----------
-Z = O + 'badi-v45/'
+Z = O + 'badi-v46/'
 G = Z + 'gemeinsam/'
 for d in ('fonts', 'bilder', 'ton'):
     os.makedirs(G + d, exist_ok=True)
