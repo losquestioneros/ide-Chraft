@@ -1,4 +1,4 @@
-# Baut Badi v47: eine Vorschau-Datei (badi-v47.html) und die echten Seiten als Ordner (badi-v47/workshops/index.html …)
+# Baut Badi v48: eine Vorschau-Datei (badi-v48.html) und die echten Seiten als Ordner (badi-v48/workshops/index.html …)
 import os, re, shutil, sys
 from urllib.parse import quote
 H = os.path.dirname(os.path.abspath(__file__)) + '/'
@@ -56,7 +56,7 @@ def nur(wo, h):
     return f'<!--nur:{wo}-->{h}<!--/nur-->'
 
 
-e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v47</title>')
+e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v48</title>')
 e('<html lang="de-CH">', '<html lang="de-CH" data-basis="">')
 
 e('<section class="band fach gischt" id="fachbegleitung">', '<section class="band fach gischt" id="fach">')
@@ -223,12 +223,17 @@ for sid in ('lesestoff', 'laedeli'):
 
 h = hole('lesestoff', r'<p class="tv "><small>Themen')
 drin('lesestoff', h, nur('seite', f'<div class="essayangaben">{satz("essays")}{moebel.angaben("essays", (), False)}</div>') + h)
+# Lädely: die Fragen sind für alle, erst das Regal darunter ist Zeugs für Coaches
+drin('laedeli', 'uz">Zeugs für Coaches</h3>', 'uz">' + ANGEBOTE['laden']['kurz'] + '</h3>')
+h = hole('laedeli', r'<p class="tv lead"><small>Untertitel, 1 Zeile</small>.*?</p>')
+drin('laedeli', h, '')
+drin('laedeli', '<div class="brett leer">', '<div class="zeugstitel" id="zeugs"><h3 class="ab">Zeugs für Coaches</h3><p><i>(Werkzeuge für Menschen, die mit Menschen arbeiten)</i></p></div><div class="brett leer">')
 # Startseite: Überschriften führen zur Unterseite, dazu am Ende des Abschnitts ein Knopf «… im Detail»
 e(f'<h3 class="ab">coachery{P} Alltagszeug</h3>', '<h3 class="ab">Alltagszeug.</h3>' + BYLINE)
 drin('workshops', hole('workshops', r'<p class="wahl"><a class="btn"[^>]*>Workshop anfragen</a></p>'), '')
 h = hole('fach', r'<a class="btn"[^>]*>Fachbegleitung anfragen</a>')
 drin('fach', h, '')
-DAZU = {'coaches': '<a class="btn hohl" href="#laden">Zeugs für Coaches</a>', 'workshops': f'<a class="btn hohl" href="mailto:{MAIL}?subject=Workshop">Workshop anfragen</a>', 'fach': h.replace('class="btn"', 'class="btn hohl"')}
+DAZU = {'coaches': '<a class="btn hohl" href="#zeugs">Zeugs für Coaches</a>', 'workshops': f'<a class="btn hohl" href="mailto:{MAIL}?subject=Workshop">Workshop anfragen</a>', 'fach': h.replace('class="btn"', 'class="btn hohl"')}
 for sid, ziel_, was in (('workshops', 'workshops', 'Workshops'), ('fach', 'supervision', 'Supervision'), ('unterwegs', 'unterwegs', 'Unterwägs'), ('coaches', 'coaches', 'Für Coaches'),
                         ('gast', 'zu-gast', 'Zu Gast'), ('lesestoff', 'essays', 'Essays'), ('laedeli', 'laden', 'Lädely')):
     ganzunten(sid, ziel_, was + ' im Detail', DAZU.get(sid, ''))
@@ -415,6 +420,7 @@ h2+.byline,h1+.byline{position:relative;z-index:1;margin-top:clamp(19px,2.3vw,34
 @media(min-width:561px) and (max-width:1000px){.dinge{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:none!important;width:auto!important}.dinge>*{grid-column:auto!important;width:auto!important;max-width:none!important}}
 @media(max-width:1000px){.pl-paar.pl-angaben{grid-template-columns:minmax(0,1fr)}}@media(max-width:800px){.pl-paar.pl-paar{row-gap:46px}.at-wand h2+.kfrage{margin-top:30px}}
 body{--wand:#fcecdc}.wand{background:var(--wand)}.skala{margin-bottom:clamp(0px,1vw,10px)}.at-raum{padding-top:clamp(40px,4.4vw,70px)!important}
+.zeugstitel{margin-top:clamp(64px,7vw,110px);scroll-margin-top:100px}.zeugstitel p{margin:10px 0 0}.zeugstitel+.brett.leer{margin-top:clamp(30px,3.4vw,52px)}
 .titellink{color:inherit;text-decoration:none}.titellink:focus-visible{outline:3px solid var(--blau);outline-offset:6px;border-radius:8px}.titellink .stift{transition:fill .25s,fill-opacity .25s}@media(hover:hover){.titellink:hover .stift{fill:#7cc8c3;fill-opacity:1}}
 
 @media(max-width:1100px){}@media(max-width:800px){.bildkopf .in{grid-template-columns:minmax(0,1fr)}.kfrage{margin-top:20px}.fassung .lead,.lead{font-size:17px}}@media(max-width:340px){.bbild{width:84px}.brettli{gap:12px}.tafelwerk{--einzug:32px!important}.brettli b{font-size:21px}}
@@ -442,10 +448,10 @@ i = t.index('</style>')
 t = t[:i] + CSS + moebel.CSS + regal.CSS + t[i:]
 for _a, _b in (('#d3b078', '#c3b393'), ('#d9bb88', '#d3c4a5'), ('#fbeccd', '#fbf4e4'), ('#c79f62', '#bfae8d'), ('#8a6431', '#b3a486'), ('#dcb878', '#fbf4e4'), ('#a87b3e', '#cdbd9c'), ('--seil:#fff1d2', '--seil:#fdf6e8')):
     t = t.replace(_a, _b)
-open(O + 'badi-v47.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
+open(O + 'badi-v48.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
 
 # ---------- Die echten Seiten ----------
-Z = O + 'badi-v47/'
+Z = O + 'badi-v48/'
 G = Z + 'gemeinsam/'
 for d in ('fonts', 'bilder', 'ton'):
     os.makedirs(G + d, exist_ok=True)

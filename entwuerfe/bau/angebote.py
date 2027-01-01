@@ -74,7 +74,7 @@ ANGEBOTE = {
   titel='Essays', zusatz='Texte von Valentin', kurz='Texte von Valentin', wie='Wie lesen', anlass='OFFEN: Worum geht es in deinen Texten? 1 Satz', ziel='OFFEN: Für wen schreibst du?', ablauf='<i>(Lesen, wenn ein Thema dich gerade beschäftigt)</i>',
   status=('plan', 'Im Aufbau'), knopf='Zu einem Text schreiben', betreff='Essay'),
  'laden': dict(
-  titel='Lädely', kurz='Zeugs für Coaches', anlass='<i>(Werkzeuge für Menschen, die mit Menschen arbeiten)</i>', ziel='<i>(Coaches, Fachpersonen und alle, die gern gute Fragen stellen)</i>',
+  titel='Lädely', kurz='Für Einzelpersonen und Coaches', anlass='<i>(Fragen für deine Situation, Werkzeuge für deine Arbeit)</i>', ziel='Einzelpersonen und Coaches',
   ablauf='Fragen kommen innerhalb von 3–5 Werktagen zu dir. Bezahlt wird unkompliziert per Twint.', status=('da', 'Persönliche Fragen verfügbar'), status2=('plan', 'Produkte im Aufbau'), knopf='Zum Lädely schreiben', betreff='Lädely'),
 }
 # Seiten: Adresse, Name, Titel gross, Leuchtstift-Wort, Farbe, Angebote darauf, Beschreibung für Suchmaschinen und Link-Vorschau
@@ -90,7 +90,7 @@ SEITEN = [
  dict(id='zu-gast', name=f'Zu Gast by coachery{P}', titel='{Zu Gast}.', by=True, lead='Events und Lesungen', farbe='apri', angebote=['zu-gast'], frage='Wem würdest du gerne einmal zuhören?', bild=('st-zu-gast', '70 0 530 440', 'Über einem korallenroten Stuhl baumelt ein silbernes Mikrofon. Daneben steht ein Plattenspieler auf einem Höckerchen und am Boden eine kleine Topfpflanze'),
       text='Events und Lesungen. In Planung.'),
  dict(id='essays', name='Essays', titel='{Essays}', lead='Texte von Valentin', farbe='gischt', angebote=['essays'], frage='Welcher Gedanke lässt dich gerade nicht los?', bild=('st-essays', '60 0 440 430', 'Auf einem korallenroten Stuhl liegt ein aufgeschlagenes Buch'), text='Essays von Valentin Lerchi über Scham, Grenzen, Eigenverantwortung, innere Freundschaft und Beziehung.'),
- dict(id='laden', name=f'Lädely{P}', titel=f'{{Lädely}}{P}', lead='Zeugs für Coaches', farbe='puder', angebote=['laden'], frage='Was könntest du gerade gut gebrauchen?', bild=('st-laden', '60 0 440 430', 'Auf einem korallenroten Stuhl steht der Coachery-Shopper'), text='Persönliche Fragen, Werkzeuge für Coaches und Alltagszeug.'),
+ dict(id='laden', name=f'Lädely{P}', titel=f'{{Lädely}}{P}', lead='Für Einzelpersonen und Coaches', farbe='puder', angebote=['laden'], frage='Was könntest du gerade gut gebrauchen?', bild=('st-laden', '60 0 440 430', 'Auf einem korallenroten Stuhl steht der Coachery-Shopper'), text='Persönliche Fragen für Einzelpersonen und Coaches, Zeugs für Coaches und Alltagszeug.'),
 ]
 # Startseite, hängende Tafel: Ziel, Titel, für wen, leiser Zusatz, kleines Bild
 HAUPT = [
@@ -105,5 +105,5 @@ ZETTEL = [
  ('coaches', 'Für Coaches', 'Werkzeuge und Austausch'),
  ('zu-gast', 'Zu Gast', 'Events und Lesungen'),
  ('essays', 'Essays', 'Texte von Valentin'),
- ('laden', f'Lädely{P}', 'Zeugs für Coaches'),
+ ('laden', f'Lädely{P}', 'Für Einzelpersonen und Coaches'),
 ]
