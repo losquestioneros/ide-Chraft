@@ -79,7 +79,7 @@ ANGEBOTE = {
 }
 # Seiten: Adresse, Name, Titel gross, Leuchtstift-Wort, Farbe, Angebote darauf, Beschreibung für Suchmaschinen und Link-Vorschau
 SEITEN = [
- dict(id='workshops', name='Workshops', titel='{Workshops}', lead='Für Organisationen und Teams', farbe='gischt', angebote=['bei-sich-bleiben', 'umgang-mit-scham'], frage='Wie bleibst du bei dir, wenn alle etwas von dir wollen?', bild=('st-workshops', '0 0 1000 500', 'Zwei Stühle in einem Seilkreis, einer davon lehnt kopfüber am anderen. Ein dritter steht etwas entfernt ausserhalb'),
+ dict(id='workshops', name='Workshops', titel='{Workshops}', lead='Für Organisationen und Teams', farbe='gischt', angebote=['bei-sich-bleiben', 'umgang-mit-scham'], frage='Wie bleibst du bei dir, wenn alle etwas von dir wollen?', bild=('st-workshops', '0 0 1000 500', 'Zwei Stühle in einem Seilkreis, einer davon steht auf dem Kopf. Ein dritter steht etwas entfernt ausserhalb'),
       text='Workshops für Organisationen, Teams und Schulen: «Bei sich bleiben» und «Umgang mit Scham». Auf Anfrage.'),
  dict(id='supervision', name='Supervision', titel='{Supervision} &amp; Fachbegleitung', lead='Für Führungspersonen, Fachpersonen und Teams', farbe='apri', angebote=['fachbegleitung', 'systemische-supervision'], frage='Was beschäftigt euch als Team gerade?', bild=('st-supervision', '0 0 1000 440', 'Korallenrote Stühle in einem offenen Halbkreis'),
       text='Fachbegleitung für Fachpersonen, bereits verfügbar. Systemische Supervision ist ab Herbst 2027 geplant.'),
@@ -96,7 +96,7 @@ SEITEN = [
 HAUPT = [
  ('workshops', 'Workshops', 'Für Organisationen und Teams', '', 'k-workshops'),
  ('supervision', 'Systemische Supervision', 'Für Führungspersonen, Fachpersonen und Teams', 'ab Herbst 2027', 'k-supervision'),
- ('im-wald', 'Coaching', 'Für Einzelpersonen', '', 'k-coaching'),
+ ('unterwegs', 'Unterwägs', 'Im Betrieb, in der Schule und im Wald', '', 'k-unterwegs'),
 ]
 # Startseite, hängende Tafel, hinter «& mehr.»: Ziel, Titel, eine kurze Zeile
 ZETTEL = [

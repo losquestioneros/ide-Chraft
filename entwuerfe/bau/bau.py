@@ -1,8 +1,9 @@
-# Baut Badi v41: eine Vorschau-Datei (badi-v41.html) und die echten Seiten als Ordner (badi-v41/workshops/index.html …)
+# Baut Badi v42: eine Vorschau-Datei (badi-v42.html) und die echten Seiten als Ordner (badi-v42/workshops/index.html …)
 import os, re, shutil, sys
 from urllib.parse import quote
 H = os.path.dirname(os.path.abspath(__file__)) + '/'
 sys.path.insert(0, H)
+import regal
 from angebote import ANGEBOTE, SEITEN, MAIL, P, ZETTEL, HAUPT
 O = H + '../'
 t = open(O + 'badi-v29.html').read()
@@ -10,6 +11,7 @@ IDS = [s['id'] for s in SEITEN]
 STRICH = '''<svg class="stift" viewBox="0 -50 434 100" preserveAspectRatio="none" aria-hidden="true"><mask id="s1721" maskUnits="userSpaceOnUse" x="-40" y="-90" width="514" height="190"><path class="z1" pathLength="1" d="M-21.0 7.2L-5.0 7.2L69.0 3.5L143.0 0.3L217.0 -2.5L291.0 -4.7L365.0 -6.5L439.0 -7.8L455.0 -7.8"/></mask><mask id="s1722" maskUnits="userSpaceOnUse" x="-40" y="-90" width="514" height="190"><path class="z2" pathLength="1" d="M449.9 -0.8L433.9 -0.8L372.6 3.5L311.4 7.7L250.1 11.8L188.8 15.8L127.6 19.7L66.3 23.6L50.3 23.6"/></mask><mask id="s1723" maskUnits="userSpaceOnUse" x="-40" y="-90" width="514" height="190"><path class="z3" pathLength="1" d="M52.3 27.1L68.3 27.1L104.3 26.4L140.3 26.0L176.3 25.8L212.3 25.8L248.3 26.0L284.3 26.4L300.3 26.4"/></mask><path mask="url(#s1721)" d="M32.2 -7.6L63.9 -9.6L67.4 -8.3L95.6 -10.7L99.1 -9.4L127.4 -11.4L159.1 -12.6L190.8 -14.3L222.5 -15.9L254.2 -16.8L285.9 -17.4L317.6 -18.4L349.4 -20.0L381.1 -21.4L412.8 -21.9L439.5 -21.6Q444.5 -21.6 442.6 -17.0L436.2 -1.9Q433.5 4.6 426.5 4.7L401.8 5.3L370.1 6.9L338.4 8.3L306.6 9.0L274.9 9.3L246.7 8.8L243.2 10.1L215.0 10.3L211.5 11.6L179.8 12.9L148.1 13.5L116.4 13.6L84.6 14.2L52.9 15.8L21.2 17.7L-5.5 19.0Q-10.5 19.2 -8.4 14.6L-2.4 1.4Q0.5 -5.0 7.5 -5.5Z"/><path mask="url(#s1722)" d="M105.2 10.4L138.6 7.8L142.1 9.1L172.1 5.7L205.5 2.8L209.0 4.1L238.9 0.1L272.3 -1.4L305.7 -2.4L339.1 -4.7L372.6 -7.8L406.0 -10.1L434.4 -11.7Q439.4 -12.0 437.2 -7.5L431.4 4.7Q428.4 11.0 421.4 11.6L395.0 14.0L361.6 16.7L328.1 18.0L298.2 17.9L294.7 19.2L261.3 21.7L227.9 24.5L194.5 26.5L161.1 28.1L131.1 29.3L127.6 30.6L94.2 33.3L65.8 34.3Q60.8 34.5 63.2 30.1L68.5 20.2Q71.8 14.1 78.8 13.3Z"/><path mask="url(#s1723)" d="M109.8 17.2L145.8 14.7L149.3 16.0L181.8 16.3L217.8 15.8L221.3 17.1L253.8 17.0L284.8 16.1Q289.8 15.9 287.5 20.4L282.0 31.2Q278.8 37.5 271.8 37.2L242.8 36.2L206.8 36.0L174.3 33.7L170.8 35.0L138.3 34.2L134.8 35.5L98.8 36.4L67.8 36.1Q62.8 36.0 65.4 31.8L70.1 24.3Q73.8 18.3 80.8 18.1Z"/></svg>'''
 STRICH2 = '''<svg class="stift" viewBox="0 -50 249 100" preserveAspectRatio="none" aria-hidden="true"><mask id="s1731" maskUnits="userSpaceOnUse" x="-40" y="-90" width="329" height="190"><path class="z1" pathLength="1" d="M-21.0 4.1L-5.0 4.1L38.2 0.5L81.3 -2.3L124.5 -4.1L167.7 -5.1L210.8 -5.2L254.0 -4.5L270.0 -4.5"/></mask><mask id="s1732" maskUnits="userSpaceOnUse" x="-40" y="-90" width="329" height="190"><path class="z2" pathLength="1" d="M258.9 2.5L242.9 2.5L209.7 4.6L176.5 7.2L143.3 10.3L110.0 13.7L76.8 17.7L43.6 22.1L27.6 22.1"/></mask><path mask="url(#s1731)" d="M32.9 -10.3L65.2 -13.3L68.7 -12.0L97.6 -16.5L101.1 -15.2L130.0 -17.3L162.4 -19.0L194.8 -20.0L227.1 -18.3L254.5 -17.7Q259.5 -17.6 257.6 -12.9L251.2 2.5Q248.5 9.0 241.5 8.7L216.1 8.0L183.7 7.1L154.9 7.6L151.4 8.9L119.0 10.2L90.1 9.5L86.6 10.8L54.2 12.8L21.9 13.8L-5.5 14.6Q-10.5 14.8 -8.4 10.3L-2.5 -2.1Q0.5 -8.5 7.5 -8.9Z"/><path mask="url(#s1732)" d="M82.3 5.7L115.5 1.9L119.0 3.2L148.8 -2.2L182.0 -3.5L185.5 -2.2L215.2 -6.8L243.5 -8.9Q248.4 -9.2 246.3 -4.7L240.4 8.1Q237.4 14.4 230.5 15.0L204.2 17.3L174.5 17.4L171.0 18.7L137.8 21.2L108.0 24.0L104.5 25.3L71.3 28.6L43.0 32.8Q38.1 33.5 40.4 29.1L45.8 18.9Q49.1 12.7 55.9 11.2Z"/></svg>'''
 
+STRICH3 = '''<svg class="stift" viewBox="0 -50 375 100" preserveAspectRatio="none" aria-hidden="true"><mask id="s1841" maskUnits="userSpaceOnUse" x="-40" y="-90" width="455" height="190"><path class="z1" pathLength="1" d="M-21.0 6.2L-5.0 6.2L59.2 2.5L123.3 -0.7L187.5 -3.1L251.7 -5.0L315.8 -6.2L380.0 -6.7L396.0 -6.7"/></mask><mask id="s1842" maskUnits="userSpaceOnUse" x="-40" y="-90" width="455" height="190"><path class="z2" pathLength="1" d="M376.0 0.3L360.0 0.3L306.3 4.5L252.6 8.7L198.9 12.6L145.2 16.3L91.5 19.8L37.8 23.1L21.8 23.1"/></mask><mask id="s1843" maskUnits="userSpaceOnUse" x="-40" y="-90" width="455" height="190"><path class="z3" pathLength="1" d="M23.8 26.6L39.8 26.6L66.0 25.2L92.2 24.1L118.4 23.2L144.6 22.6L170.8 22.2L197.0 22.0L213.0 22.0"/></mask><path mask="url(#s1841)" d="M32.6 -8.2L64.7 -10.2L96.7 -12.5L100.2 -11.2L128.8 -13.8L160.9 -14.4L193.0 -15.8L225.1 -18.0L257.2 -19.5L289.2 -19.7L321.3 -19.8L324.8 -18.5L353.4 -20.4L380.5 -20.9Q385.5 -20.9 383.6 -16.3L377.1 0.1Q374.5 6.7 367.5 6.6L342.4 6.2L310.3 6.3L278.2 7.7L246.2 9.4L217.6 9.0L214.1 10.3L182.0 10.6L149.9 11.7L121.3 12.1L117.8 13.4L85.8 14.5L53.7 14.8L21.6 15.8L-5.5 17.8Q-10.5 18.2 -8.5 13.6L-2.3 -0.6Q0.5 -7.0 7.5 -7.3Z"/><path mask="url(#s1842)" d="M75.5 9.4L107.7 8.1L139.9 5.8L172.2 3.1L175.7 4.4L204.4 1.4L207.9 2.7L236.6 -0.4L268.8 -3.8L301.1 -7.3L333.3 -9.4L360.5 -11.3Q365.5 -11.6 363.3 -7.1L357.6 4.8Q354.5 11.1 347.6 12.0L322.3 15.0L290.1 17.7L257.8 19.7L229.1 21.3L225.6 22.6L193.4 25.2L164.7 25.0L161.2 26.3L128.9 27.4L96.7 29.8L64.5 31.8L37.3 32.7Q32.3 32.9 34.6 28.5L40.0 18.0Q43.3 11.8 50.2 11.3Z"/><path mask="url(#s1843)" d="M71.5 16.5L97.7 14.7L101.2 16.0L123.9 12.6L127.4 13.9L150.1 12.3L176.3 11.3L197.5 12.8Q202.5 13.1 199.9 17.4L195.1 25.3Q191.5 31.3 184.5 31.5L165.3 32.0L142.6 30.4L139.1 31.7L116.4 33.0L112.9 34.3L86.7 34.2L60.5 35.0L39.3 34.6Q34.3 34.5 37.0 30.3L41.4 23.5Q45.3 17.6 52.3 17.4Z"/></svg>'''
 
 def e(a, b, n=1):
     global t
@@ -58,7 +60,7 @@ def nur(wo, h):
     return f'<!--nur:{wo}-->{h}<!--/nur-->'
 
 
-e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v41</title>')
+e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v42</title>')
 e('<html lang="de-CH">', '<html lang="de-CH" data-basis="">')
 
 e('<section class="band fach gischt" id="fachbegleitung">', '<section class="band fach gischt" id="fach">')
@@ -155,7 +157,7 @@ FREI = ('<section class="band himmel zugang" data-auf="coaches"><div class="in">
 extra = {
     'supervision': wseite('supervision', 'fachbegleitung'),
     'unterwegs': marke('unterwegs', '<section class="band t-creme wseite dreier" data-auf="unterwegs"><div class="in">' + ''.join(f'<div class="ort" id="{k}">{faktentafel(k, "zu")}</div>' for k in ('sozialberatung', 'schulbesuche', 'im-wald')) + '</div></section>'),
-    'coaches': wseite('coaches', 'werkzeugkasten'),
+    'coaches': wseite('coaches', 'werkzeugkasten') + marke('coaches', regal.html(STRICH3)),
     'zu-gast': wseite('zu-gast', 'zu-gast'),
     'essays': wseite('essays', 'essays'),
     'laden': band('laden', angebot('laden')),
@@ -292,12 +294,7 @@ const korall=t=>t.replace(/var\(--blau\)|#0f505c/g,'#ff8f66').replace(/#5b9aa1|#
  // Stuhl mit den Füssen auf y; a dreht ihn nach links (-) oder rechts (+)
  kstuhl=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s}) translate(-100 -298)">${korall(stuhlfein())}</g>`,
  // ein Stuhl, der auf dem Kopf steht
- kkopf=(x,y,s,a=0)=>`<g transform="translate(${x} ${y}) rotate(${180+a}) scale(${s}) translate(-100 -1)">${korall(stuhlfein())}</g>`,
- // derselbe Stuhl von der Seite, schaut nach rechts (r=1) oder links (r=-1)
- kseite=(x,y,s,r=1)=>{const st=(d,w)=>`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="#ff8f66" stroke-width="${w}"/><path d="${d}" transform="translate(${w*.23} ${w*.1})" stroke="#b9512b" stroke-width="${w*.26}" opacity=".6"/><path d="${d}" transform="translate(${-w*.22} ${-w*.13})" stroke="#ffd2bf" stroke-width="${w*.16}"/></g>`;
-  return`<g transform="translate(${x} ${y}) scale(${s*r} ${s}) translate(-92 -298)">`+st('M60 180C60 220 66 258 74 290',12)+st('M128 180C126 220 122 258 118 290',12)+st('M52 232H136',9)+st('M50 158C52 118 46 84 34 54',10)+st('M44 166C50 112 42 56 20 12',14)
-  +`<path d="M26 164V173Q28 184 92 184T158 173V164Z" fill="#b9512b"/><ellipse cx="92" cy="164" rx="66" ry="12.500" fill="#ff8f66"/><ellipse cx="92" cy="163.600" rx="65" ry="11.600" fill="none" stroke="#ffd2bf" stroke-width="1.700"/><ellipse cx="92" cy="164" rx="51" ry="8" fill="#ee7850" stroke="#ffd2bf" stroke-width="1.500"/>`
-  +st('M42 182C38 222 26 262 14 297',14)+st('M144 182C148 222 156 262 166 297',14)+`<path d="M17 288L14 297M163 288L166 297" fill="none" stroke="#b9512b" stroke-width="14" stroke-linecap="round"/></g>`},
+ kkopf=(x,y,s)=>`<g transform="translate(${x} ${y}) rotate(180) scale(${s}) translate(-100 -1)">${korall(stuhlfein())}</g>`,
  // Tasse Kaffee, steht auf y
  ktasse=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M34-46C62-50 62-14 30-16" fill="none" stroke="#fffaf4" stroke-width="9" stroke-linecap="round"/><path d="M-38-62H38L32-10Q30 0 20 0H-20Q-30 0-32-10Z" fill="#fffaf4"/><ellipse cy="-62" rx="38" ry="9" fill="#fffaf4"/><ellipse cy="-61" rx="32" ry="6.500" fill="#5b3a2b"/><path d="M38-62L32-10Q30 0 20 0H8Q20-30 20-54Z" fill="#083f49" opacity=".1"/><g transform="translate(-5 -28)">${CC(.05).replace('#fffaf4','#083f49')}</g><path d="M-12-84C-20-96-2-104-10-118M10-84C2-96 20-104 12-118" fill="none" stroke="#fffaf4" stroke-width="4" stroke-linecap="round" opacity=".55"/></g>`,
  // alles, was in einem Seilkreis steht
@@ -307,10 +304,11 @@ const korall=t=>t.replace(/var\(--blau\)|#0f505c/g,'#ff8f66').replace(/#5b9aa1|#
  rollstuhlfrei=(x,y,s)=>`<g transform="translate(${x} ${y}) rotate(-5) scale(${s}) translate(-100 -298)">${schuh4(56,286,.8)}${schuh4(143,286,.8)}${korall(stuhlfein())}${schuh4(20,300)}${schuh4(180,300)}<path d="M-52 96H-8M-78 156H-16M-58 216H-14" fill="none" stroke="#083f49" stroke-width="5" stroke-linecap="round" opacity=".35"/></g>`;
 const mini=(l,um=.0)=>l.map(q=>kschatten(q[0],q[1],q[2])).join('')+l.map(q=>kstuhl(...q)).join('');
 Object.assign(BILD,{
- 'k-workshops':()=>kschatten(284,140,.38)+kstuhl(284,138,.38)+imseil(116,134,108,23,5,kschatten(76,146,.38)+kschatten(150,146,.38)+kkopf(146,146,.38,-17)+kstuhl(72,144,.38)),
+ 'k-workshops':()=>kschatten(284,140,.38)+kstuhl(284,138,.38)+imseil(116,134,108,23,5,kschatten(76,146,.38)+kschatten(156,146,.38)+kstuhl(76,144,.38)+kkopf(156,144,.38)),
  'k-supervision':()=>mini([[160,102,.28],[106,110,.31],[214,110,.31],[40,150,.41],[280,150,.41]]),
- 'k-coaching':()=>kschatten(100,156,.44)+kschatten(220,156,.44)+kseite(100,156,.53)+kseite(220,156,.53,-1),
- 'st-workshops':()=>kschatten(880,400,1.05)+kstuhl(880,398,1.08)+imseil(366,408,346,66,14,kschatten(236,426,1.08)+kschatten(470,428,1.05)+kkopf(446,430,1.08,-17)+kstuhl(232,424,1.08)),
+ 'k-unterwegs':()=>rollstuhlfrei(176,142,.5),
+ 'rw-tasse':()=>ktasse(0,0,1).replace(/stroke="#fffaf4" stroke-width="4"/,'stroke="#083f49" stroke-width="4"'),
+ 'st-workshops':()=>kschatten(880,400,1.05)+kstuhl(880,398,1.08)+imseil(366,408,346,66,14,kschatten(236,426,1.08)+kschatten(490,426,1.08)+kstuhl(236,424,1.08)+kkopf(490,424,1.08)),
  'st-supervision':()=>mini([[500,262,.64],[326,296,.78],[674,296,.78],[130,406,1.04],[870,406,1.04]]),
  'st-unterwegs':()=>`<g id="rolli">${rollstuhlfrei(310,384,1.2)}</g>`,
  'st-essays':()=>kschatten(280,404,1.25)+kstuhl(280,404,1.3)+`<path d="M186 234L204 200Q244 190 280 204Q316 190 356 200L374 234Q322 224 280 238Q238 224 186 234Z" fill="#083f49" stroke="#083f49" stroke-width="7" stroke-linejoin="round"/><path d="M194 226L210 196Q246 184 280 200V230Q240 214 194 226Z" fill="#fffaf4"/><path d="M366 226L350 196Q314 184 280 200V230Q320 214 366 226Z" fill="#fff1e6"/><path d="M280 200V230" stroke="#083f49" stroke-width="2" opacity=".4"/><path d="M217 201Q244 193 268 203M212 210Q242 202 268 212M207 219Q240 210 268 220M343 201Q316 193 292 203M348 210Q318 202 292 212" fill="none" stroke="#083f49" stroke-width="2.400" stroke-linecap="round" opacity=".5"/><path d="M292 232C296 250 288 262 294 282L301 275 309 280C304 262 308 248 304 230Z" fill="#7cc8c3"/>`,
@@ -351,7 +349,7 @@ $$('.tafelwerk').forEach(w=>{let uhr=0;const reihen=()=>[...w.querySelectorAll('
  if(w.id==='tafelwerk')$$('a[href="#angebote"]').forEach(a=>a.addEventListener('click',()=>{if(r1.hidden)setTimeout(()=>roll(r1,t,true),ruhig?0:650)}));
  if('zu'in w.dataset){r1.hidden=true;t.setAttribute('aria-expanded',false);const auf=()=>{if(location.hash==='#'+w.parentElement.id&&r1.hidden)roll(r1,t,true)};addEventListener('hashchange',()=>setTimeout(auf,ruhig?0:350));setTimeout(auf,ruhig?0:600)}
  if(!ruhig&&'IntersectionObserver'in window){const auto='auto'in w.dataset;if(auto){r1.hidden=true;t.setAttribute('aria-expanded',false)}const io=new IntersectionObserver(l=>{if(l.some(x=>x.isIntersecting)){io.disconnect();auto?setTimeout(()=>{if(r1.hidden)roll(r1,t,true)},280):schwing(4.5,3.6)}},{threshold:.6});io.observe(t)}});
-// Mein Raum: den Seilkreis enger und weiter ziehen, das Gesicht verändert sich mit
+''' + regal.JS + r'''// Mein Raum: den Seilkreis enger und weiter ziehen, das Gesicht verändert sich mit
 {const r=$('#raumregler'),s=$('#raumbild');if(r){const mal=()=>{const v=r.value/100,a=118+v*256,h=28+v*70,P=Math.PI,m=v<.16?'oh':v<.34?'zweifel':v<.52?'nachdenklich':v<.76?'ruhig':'freut',ring=(x,z)=>{const p=[];for(let i=0;i<=40;i++){const t=x+(z-x)*i/40;p.push([400+Math.cos(t)*a,474+Math.sin(t)*h])}return W.seil(p,15,1,1)};s.innerHTML=ring(P*.98,P*2.02)+B(200,0,1,W.mensch('nein','ruhe',{m}))+ring(-.06,P+.06)};r.oninput=mal;mal()}}
 // Unterwägs: der Stuhl fährt auf Antippen eine Runde
 {const b=$('.kopfbild[data-bild="st-unterwegs"]'),r=$('#rolli');if(b&&r&&!ruhig&&r.animate){let faehrt=0,da=0;
@@ -425,13 +423,13 @@ CSS = '''
 @media(max-width:560px){.kachel,.kachel:nth-child(n+5){grid-column:1/-1;min-height:0}.fakten>div{grid-template-columns:minmax(0,1fr)}.staende{padding-top:12px}}
 '''
 i = t.index('</style>')
-t = t[:i] + CSS + t[i:]
+t = t[:i] + CSS + regal.CSS + t[i:]
 for _a, _b in (('#d3b078', '#c3b393'), ('#d9bb88', '#d3c4a5'), ('#fbeccd', '#fbf4e4'), ('#c79f62', '#bfae8d'), ('#8a6431', '#b3a486'), ('#dcb878', '#fbf4e4'), ('#a87b3e', '#cdbd9c'), ('--seil:#fff1d2', '--seil:#fdf6e8')):
     t = t.replace(_a, _b)
-open(O + 'badi-v41.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
+open(O + 'badi-v42.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
 
 # ---------- Die echten Seiten ----------
-Z = O + 'badi-v41/'
+Z = O + 'badi-v42/'
 G = Z + 'gemeinsam/'
 for d in ('fonts', 'bilder', 'ton'):
     os.makedirs(G + d, exist_ok=True)
