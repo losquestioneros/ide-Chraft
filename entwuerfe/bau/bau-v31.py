@@ -1,0 +1,327 @@
+# Baut Badi v31: eine Vorschau-Datei (badi-v31.html) und die echten Seiten als Ordner (badi-v31/workshops/index.html …)
+import os, re, shutil, sys
+from urllib.parse import quote
+H = os.path.dirname(os.path.abspath(__file__)) + '/'
+sys.path.insert(0, H)
+from angebote import ANGEBOTE, SEITEN, MAIL, P
+O = H + '../'
+t = open(O + 'badi-v29.html').read()
+IDS = [s['id'] for s in SEITEN]
+STRICH = '''<svg class="stift" viewBox="0 -50 249 100" preserveAspectRatio="none" aria-hidden="true"><mask id="s1721" maskUnits="userSpaceOnUse" x="-40" y="-90" width="329" height="190"><path class="z1" pathLength="1" d="M-21.0 4.1L-5.0 4.1L38.2 0.5L81.3 -2.3L124.5 -4.1L167.7 -5.1L210.8 -5.2L254.0 -4.5L270.0 -4.5"/></mask><mask id="s1722" maskUnits="userSpaceOnUse" x="-40" y="-90" width="329" height="190"><path class="z2" pathLength="1" d="M258.9 2.5L242.9 2.5L209.7 4.6L176.5 7.2L143.3 10.3L110.0 13.7L76.8 17.7L43.6 22.1L27.6 22.1"/></mask><path mask="url(#s1721)" d="M32.9 -10.3L65.2 -13.3L68.7 -12.0L97.6 -16.5L101.1 -15.2L130.0 -17.3L162.4 -19.0L194.8 -20.0L227.1 -18.3L254.5 -17.7Q259.5 -17.6 257.6 -12.9L251.2 2.5Q248.5 9.0 241.5 8.7L216.1 8.0L183.7 7.1L154.9 7.6L151.4 8.9L119.0 10.2L90.1 9.5L86.6 10.8L54.2 12.8L21.9 13.8L-5.5 14.6Q-10.5 14.8 -8.4 10.3L-2.5 -2.1Q0.5 -8.5 7.5 -8.9Z"/><path mask="url(#s1722)" d="M82.3 5.7L115.5 1.9L119.0 3.2L148.8 -2.2L182.0 -3.5L185.5 -2.2L215.2 -6.8L243.5 -8.9Q248.4 -9.2 246.3 -4.7L240.4 8.1Q237.4 14.4 230.5 15.0L204.2 17.3L174.5 17.4L171.0 18.7L137.8 21.2L108.0 24.0L104.5 25.3L71.3 28.6L43.0 32.8Q38.1 33.5 40.4 29.1L45.8 18.9Q49.1 12.7 55.9 11.2Z"/></svg>'''
+
+
+def e(a, b, n=1):
+    global t
+    assert t.count(a) == n, (t.count(a), a[:100])
+    t = t.replace(a, b)
+
+
+def text(v):
+    """Text, Vorschlag oder Platzhalter"""
+    return f'<span class="tv"><small>{v[7:]}</small></span>' if v.startswith('OFFEN: ') else v
+
+
+def status(o):
+    return ''.join(f'<span class="stand {a}">{x}</span>' for a, x in [o['status']] + ([o['status2']] if 'status2' in o else []))
+
+
+def post(o, klasse='btn'):
+    return f'<a class="{klasse}" href="mailto:{MAIL}?subject={quote(o["betreff"])}">{o["knopf"]}</a>'
+
+
+def fakten(o):
+    z = [('Anlass', text(o['anlass'])), ('Zielgruppe', text(o['ziel'])), ('Ablauf', text(o['ablauf'])), ('Status', status(o)),
+         ('Kontakt', f'{post(o)}<a class="adresse" href="mailto:{MAIL}?subject={quote(o["betreff"])}">{MAIL}</a>')]
+    return '<dl class="fakten">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in z) + '</dl>'
+
+
+def angebot(k, liste=''):
+    o = ANGEBOTE[k]
+    if k in IDS:   # Titel und Status stehen schon im Seitenkopf
+        h = '<article class="angebot allein">' + fakten(o)
+        return h + (f'<div class="amehr"><h3>{liste}</h3><ul class="punkte">' + ''.join(f'<li>{x}</li>' for x in o['aufgaben']) + '</ul></div>' if 'aufgaben' in o else '') + '</article>'
+    h = f'<article class="angebot" id="{k}"><div class="akopf">{status(o)}<h2>{o["titel"]}</h2>' + (f'<p class="azusatz"><i>{o["zusatz"]}</i></p>' if 'zusatz' in o else '') + '</div>' + fakten(o)
+    if 'aufgaben' in o:
+        h += f'<div class="amehr"><h3>{liste}</h3><ul class="punkte">' + ''.join(f'<li>{x}</li>' for x in o['aufgaben']) + '</ul></div>'
+    if 'modelle' in o:
+        h += '<div class="amehr"><h3>Modelle</h3><div class="modelle">' + ''.join(f'<div><b>{a}</b><p>{b}</p></div>' for a, b in o['modelle']) + '</div></div>'
+    if 'hinweis' in o:
+        h += f'<p class="tv"><small>{o["hinweis"][0]}</small><i>{o["hinweis"][1]}</i></p>'
+    if 'quer' in o:
+        h += f'<p class="querlink"><a href="#{o["quer"][0]}">{o["quer"][1]}</a></p>'
+    return h + '</article>'
+
+
+def vorschau(k):
+    o = ANGEBOTE[k]
+    return f'<a class="vorschau" href="#{k}"><b>{o["titel"]}</b><span>{o["kurz"]}</span><span class="staende">{status(o)}</span></a>'
+
+
+def marke(seiten, h):
+    return f'<!--auf:{seiten}-->{h}<!--/auf-->'
+
+
+def nur(wo, h):
+    """nur auf der Startseite oder nur auf der Unterseite sichtbar; setzt die Klasse auf das erste Element"""
+    i = re.match(r'<\w+', h).end()
+    m = re.match(r'<\w+[^>]*?class="', h)
+    h = h[:m.end()] + f'nur-{wo} ' + h[m.end():] if m else h[:i] + f' class="nur-{wo}"' + h[i:]
+    return f'<!--nur:{wo}-->{h}<!--/nur-->'
+
+
+e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v31</title>')
+e('<html lang="de-CH">', '<html lang="de-CH" data-basis="">')
+
+e('<section class="band fach gischt" id="fachbegleitung">', '<section class="band fach gischt" id="fach">')
+
+# ---------- Startseite oben ----------
+i = t.index('<div class="gr mitallerlei">')
+j = t.index('</div><div class="aktion">', i)
+t = t[:i] + '<p class="lead">Ein Ort für Begegnung, Austausch und persönliche wie professionelle Entwicklung.</p><p class="lead">Hier wird gelacht, gefragt &amp; nachgefragt, zugehört und Wissen geteilt.</p></div>' + t[j:]
+i = t.index('<h1><span class="rundums">')
+j = t.index('</h1>', i)
+t = t[:i] + '<h1><span class="rundums">Systemisches Coaching,</span> <span class="rundums">Supervision, Workshops</span> <span class="rundums">&amp; <span class="m">' + STRICH + 'mehr</span>' + P + '</span>' + t[j:]
+i = t.index('<div class="in einstieg">')
+j = t.index('<main>', i)
+held = t[i:j].rstrip()
+assert held.endswith('</div>')
+t = t[:i] + marke('start', held[:-6].replace('<div class="in einstieg">', '<div class="in einstieg" data-auf="start">', 1)) + '</div>\n' + t[j:]
+e('<a class="btn" href="#workshops">Angebote entdecken', '<a class="btn" href="#angebote">Angebote entdecken')
+kacheln = ''
+for s in SEITEN:
+    st = ''.join(dict.fromkeys(status(ANGEBOTE[k]) for k in s['angebote']))
+    st = ''.join(dict.fromkeys(re.findall(r'<span class="stand.*?</span>', st)))
+    kacheln += f'<a class="kachel {s["farbe"]}" href="#{s["id"]}"><b>{s["name"]}</b><span>{s["lead"]}</span><span class="staende">{st}</span></a>'
+einstiege = ('<section class="band t-creme einstiege" id="angebote" data-auf="start"><div class="in"><h2>Rund um die Beziehung zu uns selbst und zu anderen Menschen.</h2>'
+             '<p class="lead">Für Einzelpersonen, Fachpersonen, Coaches, Teams und Organisationen.</p>'
+             f'<div class="kacheln" role="navigation" aria-label="Angebote">{kacheln}</div></div></section>')
+
+# ---------- Seitenköpfe ----------
+stift = re.search(r'<svg class="stift".*?</svg>', t[t.index('id="lesestoff"'):], re.S)[0]
+koepfe = ''
+for s in SEITEN:
+    k = re.sub(r'(id="|url\(#)', r'\g<1>kopf-' + s['id'] + '-', stift)
+    titel = re.sub(r'\{(.*?)\}', lambda m: f'<span class="m">{k}{m[1]}</span>', s['titel'])
+    sprung = ''.join(f'<li><a href="#{x}">{ANGEBOTE[x]["titel"]}</a>{status(ANGEBOTE[x])}</li>' for x in s['angebote']) if len(s['angebote']) > 1 else ''
+    einzel = f'<p class="kopfstand">{status(ANGEBOTE[s["angebote"][0]])}</p>' if not sprung else ''
+    koepfe += marke(s['id'], f'<section class="band seitenkopf {s["farbe"]}" id="kopf-{s["id"]}" data-auf="{s["id"]}"><div class="in"><h1>{titel}</h1><p class="lead">{s["lead"]}</p>' + (f'<ul class="sprung">{sprung}</ul>' if sprung else einzel) + '</div></section>')
+
+
+def band(seite, h, farbe='t-creme'):
+    return marke(seite, f'<section class="band {farbe} angebote" data-auf="{seite}"><div class="in">{h}</div></section>')
+
+
+FREI = ('<section class="band himmel zugang" data-auf="coaches"><div class="in"><div class="zugaenge"><form class="zugangform"><h3>Zugang zum Werkzeugkasten</h3><p><i>(Mit deiner E-Mail-Adresse öffnest du alle Werkzeuge. Ich brauche sie nur für deinen Zugang.)</i></p>'
+        '<label>E-Mail-Adresse<input type="email" name="zugang" id="zugangmail" autocomplete="email" required></label><button class="btn">Zugang anfragen</button><p class="antwort2" role="status"></p></form>'
+        '<form class="zugangform frei"><h3>Angebotsinfos, freiwillig</h3><p><i>(Hin und wieder eine Nachricht zu neuen Werkzeugen und Angeboten. Unabhängig vom Zugang, abbestellen geht jederzeit.)</i></p>'
+        '<label>E-Mail-Adresse<input type="email" name="infos" id="infosmail" autocomplete="email" required></label><button class="btn hohl">Infos abonnieren</button><p class="antwort2" role="status"></p></form></div></div></section>')
+extra = {
+    'supervision': band('supervision', angebot('fachbegleitung') + angebot('systemische-supervision')),
+    'unterwegs': band('unterwegs', angebot('sozialberatung', 'Typische Aufgaben') + angebot('schulbesuche') + angebot('im-wald')),
+    'coaches': band('coaches', angebot('werkzeugkasten', 'Was mit der Zeit dazukommt')),
+    'zu-gast': band('zu-gast', angebot('zu-gast', 'Mögliche Themenabende')),
+    'essays': band('essays', angebot('essays')),
+    'laden': band('laden', angebot('laden')),
+}
+WO = [('workshops', 'start,workshops'), ('supervision', 'start,supervision'), ('fach', 'start'), ('raum', 'start,coaches'), ('unterwegs', 'start,unterwegs'), ('coaches', 'start,coaches'),
+      ('gast', 'start,zu-gast'), ('lesestoff', 'start,essays'), ('laedeli', 'start,laden'), ('ich', 'start')]
+m0 = t.index('<main>') + 6
+for sid, wo in WO:
+    a = re.compile(rf'<section[^>]*id="{sid}"').search(t, m0).start()
+    b = t.index('</section>', a) + 10
+    h = t[a:b]
+    assert h.count('<section') == 1, sid
+    h = h.replace('<section', f'<section data-auf="{wo.replace(",", " ")}"', 1)
+    vor = {'workshops': '', 'raum': extra['coaches'], 'supervision': extra['supervision'], 'unterwegs': extra['unterwegs'], 'gast': extra['zu-gast'], 'lesestoff': extra['essays'], }.get(sid, '')
+    nach = marke('coaches', FREI) if sid == 'raum' else extra['laden'] if sid == 'laedeli' else ''
+    t = t[:a] + vor + marke(wo, h) + nach + t[b:]
+t = t.replace('<main>', '<main>' + marke('start', einstiege) + koepfe, 1)
+
+
+def drin(sid, a, b, n=1):
+    """ersetzt innerhalb eines Abschnitts"""
+    global t
+    i = re.compile(rf'<(?:section|article)[^>]*id="{sid}"').search(t, m0).start()
+    j = t.index('</section>', i)
+    h = t[i:j]
+    assert h.count(a) == n, (sid, h.count(a), a[:80])
+    t = t[:i] + h.replace(a, b) + t[j:]
+
+
+def hole(sid, muster):
+    i = re.compile(rf'<(?:section|article)[^>]*id="{sid}"').search(t, m0).start()
+    return re.search(muster, t[i:t.index('</section>', i)], re.S)[0]
+
+
+mehr = lambda seite, was='Mehr erfahren': nur('start', f'<p class="zurseite"><a class="btn hohl" href="#{seite}">{was}</a></p>')
+# Workshops: Fakten direkt beim Workshop, der Titel steht auf der Unterseite schon oben
+for h in (hole('workshops', r'<h2 class="gruppe haupt">.*?</h2>'), hole('workshops', r'<p class="gr">.*?</p>')):
+    drin('workshops', h, nur('start', h))
+h = hole('grenzen', r'<p><b>Workshop kurz.*?</b></p>')
+drin('workshops', h, nur('start', h))
+drin('workshops', '<details class="ganz"><summary>Zum Workshop', nur('seite', '<div class="karteifakten" id="bei-sich-bleiben">' + fakten(ANGEBOTE['bei-sich-bleiben']) + '</div>') + '<details class="ganz"><summary>Zum Workshop')
+h = hole('workshops', r'<p>Wie kann ich als junger Mensch.*?</p><p class="unterzeile lehr">.*?</p>')
+p1, p2 = h.split('</p>', 1)
+p1 += '</p>'
+drin('workshops', h, nur('start', p1) + nur('start', p2) + nur('seite', '<div class="karteifakten" id="umgang-mit-scham">' + fakten(ANGEBOTE['umgang-mit-scham']) + '<p class="querlink"><a href="#schulbesuche">Für Schulen: Schulbesuche zu spezifischen Themen (Idee)</a></p></div>'))
+# Supervision: auf der Unterseite bleiben nur die Lampen
+i = t.index('id="supervision"', m0)
+h = hole('supervision', r'<div class="in zwei"><div>.*?</div></div>')
+drin('supervision', h, '<div class="in zwei">' + nur('start', h[len('<div class="in zwei">'):][:-6] + mehr('supervision').replace('<!--nur:start-->', '').replace('<!--/nur-->', '') + '</div>'))
+# Unterwägs
+h = hole('unterwegs', r'<div class="in">.*?</div></div></div>')
+k = h.index('<div class="unt"><div class="slot">')
+neu = h[:k] + '<div class="vorschauen">' + ''.join(vorschau(x) for x in ('sozialberatung', 'schulbesuche', 'im-wald')) + '</div></div>'
+drin('unterwegs', h, nur('start', neu))
+# Coaches
+h = hole('coaches', r'<div><h2 class="marke">.*?</a></div>')
+drin('coaches', h, nur('start', h.replace('<p class="tv"><small>Beschreibung, 2 bis 3 Sätze</small></p>', f'<p class="lead">{ANGEBOTE["werkzeugkasten"]["ablauf"]}</p>').replace('<a class="btn" href="#laedeli">Zeugs für Coaches</a>', '<p class="wahl"><a class="btn" href="#coaches">Zum Werkzeugkasten</a><a class="btn hohl" href="#laden">Zeugs für Coaches</a></p>'))
+     + nur('seite', f'<div><p class="gross seilsatz">{ANGEBOTE["werkzeugkasten"]["anlass"]}</p><a class="btn" href="#laden">Zeugs für Coaches</a></div>'))
+# Ressourcensammlung als freie Übung
+h = hole('raum', r'<h3 class="uz">Ressourcensammlung</h3>')
+drin('raum', h, h + nur('seite', '<p class="freiwerk"><span class="stand da">Frei zugänglich</span></p>'))
+# Zu Gast
+h = hole('gast', r'<div><h2>.*?</div></div>')
+k = h.index('<div class="slot">')
+drin('gast', h, nur('start', h[:k] + f'<p class="lead">{ANGEBOTE["zu-gast"]["kurz"]}</p><p>{ANGEBOTE["zu-gast"]["anlass"]}</p><p class="wahl"><a class="btn" href="#zu-gast">Mehr erfahren</a></p></div>'))
+# Essays, Lädely: Titel steht auf der Unterseite schon oben
+for sid in ('lesestoff', 'laedeli'):
+    h = hole(sid, r'<h2>.*?</h3>')
+    a, b = h.split('</h2>')
+    drin(sid, h, nur('start', a + '</h2>') + nur('start', b))
+
+# ---------- Links, Menü, Fusszeile ----------
+n = {'#gast': '#zu-gast', '#lesestoff': '#essays', '#laedeli': '#laden'}
+for a, b in n.items():
+    t = t.replace(f'href="{a}"', f'href="{b}"')
+e('<a href="#coaches">Für Coaches</a><a href="#laden">Lädely<span class="punkt">.</span></a><a href="#kontakt">Kontakt</a>',
+  '<a href="#coaches">Für Coaches</a><a href="#zu-gast">Zu Gast</a><a href="#essays">Essays</a><a href="#laden">Lädely<span class="punkt">.</span></a><a href="#kontakt">Kontakt</a>')
+e('<a href="#start">Nach oben</a>', '<a href="#start" data-oben>Nach oben</a>')
+i = t.index('<nav id="nav">')
+j = t.index('</nav>', i)
+t = t[:i] + re.sub(r'<a href="#([\w-]+)"', r'<a data-n="\1" href="#\1"', t[i:j]) + t[j:]
+
+# ---------- Verhalten ----------
+i = t.index('const aktiv=()=>')
+j = t.index('\n// jeder Menüpunkt', i)
+t = t[:i] + r'''const seiteJetzt=()=>document.body.dataset.seite||'start';
+const aktiv=()=>{const zu={fach:'supervision',gast:'zu-gast',lesestoff:'essays',laedeli:'laden'},h=innerHeight*.45,q=$$('main>section[id],footer[id]').filter(x=>x.offsetHeight&&x.getBoundingClientRect().top<h).pop(),s=seiteJetzt(),id=q&&q.id==='kontakt'&&scrollY>40?'kontakt':s!=='start'?s:scrollY>40&&q&&(zu[q.id]||q.id);
+ $$('#nav a').forEach(a=>{const an=a.dataset.n===id;a.classList.toggle('jetzt',an);if(an)a.setAttribute('aria-current',s!=='start'?'page':'true');else a.removeAttribute('aria-current');stiftan(a,an)})};''' + t[j:]
+e("m=$('#lesestoff h2 .stift').cloneNode(true);const k='nav'+a.getAttribute('href').slice(1)+'-'", "m=$('main .stift').cloneNode(true);const k='nav'+a.dataset.n+'-'")
+e("aus=()=>{if(matchMedia('(min-width:1121px)').matches)stiftan(a,false)}", "aus=()=>{if(matchMedia('(min-width:1121px)').matches)stiftan(a,a.classList.contains('jetzt')&&seiteJetzt()!=='start')}")
+e("fetch('fonts/", "fetch(document.documentElement.dataset.basis+'fonts/")
+# Bausteine laufen nur, wenn ihr Element auf der Seite steht
+WACHE = [("$('#platte').onclick=", "if($('#platte'))"), ("{const s=$('#zweikarten')", "if($('#zweikarten'))"), ("{const F=[", "if($('#kioskseite'))"), ("{const k=$('#platz')", "if($('#platz'))"),
+         ("{const k=$('#shopper')", "if($('#shopper'))"), ("{const k=$('#kassette')", "if($('#kassette'))"), ("{const s=$('#traeger')", "if($('#traeger'))"), ("{const TH=", "if($('.muesterli'))"), ("{const k=$('#kreis')", "if($('#kreis'))")]
+for a, w in WACHE:
+    e('\n' + a, '\n' + w + a)
+i = t.index("// «& allerlei»: kleiner Wegweiser")
+j = t.index('\n// ', i + 10)
+t = t[:i] + r'''// Zwei getrennte Anmeldungen. Entwurf: verschickt und speichert nichts.
+$$('.zugangform').forEach(f=>f.onsubmit=e=>{e.preventDefault();f.querySelector('.antwort2').textContent='Entwurf: Hier wird noch nichts verschickt oder gespeichert.'});
+$$('[data-oben]').forEach(a=>a.onclick=e=>{e.preventDefault();e.stopPropagation();scrollTo({top:0,behavior:ruhig?'instant':'smooth'})});''' + t[j:]
+k = t.rindex('}</script>')
+t = t[:k] + r'''
+// ---- Seiten ---- In der Vorschau wechselt die Adresse hinter dem #, die fertigen Seiten liegen als eigene Dateien daneben
+const SEITEN=''' + repr({s['id']: re.sub(r'<.*?>', '', s['name']) for s in SEITEN}) + r''';
+if(!document.body.dataset.fest){const TITEL=document.title;
+ const zeigSeite=s=>{document.body.dataset.seite=s;document.body.classList.toggle('unterseite',s!=='start');$$('[data-auf]').forEach(x=>x.hidden=!x.dataset.auf.split(' ').includes(s));document.title=s==='start'?TITEL:SEITEN[s]+' – '+TITEL;aktiv()};
+ const geh=erst=>{const h=decodeURIComponent(location.hash.slice(1));if(h==='kiosk')return;if(SEITEN[h]){zeigSeite(h);return scrollTo({top:0,behavior:'instant'})}if(!h||h==='start'){zeigSeite('start');if(!erst)scrollTo({top:0,behavior:'instant'});return}
+  const z=document.getElementById(h);if(!z)return zeigSeite('start');const a=z.closest('[data-auf]'),l=a&&a.dataset.auf.split(' ');let s=seiteJetzt();const nurSeite=z.closest('.nur-seite');if(l&&(!l.includes(s)||(nurSeite&&s==='start')))s=nurSeite||!l.includes('start')?l.find(x=>x!=='start'):'start';if(s!==seiteJetzt()||erst)zeigSeite(s);z.scrollIntoView({behavior:erst||ruhig?'instant':'smooth'})};
+ addEventListener('hashchange',()=>geh());addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&!a.hasAttribute('data-oben')&&a.getAttribute('href')===location.hash)geh()});document.body.dataset.seite='start';history.scrollRestoration='manual';geh(true);addEventListener('load',()=>setTimeout(()=>geh(true),0))}else{const hoch=document.documentElement.dataset.basis.replace('gemeinsam/','');$$('a[href^="#"]').forEach(a=>{const k=a.getAttribute('href').slice(1);if(SEITEN[k]&&!document.getElementById(k))a.setAttribute('href',hoch+k+'/')});aktiv()}
+''' + t[k:]
+
+CSS = '''
+/* v30 – Seiten */
+[data-auf][hidden]{display:none!important}body:not(.unterseite) .nur-seite,.unterseite .nur-start{display:none!important}
+.unterseite .oben45{min-height:0;height:auto;overflow:visible;z-index:9}.einstieg h1{font-size:clamp(34px,4.5vw,67px)!important}.einstieg .fassung{padding-top:clamp(12px,1.2vw,20px)}@media(max-width:600px){.einstieg h1{font-size:min(7.7vw,46px)!important}}.fassung .lead+.lead{margin-top:12px}
+.einstiege h2{font-size:clamp(34px,4.6vw,68px);max-width:15em}.einstiege .lead{margin-top:18px}.einstiege .lead+.lead{margin-top:4px}
+.kacheln{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.3vw,20px);margin-top:clamp(28px,3.4vw,52px)}.kachel{grid-column:span 3;display:flex;flex-direction:column;gap:6px;min-height:200px;padding:clamp(20px,1.8vw,28px);border-radius:28px;color:var(--blau);text-decoration:none;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}.kachel:nth-child(n+5){grid-column:span 4}.kachel b,.vorschau b{font:800 clamp(23px,2vw,31px)/1.06 Bricolage,sans-serif;letter-spacing:-.035em}.kachel.apri,.seitenkopf.apri{background:var(--apri)}
+.staende{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:16px}.stand{display:inline-flex;align-items:center;gap:7px;font:700 15px/1.25 Figtree,sans-serif;letter-spacing:0;padding:5px 12px 6px;border-radius:99px;background:#fffaf4;color:var(--blau);box-shadow:inset 0 0 0 1.5px #083f4933}.stand::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:2px solid var(--blau)}.stand.da::before{background:var(--blau)}.stand.anfrage::before{background:#ff8f66;border-color:#ff8f66}.stand.idee{box-shadow:none;outline:1.5px dashed #083f4980;outline-offset:-1.5px}.stand+.stand{margin-left:0}
+@media(hover:hover){.kachel:hover,.vorschau:hover{transform:translateY(-4px)}}.kachel:focus-visible,.vorschau:focus-visible{outline:3px solid var(--blau);outline-offset:3px}
+.vorschauen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,22px);margin-top:clamp(36px,4vw,60px)}.vorschau{display:flex;flex-direction:column;gap:6px;padding:clamp(20px,1.8vw,28px);border-radius:28px;background:var(--gischt);color:var(--blau);text-decoration:none;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+'''+''.join(f'.unterseite[data-seite={s["id"]}] .oben45{{background:var(--{s["farbe"]})!important}}' for s in SEITEN)+'''
+.kopfstand{margin:24px 0 0}.kopfstand .stand{margin-right:6px}.angebot.allein{grid-template-columns:minmax(0,1fr)}.allein .fakten{max-width:980px}
+.zurseite{margin-top:24px}.zurseite .btn{margin:0}
+.seitenkopf{padding-block:clamp(38px,5vw,80px) clamp(44px,5.4vw,84px)}.seitenkopf h1{display:block;min-height:0;margin:0;font-size:clamp(42px,7vw,108px);line-height:1;letter-spacing:-.045em;text-align:left;text-wrap:balance}.seitenkopf h1 span{max-width:none}.seitenkopf .lead{margin-top:clamp(20px,2.2vw,34px);font-size:clamp(21px,2.1vw,30px)}
+.sprung{list-style:none;margin:clamp(24px,2.6vw,38px) 0 0;padding:0;display:grid;gap:10px}.sprung li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.sprung a{color:inherit;font:700 clamp(19px,1.6vw,23px)/1.3 Bricolage,sans-serif;letter-spacing:-.02em;text-underline-offset:.2em;padding:6px 0}
+.angebot{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,70px);align-items:start;scroll-margin-top:24px}.angebot+.angebot{margin-top:clamp(50px,6vw,96px);padding-top:clamp(50px,6vw,96px);border-top:3px solid #083f4922}.angebot h2{margin-top:16px;font-size:clamp(32px,4vw,62px);line-height:1;hyphens:manual}.azusatz{margin-top:12px;font:700 clamp(19px,1.7vw,25px)/1.25 Bricolage,sans-serif;letter-spacing:-.02em}
+.fakten{margin:0;display:grid}.fakten>div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:6px 20px;padding:16px 0;border-top:1.5px solid #083f4926}.fakten>div:first-child{border-top:0;padding-top:0}.fakten dt{font:700 17px/1.45 Bricolage,sans-serif;letter-spacing:-.01em}.fakten dd{margin:0;font-size:clamp(17px,1.35vw,19px);line-height:1.45;color:var(--blau)}.fakten .btn{margin:0 18px 8px 0}.fakten .adresse{display:inline-block;color:inherit;padding:10px 0;text-underline-offset:.2em}.fakten .tv{display:block;margin:0}.fakten .stand{margin:0 6px 6px 0}
+.amehr{grid-column:1/-1}.amehr h3{margin:0 0 16px;font-size:clamp(23px,2vw,31px);letter-spacing:-.03em}.punkte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,70px)}.punkte li{position:relative;padding:12px 0 12px 26px;border-top:1.5px solid #083f4926;font-size:clamp(17px,1.35vw,19px);line-height:1.35}.punkte li::before{content:"";position:absolute;left:2px;top:1.15em;width:11px;height:11px;border-radius:50%;background:#ff8f66}
+.modelle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,22px)}.modelle>div{background:var(--gischt);border-radius:24px;padding:22px 24px}.modelle b{font:800 clamp(21px,1.8vw,27px)/1.1 Bricolage,sans-serif;letter-spacing:-.03em}.modelle p{margin:8px 0 0}.angebot>.tv,.angebot>.querlink{grid-column:1/-1}.querlink{margin:0}.querlink a{color:inherit;font-weight:600;text-underline-offset:.2em;display:inline-block;padding:8px 0}
+.karteifakten{margin-top:26px;scroll-margin-top:30px}.mit .karteifakten{grid-column:1/-1}.freiwerk{margin:16px 0 0}.seilsatz{font:800 clamp(25px,2.7vw,40px)/1.12 Bricolage,sans-serif;letter-spacing:-.03em;margin:0 0 24px}
+.zugaenge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,28px)}.zugang .zugangform{margin:0;padding:clamp(22px,2.4vw,38px);border-radius:30px;background:#fffaf4;display:flex;flex-direction:column;align-items:flex-start;gap:14px}.zugang .frei{background:none;box-shadow:inset 0 0 0 2.5px var(--blau)}.zugangform h3{margin:0;font-size:clamp(24px,2.1vw,33px);letter-spacing:-.03em}.zugangform p{margin:0}.zugangform label{display:block;width:100%;font:600 17px/1.35 Figtree,sans-serif;letter-spacing:0}.zugangform input{display:block;width:100%;height:56px;margin-top:8px;padding:0 18px;border:3px solid var(--blau);border-radius:16px;background:#fff;font:500 18px/1 Figtree,sans-serif}.unterseite #supervision .zwei{grid-template-columns:minmax(0,1fr)}.unterseite #traeger{width:min(100%,620px);margin-inline:auto}.zugangform .btn{margin:0}.antwort2:empty{display:none}
+@media(max-width:1000px){.kachel,.kachel:nth-child(n+5){grid-column:span 6;min-height:170px}.kachel:last-child{grid-column:1/-1}}
+@media(max-width:800px){.angebot,.vorschauen,.modelle,.zugaenge,.punkte{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.kachel,.kachel:nth-child(n+5){grid-column:1/-1;min-height:0}.fakten>div{grid-template-columns:minmax(0,1fr)}.staende{padding-top:12px}}
+'''
+i = t.index('</style>')
+t = t[:i] + CSS + t[i:]
+open(O + 'badi-v31.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
+
+# ---------- Die echten Seiten ----------
+Z = O + 'badi-v31/'
+shutil.rmtree(Z, ignore_errors=True)
+G = Z + 'gemeinsam/'
+for d in ('fonts', 'bilder', 'ton'):
+    os.makedirs(G + d)
+for f in ('fonts/bricolage-grotesque.woff2', 'fonts/figtree.woff2', 'bilder/siebkorn.webp', 'bilder/valentin-badi.webp', 'ton/platte.mp3'):
+    shutil.copy(O + f, G + f)
+shutil.copytree(O + 'icons-stuhl-v9', G + 'icons')
+i = t.index('<style>')
+j = t.index('</style>', i)
+open(G + 'coachery.css', 'w').write(t[i + 7:j].strip() + '\n')
+body = t[t.index('</head>') + 7:]
+a = body.rindex('<script>{')
+b = body.index('</script>', a)
+open(G + 'coachery.js', 'w').write(body[a + 8:b] + '\n')
+body = body[:a] + '<script src="@@gemeinsam/coachery.js"></script>' + body[b + 9:]
+wem = {}
+
+
+def seite(s, name, text):
+    h = re.sub(r'<!--auf:([\w,-]+)-->(.*?)<!--/auf-->', lambda m: m[2] if s in m[1].split(',') else '', body, flags=re.S)
+    weg = 'seite' if s == 'start' else 'start'
+    h = re.sub(rf'<!--nur:{weg}-->.*?<!--/nur-->', '', h, flags=re.S)
+    h = re.sub(r'<!--/?nur(?::\w+)?-->', '', h)
+    h = re.sub(r' data-auf="[^"]*"', '', h)
+    if s != 'laden':
+        i = h.index('<main id="kioskseite"')
+        h = h[:i] + h[h.index('</main>', i) + 7:]
+    return h
+
+
+roh = {s: seite(s, '', '') for s in ['start'] + IDS}
+for s, h in roh.items():
+    for k in re.findall(r' id="([^"]+)"', h):
+        wem.setdefault(k, []).append(s)
+anz = {s['id']: s for s in SEITEN}
+for s, h in roh.items():
+    hoch = '' if s == 'start' else '../'
+    heim = './' if s == 'start' else '../'
+
+    def ziel(m):
+        k = m[1]
+        if k in IDS:
+            return f'href="{hoch}{k}/"'
+        if k == 'kiosk':
+            return 'href="#kiosk"' if s == 'laden' else f'href="{hoch}laden/#kiosk"'
+        if k == 'start' or s in wem.get(k, []):
+            return m[0]
+        w = [x for x in wem[k] if x != 'start'] or ['start']
+        return f'href="{heim if w[0] == "start" else hoch + w[0] + "/"}#{k}"'
+    h = re.sub(r'href="#([\w-]+)"', ziel, h)
+    h = h.replace('<a class="logo" href="#start"', f'<a class="logo" href="{heim}"')
+    h = re.sub(r'(src=")(bilder|ton)/', rf'\1@@gemeinsam/\2/', h).replace('@@', hoch)
+    o = anz.get(s)
+    titel = 'coachery. – Systemisches Coaching, Supervision, Workshops &amp; mehr' if not o else re.sub(r'<.*?>', '', o['name']) + ' – coachery.'
+    txt = 'Ein Ort für Begegnung, Austausch und persönliche wie professionelle Entwicklung.' if not o else o['text']
+    kopf = (f'<!DOCTYPE html>\n<html lang="de-CH" data-basis="{hoch}gemeinsam/"><head><meta charset="utf-8">\n<title>{titel}</title>\n<meta name="description" content="{txt}">\n<meta property="og:title" content="{titel}">\n<meta property="og:description" content="{txt}">\n<meta property="og:type" content="website">\n'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">\n<link rel="icon" href="{hoch}gemeinsam/icons/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="{hoch}gemeinsam/icons/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{hoch}gemeinsam/icons/apple-touch-icon.png">\n'
+            f'<link rel="stylesheet" href="{hoch}gemeinsam/coachery.css"></head>')
+    h = re.sub(r'^\s*<body[^>]*>', '', h, count=1)
+    assert '<body' not in h[:200]
+    d = Z if s == 'start' else Z + s + '/'
+    os.makedirs(d, exist_ok=True)
+    open(d + 'index.html', 'w').write(kopf + f'<body data-fest="1" data-seite="{s}"' + ('' if s == 'start' else ' class="unterseite"') + '>' + h.replace('<body>', ''))
+print('fertig', len(t), {s: len(h) for s, h in roh.items()})
