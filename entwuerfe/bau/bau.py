@@ -1,4 +1,4 @@
-# Baut Badi v34: eine Vorschau-Datei (badi-v34.html) und die echten Seiten als Ordner (badi-v34/workshops/index.html …)
+# Baut Badi v35: eine Vorschau-Datei (badi-v35.html) und die echten Seiten als Ordner (badi-v35/workshops/index.html …)
 import os, re, shutil, sys
 from urllib.parse import quote
 H = os.path.dirname(os.path.abspath(__file__)) + '/'
@@ -41,7 +41,7 @@ def angebot(k, liste=''):
     if k in IDS:   # Titel und Status stehen schon im Seitenkopf
         h = '<article class="angebot allein">' + fakten(o)
         return h + (f'<div class="amehr"><h3>{liste}</h3><ul class="punkte">' + ''.join(f'<li>{x}</li>' for x in o['aufgaben']) + '</ul></div>' if 'aufgaben' in o else '') + '</article>'
-    h = f'<article class="angebot" id="{k}"><div class="akopf">{status(o)}<h2>{o["titel"]}</h2>' + (f'<p class="azusatz"><i>{o["zusatz"]}</i></p>' if 'zusatz' in o else '') + '</div>' + fakten(o)
+    h = f'<article class="angebot" id="{k}"><div class="akopf"><h2>{o["titel"]}</h2>' + (f'<p class="azusatz"><i>{o["zusatz"]}</i></p>' if 'zusatz' in o else '') + '</div>' + fakten(o)
     if 'aufgaben' in o:
         h += f'<div class="amehr"><h3>{liste}</h3><ul class="punkte">' + ''.join(f'<li>{x}</li>' for x in o['aufgaben']) + '</ul></div>'
     if 'modelle' in o:
@@ -55,7 +55,7 @@ def angebot(k, liste=''):
 
 def vorschau(k):
     o = ANGEBOTE[k]
-    return f'<a class="vorschau" href="#{k}"><b>{o["titel"]}</b><span>{o["kurz"]}</span><span class="staende">{status(o)}</span></a>'
+    return f'<a class="vorschau" href="#{k}"><b>{o["titel"]}</b><span>{o["kurz"]}</span></a>'
 
 
 def marke(seiten, h):
@@ -70,7 +70,7 @@ def nur(wo, h):
     return f'<!--nur:{wo}-->{h}<!--/nur-->'
 
 
-e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v34</title>')
+e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v35</title>')
 e('<html lang="de-CH">', '<html lang="de-CH" data-basis="">')
 
 e('<section class="band fach gischt" id="fachbegleitung">', '<section class="band fach gischt" id="fach">')
@@ -78,23 +78,22 @@ e('<section class="band fach gischt" id="fachbegleitung">', '<section class="ban
 # ---------- Startseite oben ----------
 i = t.index('<div class="gr mitallerlei">')
 j = t.index('</div><div class="aktion">', i)
-t = t[:i] + '<p class="lead">Ein Ort für Begegnung, Austausch und persönliche wie professionelle Entwicklung.</p><p class="lead">Hier wird gelacht, gefragt &amp; nachgefragt, zugehört und Wissen geteilt.</p><p class="lead">Für Einzelpersonen, Fachpersonen, Coaches, Teams und Organisationen.</p></div>' + t[j:]
+t = t[:i] + '<p class="lead">Ein Ort für Begegnung, Austausch und persönliche wie professionelle Entwicklung.</p><p class="lead">Hier wird gelacht, gefragt &amp; nachgefragt, zugehört und Wissen geteilt.</p></div>' + t[j:]
 i = t.index('<h1><span class="rundums">')
 j = t.index('</h1>', i)
-t = t[:i] + '<h1><span class="rundums">Workshops,</span> <span class="rundums">Systemische Supervision</span> <span class="rundums">&amp; <span class="m">' + STRICH + 'Coaching</span>' + P + '</span>' + t[j:]
+t = t[:i] + '<h1><span class="rundums">Workshops,</span> <span class="rundums">systemische Supervision</span> <span class="rundums">&amp; <span class="m">' + STRICH + 'Coaching</span>' + P + '</span>' + t[j:]
 i = t.index('<div class="in einstieg">')
 j = t.index('<main>', i)
 held = t[i:j].rstrip()
 assert held.endswith('</div>')
 t = t[:i] + marke('start', held[:-6].replace('<div class="in einstieg">', '<div class="in einstieg" data-auf="start">', 1)) + '</div>\n' + t[j:]
 e('<a class="btn" href="#workshops">Angebote entdecken', '<a class="btn" href="#angebote">Angebote entdecken')
-kacheln = ''.join(f'<a class="kachel {fa}" href="#{z}"><b>{n}</b><span>{x}</span><span class="staende">' + ''.join(f'<span class="stand {a}">{b}</span>' for a, b in st) + '</span></a>' for z, n, x, fa, st in HAUPT)
+karten = ''.join(f'<li><a class="anhaenger hauptkarte" href="#{z}"><svg data-bild="{bild}" viewBox="0 0 320 170" aria-hidden="true"></svg><span class="atext"><b>{n}</b><span>{x}</span>' + (f'<small>{zu}</small>' if zu else '') + '</span></a></li>' for z, n, x, zu, bild in HAUPT)
 zettel = ''.join(f'<li><a class="anhaenger" href="#{z}"><b>{n}</b><span>{x}</span></a></li>' for z, n, x in ZETTEL)
-einstiege = ('<section class="band t-creme einstiege" id="angebote" data-auf="start"><div class="in"><div class="willkomm"><img class="kopfbild" src="bilder/valentin-willkommen-2.webp" width="687" height="1109" alt="Valentin Lerchi lacht, als Siebdruck in Petrol"><h2>Willkommen bei <span class="nb">coachery' + P + '</span></h2>'
-             '</div>'
-             f'<div class="kacheln drei" role="navigation" aria-label="Hauptangebote">{kacheln}</div>'
+einstiege = ('<section class="band t-creme einstiege" id="angebote" data-auf="start"><div class="in"><h2 class="nurton">Angebote</h2>'
+             f'<div class="leine haupt"><svg class="seil" aria-hidden="true"></svg><ul>{karten}</ul></div>'
              f'<button type="button" class="undmehr" id="undmehr" aria-expanded="false" aria-controls="leine">&amp; <span class="m">{STRICH2}mehr</span>{P}<svg class="mpfeil" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#ff8f66"/><path d="M30 17V42M19 31.500L30 42.500 41 31.500" fill="none" stroke="#083f49" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/></svg><small class="mhinweis"><i>(Sechs weitere Angebote)</i></small></button>'
-             f'<div class="leine" id="leine" hidden><svg aria-hidden="true"></svg><ul>{zettel}</ul></div></div></section>')
+             f'<div class="leine zweite" id="leine" hidden><svg class="seil" aria-hidden="true"></svg><ul>{zettel}</ul></div></div></section>')
 STUHLBILD = {'workshops': ('gischt', 'Sechs korallenrote Stühle, einer liegt auf der Seite, jeder steht ein bisschen anders'), 'supervision': ('apri', 'Korallenrote Stühle in einem offenen Halbkreis'), 'zu-gast': ('apri', 'Zwei korallenrote Stühle an einem kleinen Tisch')}
 
 # ---------- Seitenköpfe ----------
@@ -228,7 +227,11 @@ const korall=t=>t.replace(/var\(--blau\)|#0f505c/g,'#ff8f66').replace(/#5b9aa1|#
  kschatten=(x,y,s=1,f='#083f49')=>`<ellipse cx="${x}" cy="${y-4*s}" rx="${104*s}" ry="${15*s}" fill="${f}" opacity=".09"/>`,
  schuh4=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-15-30H10V-13C24-11 33-5 33 7H-17V-30Z" fill="#083f49" stroke="#083f49" stroke-width="3" stroke-linejoin="round"/><path d="M-15-22H9M1-9L9-13M7-5L15-10" stroke="#fffaf4" stroke-width="2.6" stroke-linecap="round"/><rect x="-20" y="7" width="56" height="7" rx="3.5" fill="#fffaf4" stroke="#083f49" stroke-width="2"/><g fill="#ff8f66" stroke="#083f49" stroke-width="3"><circle cx="-9" cy="21" r="8"/><circle cx="25" cy="21" r="8"/></g><path d="M34 8L43 15 36 20Z" fill="#ff8f66"/></g>`,
  rollstuhlfrei=(x,y,s)=>`<g transform="translate(${x} ${y}) rotate(-5) scale(${s}) translate(-100 -298)">${schuh4(56,286,.8)}${schuh4(143,286,.8)}${korall(stuhlfein())}${schuh4(20,300)}${schuh4(180,300)}<path d="M-52 96H-8M-78 156H-16M-58 216H-14" fill="none" stroke="#083f49" stroke-width="5" stroke-linecap="round" opacity=".35"/></g>`;
+const mini=(l,um=.0)=>l.map(q=>kschatten(q[0],q[1],q[2])).join('')+l.map(q=>kstuhl(...q)).join('');
 Object.assign(BILD,{wegrollen:()=>LS.weg(1),
+ 'k-workshops':()=>kschatten(246,150,.42)+mini([[62,136,.42,.4],[138,152,.48,-.25]])+`<g transform="translate(246 150) rotate(-90) scale(.4) translate(-14 -150)">${korall(stuhlfein(1))}</g>`,
+ 'k-supervision':()=>mini([[160,110,.3,0],[106,118,.33,.4],[214,118,.33,-.4],[56,152,.43,.75],[264,152,.43,-.75]]),
+ 'k-coaching':()=>mini([[104,152,.48,.55],[216,152,.48,-.55]]),
  'st-workshops':()=>{const l=[[110,330,.78,.55],[300,392,.98,-.3],[520,322,.76,0],[705,398,1.02,.3],[895,334,.8,-.5]];return l.map(q=>kschatten(q[0],q[1],q[2])).join('')+kschatten(1130,392,1.1)+l.sort((a,b)=>a[1]-b[1]).map(q=>kstuhl(...q)).join('')+`<g transform="translate(1130 392) rotate(-90) scale(.84) translate(-14 -150)">${korall(stuhlfein())}</g>`},
  'st-supervision':()=>{const l=[[650,262,.62,0],[478,278,.68,.35],[822,278,.68,-.35],[322,322,.8,.6],[978,322,.8,-.6],[212,396,.96,.85],[1088,396,.96,-.85]];return l.map(q=>kschatten(q[0],q[1],q[2])).join('')+l.map(q=>kstuhl(...q)).join('')},
  'st-zu-gast':()=>kschatten(470,396,1)+kschatten(830,396,1)+kschatten(650,398,.8)+kstuhl(470,396,1.06,.45)+kstuhl(830,396,1.06,-.45)+`<path d="M650 262V388" stroke="#083f49" stroke-width="13"/><path d="M606 394C620 376 680 376 694 394" fill="none" stroke="#083f49" stroke-width="11" stroke-linecap="round"/><ellipse cx="650" cy="256" rx="92" ry="20" fill="#083f49"/><ellipse cx="650" cy="251" rx="92" ry="20" fill="#0f505c"/>`+[[622,1],[678,0]].map(([x,h])=>`<path d="M${x-15} 222H${x+15}L${x+12} 250Q${x} 256 ${x-12} 250Z" fill="${h?'#fffaf4':'#b9e2de'}" stroke="#083f49" stroke-width="2.5"/>`).join(''),
@@ -242,9 +245,10 @@ for a, w in WACHE:
 i = t.index("// «& allerlei»: kleiner Wegweiser")
 j = t.index('\n// ', i + 10)
 t = t[:i] + r'''// «& mehr.»: das Seil mit den Zetteln
-{const k=$('#undmehr'),l=$('#leine');if(k){const spann=()=>{if(l.hidden)return;const s=l.querySelector('svg'),W=l.clientWidth,z=[...l.querySelectorAll('li')],r=[];if(W<60)return;z.forEach(x=>{const y=x.offsetTop;(r.find(q=>q.y===y)||r[r.push({y,l:[]})-1]).l.push(x)});s.setAttribute('viewBox',`0 0 ${W} ${l.clientHeight}`);
-  s.innerHTML=r.map(({y,l:m})=>{const px=m.map(x=>x.offsetLeft+x.offsetWidth/2),tief=x=>4+24*(1-((x/W)*2-1)**2)+px.reduce((a,c)=>a+5*Math.exp(-(((x-c)/34)**2)),0);m.forEach((x,i)=>x.style.setProperty('--tief',tief(px[i]).toFixed(1)+'px'));return seilfein(Array.from({length:Math.ceil(W/7)+1},(_,i)=>{const x=5+Math.min(W-10,i*7);return[x,y+tief(x)]}),11)}).join('')};
- k.onclick=()=>{const o=l.hidden;l.hidden=!o;k.setAttribute('aria-expanded',o);k.querySelector('.mhinweis i').textContent=o?'(Wieder einrollen)':'(Sechs weitere Angebote)';spann();if(o&&l.getBoundingClientRect().top>innerHeight*.7)l.scrollIntoView({block:'center',behavior:ruhig?'instant':'smooth'})};new ResizeObserver(spann).observe(l)}}
+{const spann=l=>{if(l.hidden)return;const s=l.querySelector('.seil'),W=l.clientWidth,z=[...l.querySelectorAll('li')],r=[],zwei=l.classList.contains('haupt');if(W<60)return;z.forEach(x=>{const y=x.offsetTop;(r.find(q=>q.y===y)||r[r.push({y,l:[]})-1]).l.push(x)});const unter=zwei&&r.length>1;l.classList.toggle('kette',unter);s.setAttribute('viewBox',`0 0 ${W} ${l.clientHeight}`);
+  s.innerHTML=r.map(({y,l:m},n)=>{const px=m.flatMap(x=>zwei?[.16,.84].map(a=>x.offsetLeft+x.offsetWidth*a):[x.offsetLeft+x.offsetWidth/2]),tief=x=>4+(unter?10:24)*(1-((x/W)*2-1)**2)+px.reduce((a,c)=>a+5*Math.exp(-(((x-c)/34)**2)),0);m.forEach(x=>x.style.setProperty('--tief',(unter&&n?0:tief(x.offsetLeft+x.offsetWidth/2)).toFixed(1)+'px'));return unter&&n?'':seilfein(Array.from({length:Math.ceil(W/7)+1},(_,i)=>{const x=5+Math.min(W-10,i*7);return[x,y+tief(x)]}),11)}).join('')};
+ $$('.leine').forEach(l=>new ResizeObserver(()=>spann(l)).observe(l));const k=$('#undmehr'),l=$('#leine');
+ if(k)k.onclick=()=>{const o=l.hidden;l.hidden=!o;k.setAttribute('aria-expanded',o);k.querySelector('.mhinweis i').textContent=o?'(Wieder einrollen)':'(Sechs weitere Angebote)';spann(l);if(o&&l.getBoundingClientRect().top>innerHeight*.7)l.scrollIntoView({block:'center',behavior:ruhig?'instant':'smooth'})}}
 // Zwei getrennte Anmeldungen. Entwurf: verschickt und speichert nichts.
 $$('.zugangform').forEach(f=>f.onsubmit=e=>{e.preventDefault();f.querySelector('.antwort2').textContent='Entwurf: Hier wird noch nichts verschickt oder gespeichert.'});
 $$('[data-oben]').forEach(a=>a.onclick=e=>{e.preventDefault();e.stopPropagation();scrollTo({top:0,behavior:ruhig?'instant':'smooth'})});''' + t[j:]
@@ -263,16 +267,17 @@ CSS = '''
 /* v30 – Seiten */
 [data-auf][hidden]{display:none!important}body:not(.unterseite) .nur-seite,.unterseite .nur-start{display:none!important}
 .unterseite .oben45{min-height:0;height:auto;overflow:visible;z-index:9}.einstieg h1{font-size:clamp(34px,4.5vw,67px)!important}.einstieg .fassung{padding-top:clamp(12px,1.2vw,20px)}@media(max-width:600px){.einstieg h1{font-size:min(7.5vw,46px)!important}}.fassung .lead+.lead{margin-top:12px}
-.einstiege h2{font-size:clamp(38px,6vw,92px);max-width:9em}.willkomm{text-align:center}.willkomm h2{max-width:none;margin:clamp(6px,1vw,14px) auto clamp(30px,3.6vw,56px)}.kopfbild{display:block;width:min(58vw,290px);height:auto;margin:0 auto}.kacheln.drei{margin-top:0;position:relative;z-index:1}.kacheln.drei .kachel{grid-column:span 4;min-height:230px}.kacheln.drei .kachel b{font-size:clamp(25px,2.5vw,39px)}
-.undmehr{appearance:none;display:block;width:fit-content;margin:clamp(34px,4vw,62px) auto 0;padding:8px 14px 12px;border:0;background:none;cursor:pointer;color:var(--blau);font:800 clamp(38px,4.8vw,74px)/1 Bricolage,sans-serif;letter-spacing:-.038em;position:relative;isolation:isolate;-webkit-tap-highlight-color:transparent}.undmehr:focus-visible{outline:3px solid var(--blau);outline-offset:4px;border-radius:16px}.undmehr .punkt{display:inline-block}.undmehr .stift{transition:fill .25s,fill-opacity .25s}
+.nurton{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.undmehr{appearance:none;display:block;width:fit-content;margin:clamp(34px,4vw,62px) auto 0;padding:8px 14px 12px;border:0;background:none;cursor:pointer;color:var(--blau);font:800 clamp(38px,4.8vw,74px)/1 Bricolage,sans-serif;letter-spacing:-.038em;position:relative;isolation:isolate;-webkit-tap-highlight-color:transparent}.undmehr:focus-visible{outline:3px solid var(--blau);outline-offset:4px;border-radius:16px}.undmehr .punkt{display:inline-block}.undmehr .stift{transition:fill .25s,fill-opacity .25s}
 .mpfeil{display:inline-block;width:.78em;height:.78em;margin-left:.26em;vertical-align:-.1em;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}.undmehr[aria-expanded=true] .mpfeil{transform:rotate(180deg)}.mhinweis{display:block;margin-top:20px;font:500 clamp(17px,1.35vw,19px)/1.3 Figtree,sans-serif;letter-spacing:0}
 @media(hover:hover){.undmehr:hover .stift{fill:#7cc8c3;fill-opacity:1}.undmehr:hover .mpfeil{transform:translateY(5px)}.undmehr[aria-expanded=true]:hover .mpfeil{transform:rotate(180deg) translateY(5px)}}.undmehr:active .stift{fill:#7cc8c3;fill-opacity:1}
 @media(prefers-reduced-motion:no-preference){.undmehr[aria-expanded=false]{animation:wink 4.2s ease-in-out infinite}.undmehr[aria-expanded=false]:hover{animation-play-state:paused}@keyframes wink{0%,62%,100%{transform:none}68%{transform:rotate(-1.6deg) translateY(-3px)}76%{transform:rotate(1.3deg)}84%{transform:rotate(-.7deg)}92%{transform:rotate(.3deg)}}}
-.leine{position:relative;margin-top:clamp(20px,2.4vw,36px)}.leine[hidden]{display:none}.leine>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.leine ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px clamp(8px,1vw,16px)}.leine li{padding:22px 0 30px}
-.anhaenger{position:relative;display:flex;flex-direction:column;gap:6px;height:100%;top:var(--tief,0);padding:28px 15px 18px;border-radius:14px;background:var(--gischt);color:var(--blau);text-decoration:none;transform-origin:50% 0;rotate:var(--schief,-1.2deg);animation:haengt .9s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--w,0s);transition:rotate .25s cubic-bezier(.3,1.5,.5,1)}.leine li:nth-child(even) .anhaenger{--schief:1.1deg;background:var(--apri)}.leine li:nth-child(3n) .anhaenger{--schief:-.5deg;background:var(--puder)}.anhaenger::before{content:"";position:absolute;left:50%;top:-26px;width:13px;height:44px;margin-left:-6.5px;border-radius:4px;background:#ff8f66;box-shadow:inset 0 -11px 0 #ee7850;z-index:1}.anhaenger b{font:800 clamp(18px,1.5vw,22px)/1.08 Bricolage,sans-serif;letter-spacing:-.03em;hyphens:auto}.anhaenger span:not(.punkt){font-size:16px;line-height:1.35}.anhaenger:focus-visible{outline:3px solid var(--blau);outline-offset:3px}@media(hover:hover){.anhaenger:hover{rotate:0deg}}
-.leine li:nth-child(2){--w:.06s}.leine li:nth-child(3){--w:.12s}.leine li:nth-child(4){--w:.18s}.leine li:nth-child(5){--w:.24s}.leine li:nth-child(6){--w:.3s}@keyframes haengt{0%{opacity:0;transform:rotate(9deg) translateY(-14px)}60%{opacity:1;transform:rotate(-3deg)}100%{transform:none}}@media(prefers-reduced-motion:reduce){.anhaenger{animation:none}}
+.leine{position:relative}.leine[hidden]{display:none}.zweite{margin-top:clamp(22px,2.6vw,40px)}.leine .seil{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.leine ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px clamp(8px,1vw,16px)}.leine li{padding:22px 0 30px}
+.anhaenger{position:relative;display:flex;flex-direction:column;gap:5px;height:100%;top:var(--tief,0);padding:28px 15px 20px;border-radius:14px;background:var(--gischt);color:var(--blau);text-decoration:none;transform-origin:50% 0;rotate:var(--schief,-1.2deg);transition:rotate .25s cubic-bezier(.3,1.5,.5,1)}.leine li:nth-child(even) .anhaenger{--schief:1.1deg;background:var(--apri)}.leine li:nth-child(3n) .anhaenger{--schief:-.5deg;background:var(--puder)}
+.anhaenger::before,.hauptkarte::after{content:"";position:absolute;left:50%;top:-26px;width:13px;height:44px;margin-left:-6.5px;border-radius:4px;background:#ff8f66;box-shadow:inset 0 -11px 0 #ee7850;z-index:1}.anhaenger b{font:800 clamp(20px,1.6vw,24px)/1.06 Bricolage,sans-serif;letter-spacing:-.03em}.anhaenger span:not(.punkt):not(.atext){font-size:16px;line-height:1.35}.anhaenger:focus-visible{outline:3px solid var(--blau);outline-offset:3px}@media(hover:hover){.anhaenger:hover{rotate:0deg}}
+.haupt ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,2.2vw,36px)}.hauptkarte{--schief:-.7deg;padding:36px clamp(20px,2vw,32px) clamp(24px,2.2vw,34px);border-radius:22px;gap:18px}.haupt li:nth-child(2) .hauptkarte{--schief:.6deg}.haupt li:nth-child(3) .hauptkarte{--schief:-.4deg;background:var(--wasser)}.hauptkarte::before{left:16%}.hauptkarte::after{left:84%}.hauptkarte svg{display:block;width:min(100%,290px);height:auto;margin:0 auto;overflow:visible}.atext{text-wrap:balance;display:flex;flex-direction:column;gap:6px}.hauptkarte b{font-size:clamp(25px,2.5vw,38px);letter-spacing:-.038em}.hauptkarte .atext span{font-size:clamp(17px,1.35vw,19px)!important}.hauptkarte small{font-size:16px;font-style:italic}
+@media(prefers-reduced-motion:no-preference){.zweite .seil{animation:ausrollen 1s cubic-bezier(.35,.1,.3,1) both}@keyframes ausrollen{from{clip-path:inset(-20px 100% -20px -10px)}to{clip-path:inset(-20px -10px -20px -10px)}}.zweite .anhaenger{animation:haengt .8s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--w,.15s)}.zweite li:nth-child(2){--w:.3s}.zweite li:nth-child(3){--w:.45s}.zweite li:nth-child(4){--w:.6s}.zweite li:nth-child(5){--w:.75s}.zweite li:nth-child(6){--w:.9s}@keyframes haengt{0%{opacity:0;transform:rotate(9deg) translateY(-14px)}60%{opacity:1;transform:rotate(-3deg)}100%{transform:none}}}
 .stuhlband{padding-block:clamp(36px,5vw,80px)}.stuhlband svg{display:block;width:min(92%,1100px);margin-inline:auto;height:auto;overflow:visible}
-@media(max-width:1100px){.leine ul{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:800px){.kacheln.drei .kachel:nth-child(n){grid-column:1/-1;min-height:0}.stuhlband svg{width:112%;margin-left:-6%}}@media(max-width:560px){.leine ul{grid-template-columns:repeat(2,minmax(0,1fr))}.stuhlband{overflow:clip}}
+@media(max-width:1100px){.zweite ul{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:800px){.haupt ul{grid-template-columns:minmax(0,1fr)}.haupt li{padding:0 0 18px}.haupt li:first-child{padding:22px 0 34px}.kette li:not(:first-child) .hauptkarte{top:0}.kette li:not(:first-child) .hauptkarte::before,.kette li:not(:first-child) .hauptkarte::after{top:-31px}.hauptkarte{flex-direction:row;align-items:center;gap:16px;padding:22px 20px;min-height:124px;height:auto}.hauptkarte svg{flex:none;width:116px;margin:0}.hauptkarte::before{left:12%}.hauptkarte::after{left:88%}.hauptkarte b{font-size:24px}.hauptkarte .atext span{font-size:16px!important}.fassung .lead,.lead{font-size:17px}.stuhlband svg{width:112%;margin-left:-6%}}@media(max-width:340px){.hauptkarte{gap:12px;padding-inline:14px}.hauptkarte svg{width:88px}.hauptkarte b{font-size:21px}}@media(max-width:560px){.zweite ul{grid-template-columns:repeat(2,minmax(0,1fr))}.stuhlband{overflow:clip}}
 .einstiege .lead{margin-top:18px}.einstiege .lead+.lead{margin-top:4px}
 .kacheln{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.3vw,20px);margin-top:clamp(28px,3.4vw,52px)}.kachel{grid-column:span 3;display:flex;flex-direction:column;gap:6px;min-height:200px;padding:clamp(20px,1.8vw,28px);border-radius:28px;color:var(--blau);text-decoration:none;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}.kachel:nth-child(n+5){grid-column:span 4}.kachel b,.vorschau b{font:800 clamp(23px,2vw,31px)/1.06 Bricolage,sans-serif;letter-spacing:-.035em}.kachel.apri,.seitenkopf.apri{background:var(--apri)}
 .staende{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:16px}.stand{display:inline-flex;align-items:center;gap:7px;font:700 15px/1.25 Figtree,sans-serif;letter-spacing:0;padding:5px 12px 6px;border-radius:99px;background:#fffaf4;color:var(--blau);box-shadow:inset 0 0 0 1.5px #083f4933}.stand::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:2px solid var(--blau)}.stand.da::before{background:var(--blau)}.stand.anfrage::before{background:#ff8f66;border-color:#ff8f66}.stand.idee{box-shadow:none;outline:1.5px dashed #083f4980;outline-offset:-1.5px}.stand+.stand{margin-left:0}
@@ -283,7 +288,7 @@ CSS = '''
 .zurseite{margin-top:24px}.zurseite .btn{margin:0}
 .seitenkopf{padding-block:clamp(38px,5vw,80px) clamp(44px,5.4vw,84px)}.seitenkopf h1{display:block;min-height:0;margin:0;font-size:clamp(42px,7vw,108px);line-height:1;letter-spacing:-.045em;text-align:left;text-wrap:balance}.seitenkopf h1 span{max-width:none}.seitenkopf .lead{margin-top:clamp(20px,2.2vw,34px);font-size:clamp(21px,2.1vw,30px)}
 .sprung{list-style:none;margin:clamp(24px,2.6vw,38px) 0 0;padding:0;display:grid;gap:10px}.sprung li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.sprung a{color:inherit;font:700 clamp(19px,1.6vw,23px)/1.3 Bricolage,sans-serif;letter-spacing:-.02em;text-underline-offset:.2em;padding:6px 0}
-.angebot{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,70px);align-items:start;scroll-margin-top:24px}.angebot+.angebot{margin-top:clamp(50px,6vw,96px);padding-top:clamp(50px,6vw,96px);border-top:3px solid #083f4922}.angebot h2{margin-top:16px;font-size:clamp(32px,4vw,62px);line-height:1;hyphens:manual}.azusatz{margin-top:12px;font:700 clamp(19px,1.7vw,25px)/1.25 Bricolage,sans-serif;letter-spacing:-.02em}
+.angebot{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,70px);align-items:start;scroll-margin-top:24px}.angebot+.angebot{margin-top:clamp(50px,6vw,96px);padding-top:clamp(50px,6vw,96px);border-top:3px solid #083f4922}.angebot h2{margin-top:0;font-size:clamp(32px,4vw,62px);line-height:1;hyphens:manual}.azusatz{margin-top:12px;font:700 clamp(19px,1.7vw,25px)/1.25 Bricolage,sans-serif;letter-spacing:-.02em}
 .fakten{margin:0;display:grid}.fakten>div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:6px 20px;padding:16px 0;border-top:1.5px solid #083f4926}.fakten>div:first-child{border-top:0;padding-top:0}.fakten dt{font:700 17px/1.45 Bricolage,sans-serif;letter-spacing:-.01em}.fakten dd{margin:0;font-size:clamp(17px,1.35vw,19px);line-height:1.45;color:var(--blau)}.fakten .btn{margin:0 18px 8px 0}.fakten .adresse{display:inline-block;color:inherit;padding:10px 0;text-underline-offset:.2em}.fakten .tv{display:block;margin:0}.fakten .stand{margin:0 6px 6px 0}
 .amehr{grid-column:1/-1}.amehr h3{margin:0 0 16px;font-size:clamp(23px,2vw,31px);letter-spacing:-.03em}.punkte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,70px)}.punkte li{position:relative;padding:12px 0 12px 26px;border-top:1.5px solid #083f4926;font-size:clamp(17px,1.35vw,19px);line-height:1.35}.punkte li::before{content:"";position:absolute;left:2px;top:1.15em;width:11px;height:11px;border-radius:50%;background:#ff8f66}
 .modelle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,22px)}.modelle>div{background:var(--gischt);border-radius:24px;padding:22px 24px}.modelle b{font:800 clamp(21px,1.8vw,27px)/1.1 Bricolage,sans-serif;letter-spacing:-.03em}.modelle p{margin:8px 0 0}.angebot>.tv,.angebot>.querlink{grid-column:1/-1}.querlink{margin:0}.querlink a{color:inherit;font-weight:600;text-underline-offset:.2em;display:inline-block;padding:8px 0}
@@ -295,15 +300,15 @@ CSS = '''
 '''
 i = t.index('</style>')
 t = t[:i] + CSS + t[i:]
-open(O + 'badi-v34.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
+open(O + 'badi-v35.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
 
 # ---------- Die echten Seiten ----------
-Z = O + 'badi-v34/'
+Z = O + 'badi-v35/'
 shutil.rmtree(Z, ignore_errors=True)
 G = Z + 'gemeinsam/'
 for d in ('fonts', 'bilder', 'ton'):
     os.makedirs(G + d)
-for f in ('fonts/bricolage-grotesque.woff2', 'fonts/figtree.woff2', 'bilder/siebkorn.webp', 'bilder/valentin-badi.webp', 'bilder/valentin-willkommen-2.webp', 'ton/platte.mp3'):
+for f in ('fonts/bricolage-grotesque.woff2', 'fonts/figtree.woff2', 'bilder/siebkorn.webp', 'bilder/valentin-badi.webp', 'ton/platte.mp3'):
     shutil.copy(O + f, G + f)
 shutil.copytree(O + 'icons-stuhl-v9', G + 'icons')
 i = t.index('<style>')
@@ -352,7 +357,7 @@ for s, h in roh.items():
     h = h.replace('<a class="logo" href="#start"', f'<a class="logo" href="{heim}"')
     h = re.sub(r'(src=")(bilder|ton)/', rf'\1@@gemeinsam/\2/', h).replace('@@', hoch)
     o = anz.get(s)
-    titel = 'coachery. – Workshops, Systemische Supervision &amp; Coaching' if not o else re.sub(r'<.*?>', '', o['name']) + ' – coachery.'
+    titel = 'coachery. – Workshops, systemische Supervision &amp; Coaching' if not o else re.sub(r'<.*?>', '', o['name']) + ' – coachery.'
     txt = 'Ein Ort für Begegnung, Austausch und persönliche wie professionelle Entwicklung.' if not o else o['text']
     kopf = (f'<!DOCTYPE html>\n<html lang="de-CH" data-basis="{hoch}gemeinsam/"><head><meta charset="utf-8">\n<title>{titel}</title>\n<meta name="description" content="{txt}">\n<meta property="og:title" content="{titel}">\n<meta property="og:description" content="{txt}">\n<meta property="og:type" content="website">\n'
             f'<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">\n<link rel="icon" href="{hoch}gemeinsam/icons/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="{hoch}gemeinsam/icons/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{hoch}gemeinsam/icons/apple-touch-icon.png">\n'

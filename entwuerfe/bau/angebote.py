@@ -79,18 +79,18 @@ SEITEN = [
  dict(id='essays', name='Essays', titel='{Essays}', lead='Texte von Valentin', farbe='gischt', angebote=['essays'], text='Essays von Valentin Lerchi über Scham, Grenzen, Eigenverantwortung, innere Freundschaft und Beziehung.'),
  dict(id='laden', name=f'Lädely{P}', titel=f'{{Lädely}}{P}', lead='Zeugs für Coaches', farbe='puder', angebote=['laden'], text='Persönliche Fragen, Werkzeuge für Coaches und Alltagszeug.'),
 ]
-# Zettel am Seil auf der Startseite: Ziel, Titel, ein Satz
-ZETTEL = [
- ('sozialberatung', 'Externe betriebliche Sozialberatung', 'Beratung für Mitarbeitende und Führungskräfte, auf Abruf oder vor Ort.'),
- ('schulbesuche', 'Schulbesuche', 'Zu spezifischen Themen, in Kooperation mit der Schulsozialarbeit.'),
- ('coaches', f'coachery{P} für Coaches', 'Praxiswissen und Austausch in einem Werkzeugkasten, der wächst.'),
- ('zu-gast', f'Zu Gast by coachery{P}', 'Kleine Abende mit Gästen.'),
- ('essays', 'Essays', 'Texte von Valentin.'),
- ('laden', f'Lädely{P}', 'Zeugs für Coaches.'),
-]
-# Die drei Hauptangebote: Ziel, Titel, Zeile, Farbe, Status
+# Startseite, Wäscheleine 1: Ziel, Titel, für wen, leiser Zusatz, kleines Bild
 HAUPT = [
- ('workshops', 'Workshops', 'Für Organisationen und Teams', 'gischt', [('anfrage', 'Auf Anfrage')]),
- ('supervision', 'Systemische Supervision', 'Für Führungspersonen, Fachpersonen und Teams', 'apri', [('plan', 'Geplant ab Herbst 2027'), ('da', 'Fachbegleitung verfügbar')]),
- ('im-wald', 'Coaching', 'Systemisches Coaching für Einzelpersonen', 'wasser', [('anfrage', 'Auf Anfrage, nach Abklärung')]),
+ ('workshops', 'Workshops', 'Für Organisationen und Teams', '', 'k-workshops'),
+ ('supervision', 'Systemische Supervision', 'Für Führungspersonen, Fachpersonen und Teams', 'ab Herbst 2027', 'k-supervision'),
+ ('im-wald', 'Coaching', 'Für Einzelpersonen', '', 'k-coaching'),
+]
+# Startseite, Wäscheleine 2 hinter «& mehr.»: Ziel, Titel, eine kurze Zeile
+ZETTEL = [
+ ('sozialberatung', 'Für Betriebe', 'Betriebliche Sozialberatung'),
+ ('schulbesuche', 'Für Schulen', 'Workshops und Schulbesuche'),
+ ('coaches', 'Für Coaches', 'Werkzeuge und Austausch'),
+ ('zu-gast', 'Zu Gast', 'Events, Lesungen und Gespräche'),
+ ('essays', 'Essays', 'Texte von Valentin'),
+ ('laden', f'Lädely{P}', 'Zeugs für Coaches'),
 ]
