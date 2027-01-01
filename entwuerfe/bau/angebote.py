@@ -2,22 +2,32 @@
 # <i>(…)</i> = Vorschlag, noch zu prüfen.   Zeilen mit «OFFEN: …» = hier fehlt noch Text von Valentin.
 P = '<span class="punkt">.</span>'
 MAIL = 'kontakt@idechraft.ch'
-# Tafel auf der Detailseite: «Für wen» = ziel, «Was passiert» = was oder ablauf, «Wie lange» = lange; 'bretter' ersetzt diese Reihe, 'etikett' ist der Anhänger.
+# Tafel auf der Detailseite: 'tafel' = eigene Reihen (Überschrift, Inhalt); sonst «Für wen» = ziel, «Was passiert» = ablauf, dazu Modelle, Liste und Hinweis.
+# 'schild' und 'darunter' = Titel und Zeile auf der Tafel, 'etikett' = der Anhänger.
 # Status: (Art, Text)   Arten: da = verfügbar, anfrage, plan, idee
 ANGEBOTE = {
  'bei-sich-bleiben': dict(
-  titel='Bei sich bleiben', kurz='Selbstfürsorgliche Grenzen setzen im Kontext von mehrdimensionalen Problemstellungen',
-  anlass='Wenn unterschiedliche Bedürfnisse, hohe Erwartungen und komplexe Lebenslagen aufeinandertreffen, können die eigenen Grenzen im Berufsalltag aus dem Blick geraten.',
-  ziel='Teams und Organisationen, Fachpersonen in der Sozialen Arbeit',
-  ablauf='Mit drei einfachen Tools erkunden Sie, wie Sie bewusst wählen, bei sich bleiben und Ihrem Gegenüber zugewandt begegnen können.<br><b>Kurz (60 Min.) · intensiv (3 Std.) · Input nach Absprache</b>',
-  lange='Kurz (60 Min.) · intensiv (3 Std.) · Input nach Absprache', was='Mit drei einfachen Tools erkunden Sie, wie Sie bewusst wählen, bei sich bleiben und Ihrem Gegenüber zugewandt begegnen können.',
-  status=('anfrage', 'Auf Anfrage'), knopf='Workshop für mein Team anfragen', betreff='Workshop Bei sich bleiben'),
+  titel='Bei sich bleiben', schild='Bei sich bleiben.', darunter='Selbstfürsorgliche Grenzen im Berufsalltag.',
+  tafel=[
+   ('Darum gehts', '<p>Wenn unterschiedliche Bedürfnisse, hohe Erwartungen und komplexe Lebenslagen aufeinandertreffen, können die eigenen Grenzen im Berufsalltag aus dem Blick geraten.</p>'
+    '<p>Dieser Workshop unterstützt euer Team dabei, innezuhalten, den eigenen Raum wahrzunehmen, klare Grenzen zu setzen und dabei in Beziehung zu bleiben sowie Verantwortung zu klären.</p>'
+    '<p>Selbstfürsorgliche Grenzen setzen im Kontext von mehrdimensionalen Problemstellungen.</p>', 'Typische Situationen, 2 bis 3 Beispiele'),
+   ('Für wen', 'Teams und Organisationen, Fachpersonen in der Sozialen Arbeit'),
+   ('Was wir machen', '<p>Mit drei einfachen Tools erkundet ihr, wie ihr bewusst wählt, bei euch bleibt und eurem Gegenüber zugewandt begegnen könnt.</p>'
+    '<p><b>Buffet</b><br><i>(Was möchtest du aufnehmen, was nachfragen, was lässt du dort?)</i></p><p><b>Mein Raum</b><br><i>(Wie viel Platz brauchst du? Was stärkt dich?)</i></p>'
+    '<p><b>Perspektive</b><br><i>(Was verändert sich, wenn du die Person in ihrem Raum wahrnimmst und zugleich in deinem bleibst?)</i></p>'),
+   ('Was bleibt', '<p>Durch Selbsterfahrung und die Arbeit an eigenen beruflichen Situationen entstehen konkrete Impulse für einen selbstfürsorglichen Umgang mit Nähe und Distanz.</p>'
+    '<p><i>(Und ein Anker für den Alltag: «Wenn ich … bemerke, halte ich kurz inne und …»)</i></p>'),
+   ('Rahmen', 'Kurz (60 Min.) · intensiv (3 Std.) · Input nach Absprache', 'Ort, Gruppengrösse und Kosten')],
+  status=('anfrage', 'Auf Anfrage'), knopf='Workshop anfragen', betreff='Workshop Bei sich bleiben'),
  'umgang-mit-scham': dict(
-  titel='Umgang mit Scham', kurz='Wie kann ich als junger Mensch lernen, mit Scham umzugehen?',
-  anlass='Wie kann ich als junger Mensch lernen, mit Scham umzugehen?',
-  ziel='Jugendliche in Klassen und Gruppen, Lehrpersonen, Eltern, Vereine sowie Teams aus Schulen, Heimen und Institutionen, die junge Menschen begleiten',
-  ablauf='<i>(Interaktiver Workshop)</i><br>Dauer &amp; Kosten nach Absprache',
-  lange='Dauer &amp; Kosten nach Absprache', was='<i>(Interaktiver Workshop)</i>',
+  titel='Umgang mit Scham', schild='Umgang mit Scham.', darunter='<i>(Für Klassen, Gruppen und Teams)</i>',
+  tafel=[
+   ('Darum gehts', 'Wie kann ich als junger Mensch lernen, mit Scham umzugehen?', 'Ausgangslage und typische Situationen, 2 Sätze'),
+   ('Für wen', 'Jugendliche in Klassen und Gruppen, Lehrpersonen, Eltern, Vereine sowie Teams aus Schulen, Heimen und Institutionen, die junge Menschen begleiten'),
+   ('Was wir machen', '<i>(Interaktiver Workshop)</i>', 'Methoden und Übungen, 2 Sätze'),
+   ('Was bleibt', '<i>(Scham erkennen, Worte dafür finden und wissen, wo es Unterstützung gibt.)</i>', 'Was nehmen die Teilnehmenden mit? 1 bis 2 Sätze'),
+   ('Rahmen', 'Dauer &amp; Kosten nach Absprache', 'Ort und Gruppengrösse')],
   status=('anfrage', 'Auf Anfrage'), knopf='Workshop anfragen', betreff='Workshop Umgang mit Scham'),
  'fachbegleitung': dict(
   titel='Fachbegleitung für Fachpersonen', kurz='Lösungsorientiert und mit systemischem Blick.',
@@ -30,7 +40,7 @@ ANGEBOTE = {
   ziel='Führungspersonen und Teams, die professionell mit Menschen arbeiten – etwa in Sozialer Arbeit, Schule, Beratung, Pflege oder Polizei',
   ablauf='<i>(Einzel-, Fall- und Teamsupervision)</i>', status=('plan', 'Geplant ab Herbst 2027'), knopf='Interesse melden', betreff='Supervision ab Herbst 2027'),
  'sozialberatung': dict(
-  titel='Externe betriebliche Sozialberatung', zusatz='Die «betriebliche Spitex»', kurz='Beratung für Mitarbeitende und Führungskräfte, auf Abruf oder vor Ort',
+  titel='Externe betriebliche Sozialberatung', schild='Im Betrieb.', darunter='Externe betriebliche Sozialberatung.', zusatz='Die «betriebliche Spitex»', kurz='Beratung für Mitarbeitende und Führungskräfte, auf Abruf oder vor Ort',
   anlass='OFFEN: Anlass, 1 bis 2 Sätze', ziel='Unternehmen, ihre Mitarbeitenden und Führungskräfte',
   ablauf='<i>(Nach einem ersten Gespräch wählen wir das passende Modell, siehe unten.)</i>',
   status=('plan', 'Pilotbetrieb in Vorbereitung'), knopf='Pilotbetrieb besprechen', betreff='Externe betriebliche Sozialberatung',
@@ -39,12 +49,12 @@ ANGEBOTE = {
   liste='Typische Aufgaben', modelle=[('Auf Abruf', 'Beratung nach individuellem Bedarf'), ('Sprechstunde', 'Ein halber Tag pro Monat vor Ort'), ('Jahreskontingent', 'Vereinbarte Beratungsstunden für Mitarbeitende und Führungskräfte')],
   hinweis=('Vertraulichkeit, 2 bis 3 Sätze', '(Vor dem Start halten wir schriftlich fest, was vertraulich bleibt und welche Aufträge das Unternehmen und die Mitarbeitenden haben.)')),
  'schulbesuche': dict(
-  titel='Schulbesuche', zusatz='zu spezifischen Themen, in Kooperation mit der Schulsozialarbeit', kurz='Schulbesuche zu spezifischen Themen, in Kooperation mit der Schulsozialarbeit',
+  titel='Schulbesuche', schild='In der Schule.', darunter='Workshops und Schulbesuche in Zusammenarbeit mit der Schulsozialarbeit.', kurz='Schulbesuche zu spezifischen Themen, in Kooperation mit der Schulsozialarbeit',
   anlass='OFFEN: Anlass, 1 bis 2 Sätze', ziel='Schulen, Klassen, Lehrpersonen und die Schulsozialarbeit',
   ablauf='OFFEN: Ablauf eines Schulbesuchs, 2 Sätze', status=('idee', 'Idee'), knopf='Über die Idee sprechen', betreff='Schulbesuch',
   quer=('umgang-mit-scham', 'Schon möglich: Workshop «Umgang mit Scham»')),
  'im-wald': dict(
-  titel='Unterwägs im Wald', zusatz='Systemisches Coaching für Einzelpersonen', kurz='Systemisches Coaching für Einzelpersonen',
+  titel='Unterwägs im Wald', schild='Im Wald.', darunter='Systemisches Einzelcoaching in Bewegung.', kurz='Systemisches Coaching für Einzelpersonen',
   anlass='Wir sind mit einem Thema unterwegs. Ich gehe mit dir mit – und mit den Dingen, die da sind.', ziel='Einzelpersonen',
   ablauf='Wir nutzen die Bewegung des Körpers, um auch innere Prozesse in Bewegung zu bringen – und den Ausgleich, die Gelassenheit und die Kraft des Waldes. Unterwegs in der Natur begleite ich dich ein Stück auf deinem Weg.',
   status=('anfrage', 'Auf Anfrage, nach Abklärung'), knopf='Kostenloses Erstgespräch', betreff='Coaching im Wald'),
@@ -69,18 +79,18 @@ ANGEBOTE = {
 }
 # Seiten: Adresse, Name, Titel gross, Leuchtstift-Wort, Farbe, Angebote darauf, Beschreibung für Suchmaschinen und Link-Vorschau
 SEITEN = [
- dict(id='workshops', name='Workshops', titel='{Workshops}', lead='Für Organisationen und Teams', farbe='gischt', angebote=['bei-sich-bleiben', 'umgang-mit-scham'], frage='Wo sagst du Ja, obwohl in dir ein Nein steht?', bild=('st-workshops', '0 0 1000 500', 'Zwei Stühle in einem Seilkreis, einer davon steht auf dem Kopf. Ein dritter steht etwas entfernt ausserhalb'),
+ dict(id='workshops', name='Workshops', titel='{Workshops}', lead='Für Organisationen und Teams', farbe='gischt', angebote=['bei-sich-bleiben', 'umgang-mit-scham'], frage='Wie bleibst du bei dir, wenn alle etwas von dir wollen?', bild=('st-workshops', '0 0 1000 500', 'Zwei Stühle in einem Seilkreis, einer davon lehnt kopfüber am anderen. Ein dritter steht etwas entfernt ausserhalb'),
       text='Workshops für Organisationen, Teams und Schulen: «Bei sich bleiben» und «Umgang mit Scham». Auf Anfrage.'),
- dict(id='supervision', name='Supervision', titel='{Supervision} &amp; Fachbegleitung', lead='Für Führungspersonen, Fachpersonen und Teams', farbe='apri', angebote=['fachbegleitung', 'systemische-supervision'], frage='Welchen Rat gibst du anderen, den du selbst nicht befolgst?', bild=('st-supervision', '0 0 1000 440', 'Korallenrote Stühle in einem offenen Halbkreis'),
+ dict(id='supervision', name='Supervision', titel='{Supervision} &amp; Fachbegleitung', lead='Für Führungspersonen, Fachpersonen und Teams', farbe='apri', angebote=['fachbegleitung', 'systemische-supervision'], frage='Was beschäftigt euch als Team gerade?', bild=('st-supervision', '0 0 1000 440', 'Korallenrote Stühle in einem offenen Halbkreis'),
       text='Fachbegleitung für Fachpersonen, bereits verfügbar. Systemische Supervision ist ab Herbst 2027 geplant.'),
- dict(id='unterwegs', name=f'coachery{P} Unterwägs', titel=f'coachery{P} {{Unterwägs}}', lead='Im Betrieb, in der Schule und im Wald', farbe='wasser', angebote=['sozialberatung', 'schulbesuche', 'im-wald'], frage='Wenn dein Körper sprechen könnte: Was würde er dir heute sagen?', bild=('st-unterwegs', '0 0 600 450', 'Ein korallenroter Stuhl auf Rollschuhen. Antippen: Er fährt eine Runde'),
+ dict(id='unterwegs', name=f'coachery{P} Unterwägs', titel=f'coachery{P} {{Unterwägs}}', lead='Im Betrieb, in der Schule und im Wald.', farbe='wasser', angebote=['sozialberatung', 'schulbesuche', 'im-wald'], frage='Was wird möglich, wenn wir uns dort begegnen, wo dein Alltag stattfindet?', dazu='<i>(Manchmal braucht es jemanden, der vorbeikommt, mitdenkt, nachfragt oder ein Stück mitgeht.)</i>', bild=('st-unterwegs', '0 0 600 450', 'Ein korallenroter Stuhl auf Rollschuhen. Antippen: Er fährt eine Runde'),
       text='Externe betriebliche Sozialberatung, Schulbesuche und systemisches Coaching im Wald.'),
- dict(id='coaches', name=f'coachery{P} für Coaches', titel=f'coachery{P} für {{Coaches}}', lead='Praxiswissen und Austausch', farbe='apri', angebote=['werkzeugkasten'], frage='Was macht dir Freude – und wann hast du es zuletzt getan?', bild=('st-coaches', '60 0 440 430', 'Ein korallenroter Stuhl, über der Lehne hängt ein Seil'),
+ dict(id='coaches', name=f'coachery{P} für Coaches', titel=f'coachery{P} für {{Coaches}}', lead='Praxiswissen und Austausch', farbe='apri', angebote=['werkzeugkasten'], frage='Welche Frage hat in einem deiner Coachings etwas verändert?', bild=('st-coaches', '60 0 440 430', 'Auf einem korallenroten Stuhl liegt der halb geöffnete Organizer Hab &amp; Gut: Zwei Fragekarten schauen heraus, ein Stift steckt in der Lasche, seitlich hängt ein Stück Naturseil'),
       text='Ein interaktiver, wachsender Werkzeugkasten für Coaches. Eine Übung ist frei zugänglich.'),
- dict(id='zu-gast', name=f'Zu Gast by coachery{P}', titel='{Zu Gast}.', by=True, lead='Events und Lesungen', farbe='apri', angebote=['zu-gast'], frage='Welcher Frage weichst du gerade aus?', bild=('st-zu-gast', '350 50 600 370', 'Zwei korallenrote Stühle an einem kleinen Tisch'),
+ dict(id='zu-gast', name=f'Zu Gast by coachery{P}', titel='{Zu Gast}.', by=True, lead='Events und Lesungen', farbe='apri', angebote=['zu-gast'], frage='Wem würdest du gerne einmal zuhören?', bild=('st-zu-gast', '90 0 460 430', 'Ein korallenroter Stuhl mit einer Vinylplatte, daneben steht ein Mikrofon'),
       text='Events und Lesungen. In Planung.'),
- dict(id='essays', name='Essays', titel='{Essays}', lead='Texte von Valentin', farbe='gischt', angebote=['essays'], frage='Was trägst du noch mit dir herum, obwohl du es eigentlich nicht mehr brauchst?', bild=('st-essays', '60 0 440 430', 'Ein korallenroter Stuhl mit einem Stapel Bücher'), text='Essays von Valentin Lerchi über Scham, Grenzen, Eigenverantwortung, innere Freundschaft und Beziehung.'),
- dict(id='laden', name=f'Lädely{P}', titel=f'{{Lädely}}{P}', lead='Zeugs für Coaches', farbe='puder', angebote=['laden'], text='Persönliche Fragen, Werkzeuge für Coaches und Alltagszeug.'),
+ dict(id='essays', name='Essays', titel='{Essays}', lead='Texte von Valentin', farbe='gischt', angebote=['essays'], frage='Welcher Gedanke lässt dich gerade nicht los?', bild=('st-essays', '60 0 440 430', 'Auf einem korallenroten Stuhl liegt ein aufgeschlagenes Buch'), text='Essays von Valentin Lerchi über Scham, Grenzen, Eigenverantwortung, innere Freundschaft und Beziehung.'),
+ dict(id='laden', name=f'Lädely{P}', titel=f'{{Lädely}}{P}', lead='Zeugs für Coaches', farbe='puder', angebote=['laden'], frage='Was könntest du gerade gut gebrauchen?', bild=('st-laden', '60 0 440 430', 'Auf einem korallenroten Stuhl steht der Coachery-Shopper'), text='Persönliche Fragen, Werkzeuge für Coaches und Alltagszeug.'),
 ]
 # Startseite, hängende Tafel: Ziel, Titel, für wen, leiser Zusatz, kleines Bild
 HAUPT = [
