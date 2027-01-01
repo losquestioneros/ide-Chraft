@@ -1,9 +1,9 @@
 # Regale auf der Seite «für Coaches»: Kassetten mit Recorder, Hefte zum Aufschlagen.
-# Inhalte hier ändern. <i>(…)</i> = Vorschlag, noch zu prüfen.  'fehlt' = hier braucht es noch Text oder Ton.
+# Inhalte hier ändern. <i>(…)</i> = Vorschlag, noch zu prüfen.  'fehlt' = hier braucht es noch Text oder Ton.  frei=True = ohne Registrierung offen.
 import json
 
 BREATH = [
-    dict(id='box', titel='Box Breathing', farbe='#ff8f66', schrift='#083f49',
+    dict(id='box', frei=True, titel='Box Breathing', farbe='#ff8f66', schrift='#083f49',
          text='<i>(4 Sekunden einatmen, 4 halten, 4 ausatmen, 4 halten. Ein paar Runden genügen.)</i>',
          takt=[['Einatmen', 4], ['Halten', 4], ['Ausatmen', 4], ['Halten', 4]], fehlt='Gesprochene Anleitung als Aufnahme'),
     dict(id='ccb', titel='Conscious Connected Breathing', farbe='#fffaf4', schrift='#083f49',
@@ -39,9 +39,13 @@ RECORDER = '''<svg class="rw-rekorder" viewBox="0 0 360 262" aria-hidden="true">
 TASSE = '<svg class="rw-tasse" data-bild="rw-tasse" viewBox="-60 -130 130 136" aria-hidden="true"></svg>'
 
 
+SCHLOSS = '<svg class="rw-schloss" viewBox="0 0 24 26" aria-hidden="true"><path d="M6.500 12V8A5.500 5.500 0 0 1 17.500 8V12" fill="none" stroke="currentColor" stroke-width="3"/><rect x="3" y="11" width="18" height="13" rx="3" fill="currentColor"/></svg>'
+
+
 def ruecken(o, art):
     hoch = f'--h:{o["hoch"]}%;' if 'hoch' in o else ''
-    return f'<li><button type="button" class="rw-{art}" data-rw="{o["id"]}" aria-expanded="false" aria-controls="rw-{o["id"]}" style="{hoch}--f:{o["farbe"]};--s:{o["schrift"]}"><span>{o["titel"]}</span></button></li>'
+    zu = not o.get('frei')
+    return f'<li><button type="button" class="rw-{art}{" rw-gesperrt" if zu else ""}" data-rw="{o["id"]}" aria-expanded="false" aria-controls="rw-{o["id"]}" style="{hoch}--f:{o["farbe"]};--s:{o["schrift"]}"><span>{o["titel"]}</span>{SCHLOSS + "<em>nach Registrierung</em>" if zu else ""}</button></li>'
 
 
 def regal(thema, art, liste, rest=0):
@@ -50,14 +54,15 @@ def regal(thema, art, liste, rest=0):
     felder = ''
     for o in liste:
         if art == 'kassette':
-            felder += (f'<div class="rw-blatt rw-ton" id="rw-{o["id"]}" hidden><h4>{o["titel"]}</h4><p class="rw-phase" aria-hidden="true"><b></b><span></span></p><p>{o["text"]}</p>{offen(o["fehlt"])}'
+            felder += (f'<div class="rw-blatt rw-ton" id="rw-{o["id"]}" hidden><h4>{o["titel"]}</h4>{"<span class='stand da'>Frei zugänglich</span>" if o.get("frei") else ""}<p class="rw-phase" aria-hidden="true"><b></b><span></span></p><p>{o["text"]}</p>{offen(o["fehlt"])}'
                        '<p class="wahl"><button type="button" class="btn rw-start">Nochmals hören</button><button type="button" class="btn hohl rw-zurueck">Zurück ins Regal</button></p></div>')
         else:
             felder += (f'<article class="rw-blatt rw-buch" id="rw-{o["id"]}" hidden><div class="rw-seite rw-links"><p class="rw-thema">{thema}</p><h4>{o["titel"]}</h4><p class="rw-wer">Erklärt von</p>{offen(WER)}</div>'
                        f'<div class="rw-seite rw-rechts"><p>{o["text"]}</p>{offen(o["fehlt"])}<button type="button" class="rw-zurueck rw-zu">Zurück ins Regal</button></div></article>')
     hinweis = '(Nimm eine Kassette heraus.)' if art == 'kassette' else '(Zieh ein Heft heraus.)'
     return (f'<div class="rw-platz" data-art="{art}"><div class="rw-regal"><h3>{thema}</h3><div class="rw-fach"><ul>{"".join(ruecken(o, art) for o in liste)}{leer}</ul>{RECORDER if art == "kassette" else "" if rest else TASSE}</div></div>'
-            f'<div class="rw-feld"><p class="rw-hinweis"><i>{hinweis}</i></p>{felder}</div></div>')
+            f'<div class="rw-feld"><p class="rw-hinweis"><i>{hinweis}</i></p>'
+            f'<div class="rw-blatt rw-schranke" hidden>{SCHLOSS}<h4></h4><p>Dieses Werkzeug kann nach einer Registrierung genutzt werden.</p><p class="wahl"><a class="btn" href="#zugang">Zugang anfragen</a><button type="button" class="btn hohl rw-zurueck">Zurück ins Regal</button></p></div>{felder}</div></div>')
 
 
 def html(stift):
@@ -70,6 +75,7 @@ def html(stift):
 
 CSS = '''
 /* Regale für Coaches */
+.rw-gesperrt .rw-schloss{position:absolute;left:50%;bottom:13px;width:19px;height:auto;margin-left:-9.5px}.rw-heft.rw-gesperrt:after{bottom:44px}.rw-heft.rw-gesperrt span{padding-top:30px}.rw-kassette.rw-gesperrt .rw-schloss{bottom:4px;width:16px;margin-left:-8px;color:#fffaf4}.rw-gesperrt em{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}button:not(.rw-gesperrt)>.rw-schloss,button:not(.rw-gesperrt)>em{display:none}.rw-schranke{padding:26px clamp(20px,2.2vw,32px) 28px;border-radius:24px;background:#fffaf4}.rw-schranke>.rw-schloss{display:block;width:34px;height:auto;margin-bottom:16px;color:#ff8f66}.rw-ton .stand{margin-top:12px}
 .rw-welt{overflow:clip}.rw-welt h2{max-width:14em}.rw-welt .lead{margin-top:22px}.rw-zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.4vw,56px);align-items:start;margin-top:clamp(34px,4vw,60px)}.rw-breit{margin-top:clamp(34px,4vw,60px)}.rw-breit .rw-platz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.4vw,56px);align-items:start}.rw-breit .rw-feld{margin-top:0}
 .rw-regal{border:12px solid #083f49;border-top:0;border-radius:14px;background:#e4f4f1;overflow:hidden}.rw-regal h3{margin:0;padding:15px 20px 16px;background:#083f49;color:#fffaf4;text-align:center;font:800 clamp(24px,2.3vw,34px)/1 Bricolage,sans-serif;letter-spacing:-.035em}
 .rw-fach{display:flex;align-items:flex-end;gap:clamp(10px,1.6vw,26px);height:clamp(262px,24vw,306px);padding:20px clamp(10px,1.4vw,22px) 0}.rw-fach ul{display:flex;align-items:flex-end;gap:5px;height:100%;list-style:none;margin:0;padding:0}.rw-fach li{display:flex;align-items:flex-end;height:100%}
@@ -90,7 +96,7 @@ CSS = '''
 '''
 
 JS = r'''// Regale für Coaches: Kassetten legen sich in den Recorder, Hefte schlagen sich auf
-$$('.rw-platz').forEach(w=>{const TAKT=''' + json.dumps({o['id']: o['takt'] for o in BREATH}) + r''',ist=w.dataset.art==='kassette',alle=q=>[...w.querySelectorAll(q)],knoepfe=alle('button[data-rw]'),hin=w.querySelector('.rw-hinweis'),feld=w.querySelector('.rw-feld'),rek=w.querySelector('.rw-rekorder'),blatt=k=>document.getElementById('rw-'+k.dataset.rw);
+$$('.rw-platz').forEach(w=>{const TAKT=''' + json.dumps({o['id']: o['takt'] for o in BREATH}) + r''',ist=w.dataset.art==='kassette',alle=q=>[...w.querySelectorAll(q)],knoepfe=alle('button[data-rw]'),hin=w.querySelector('.rw-hinweis'),feld=w.querySelector('.rw-feld'),rek=w.querySelector('.rw-rekorder'),schranke=w.querySelector('.rw-schranke'),zu=k=>k.classList.contains('rw-gesperrt'),blatt=k=>zu(k)?schranke:document.getElementById('rw-'+k.dataset.rw);
  let da=null,uhren=[],ctx=null,filter,laut;
  // Atemgeräusch: leises Rauschen, das beim Einatmen heller und beim Ausatmen dunkler wird, dazu ein sanfter Ton beim Wechsel
  const klang=()=>{const K=window.AudioContext||window.webkitAudioContext;if(!K)return;if(!ctx){ctx=new K;const n=ctx.sampleRate*3,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);let v=0;for(let i=0;i<n;i++){v=.96*v+.04*(Math.random()*2-1);d[i]=v*5}for(let i=0;i<4000;i++){const m=i/4000;d[i]=d[i]*m+d[n-4000+i]*(1-m)}
@@ -98,16 +104,17 @@ $$('.rw-platz').forEach(w=>{const TAKT=''' + json.dumps({o['id']: o['takt'] for 
  const atem=(was,s)=>{if(!ctx)return;const t=ctx.currentTime,g=laut.gain,f=filter.frequency,ein=was==='Einatmen',halt=was==='Halten';[g,f].forEach(x=>{const v=x.value;x.cancelScheduledValues(t);x.setValueAtTime(v,t)});
   if(halt)g.linearRampToValueAtTime(0,t+.35);else{f.linearRampToValueAtTime(ein?420:1000,t+.08);f.linearRampToValueAtTime(ein?1100:330,t+s);g.linearRampToValueAtTime(ein?.34:.3,t+s*(ein?.65:.25));g.linearRampToValueAtTime(.015,t+s)}
   const o=ctx.createOscillator(),p=ctx.createGain();o.frequency.value=ein?392:halt?330:262;p.gain.setValueAtTime(0,t);p.gain.linearRampToValueAtTime(.09,t+.03);p.gain.exponentialRampToValueAtTime(.0005,t+1.5);o.connect(p).connect(ctx.destination);o.start(t);o.stop(t+1.6)};
- const still=()=>{uhren.forEach(clearTimeout);uhren=[];if(rek)rek.classList.remove('rw-spielt');const k=rek&&rek.querySelector('.rw-kegel');if(k){k.style.transition='transform .6s';k.style.transform=''}if(ctx){laut.gain.cancelScheduledValues(ctx.currentTime);laut.gain.setValueAtTime(0,ctx.currentTime);ctx.suspend()}if(da&&ist){const b=blatt(da);b.querySelector('.rw-start').textContent='Nochmals hören';b.querySelector('.rw-phase').style.visibility='hidden'}};
+ const still=()=>{uhren.forEach(clearTimeout);uhren=[];if(rek)rek.classList.remove('rw-spielt');const k=rek&&rek.querySelector('.rw-kegel');if(k){k.style.transition='transform .6s';k.style.transform=''}if(ctx){laut.gain.cancelScheduledValues(ctx.currentTime);laut.gain.setValueAtTime(0,ctx.currentTime);ctx.suspend()}if(da&&ist&&!zu(da)){const b=blatt(da);b.querySelector('.rw-start').textContent='Nochmals hören';b.querySelector('.rw-phase').style.visibility='hidden'}};
  const spiel=()=>{still();klang();const b=blatt(da),T=TAKT[da.dataset.rw],p=b.querySelector('.rw-phase'),wort=p.firstElementChild,punkte=p.lastElementChild,kegel=rek.querySelector('.rw-kegel'),ende=performance.now()+4*60000;let i=0;p.style.visibility='';b.querySelector('.rw-start').textContent='Stopp';rek.classList.add('rw-spielt');
   const schritt=()=>{if(!feld.offsetHeight||performance.now()>ende)return still();const[was,s]=T[i++%T.length];wort.textContent=was;punkte.innerHTML='<i></i>'.repeat(s);atem(was,s);for(let n=0;n<s;n++)uhren.push(setTimeout(()=>punkte.children[n]&&punkte.children[n].classList.add('an'),n*1000));
    if(!ruhig&&was!=='Halten'){kegel.style.transition=`transform ${s}s cubic-bezier(.4,0,.5,1)`;kegel.style.transform=was==='Einatmen'?'scale(1.24)':'scale(.9)'}uhren=uhren.slice(-12);uhren.push(setTimeout(schritt,s*1000))};schritt()};
  const weg=()=>{if(!da)return;still();blatt(da).hidden=true;da.setAttribute('aria-expanded',false);if(rek)rek.classList.remove('rw-liegt');hin.hidden=false;da=null};
  const nimm=k=>{const gleich=da===k;weg();if(gleich)return;da=k;k.setAttribute('aria-expanded',true);hin.hidden=true;const b=blatt(k);b.hidden=false;
-  if(ist){const t=k.textContent.split(' '),m=t.length>2?Math.ceil(t.length*.6):t.length;rek.querySelector('.rw-zeile1').textContent=t.slice(0,m).join(' ');rek.querySelector('.rw-zeile2').textContent=t.slice(m).join(' ');rek.querySelector('.rw-huelle').setAttribute('fill',k.style.getPropertyValue('--f')==='#fffaf4'?'#7cc8c3':k.style.getPropertyValue('--f'));rek.classList.add('rw-liegt');
+  if(zu(k)){b.querySelector('h4').innerHTML=k.querySelector('span').innerHTML;if(!ruhig&&b.animate)b.animate([{transform:'translateY(-30px)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'ease-out'})}
+  else if(ist){const t=k.querySelector('span').textContent.split(' '),m=t.length>2?Math.ceil(t.length*.6):t.length;rek.querySelector('.rw-zeile1').textContent=t.slice(0,m).join(' ');rek.querySelector('.rw-zeile2').textContent=t.slice(m).join(' ');rek.querySelector('.rw-huelle').setAttribute('fill',k.style.getPropertyValue('--f')==='#fffaf4'?'#7cc8c3':k.style.getPropertyValue('--f'));rek.classList.add('rw-liegt');
    if(!ruhig&&rek.animate)rek.querySelector('.rw-band').animate([{transform:'translateY(-110px)'},{transform:'translateY(5px)',offset:.75},{transform:'none'}],{duration:620,easing:'cubic-bezier(.3,.7,.4,1)'});
    klang();b.querySelector('.rw-phase').style.visibility='hidden';uhren.push(setTimeout(spiel,ruhig?0:700))}
   else if(!ruhig&&b.animate){const schmal=matchMedia('(max-width:560px)').matches;b.animate([{transform:'translateY(-46px)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'ease-out'});b.querySelector('.rw-links').animate([{transform:schmal?'rotateX(-100deg)':'rotateY(100deg)'},{transform:'none'}],{duration:620,delay:160,fill:'backwards',easing:'cubic-bezier(.3,.8,.4,1)'})}
   feld.scrollIntoView({block:'nearest',behavior:ruhig?'instant':'smooth'})};
- knoepfe.forEach(k=>k.onclick=()=>nimm(k));alle('.rw-zurueck').forEach(z=>z.onclick=()=>{const k=da;weg();if(k)k.focus({preventScroll:true})});alle('.rw-start').forEach(s=>s.onclick=()=>rek.classList.contains('rw-spielt')?still():spiel());addEventListener('hashchange',()=>setTimeout(()=>{if(ist&&!feld.offsetHeight)still()},80))});
+ knoepfe.forEach(k=>k.onclick=()=>nimm(k));addEventListener('zugangoffen',()=>{weg();knoepfe.forEach(k=>k.classList.remove('rw-gesperrt'))});alle('.rw-zurueck').forEach(z=>z.onclick=()=>{const k=da;weg();if(k)k.focus({preventScroll:true})});alle('.rw-start').forEach(s=>s.onclick=()=>rek.classList.contains('rw-spielt')?still():spiel());addEventListener('hashchange',()=>setTimeout(()=>{if(ist&&!feld.offsetHeight)still()},80))});
 '''

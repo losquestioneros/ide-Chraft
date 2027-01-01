@@ -1,4 +1,4 @@
-# Baut Badi v43: eine Vorschau-Datei (badi-v43.html) und die echten Seiten als Ordner (badi-v43/workshops/index.html …)
+# Baut Badi v44: eine Vorschau-Datei (badi-v44.html) und die echten Seiten als Ordner (badi-v44/workshops/index.html …)
 import os, re, shutil, sys
 from urllib.parse import quote
 H = os.path.dirname(os.path.abspath(__file__)) + '/'
@@ -61,7 +61,7 @@ def nur(wo, h):
     return f'<!--nur:{wo}-->{h}<!--/nur-->'
 
 
-e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v43</title>')
+e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v44</title>')
 e('<html lang="de-CH">', '<html lang="de-CH" data-basis="">')
 
 e('<section class="band fach gischt" id="fachbegleitung">', '<section class="band fach gischt" id="fach">')
@@ -122,7 +122,7 @@ def band(seite, h, farbe='t-creme'):
     return marke(seite, f'<section class="band {farbe} angebote" data-auf="{seite}"><div class="in">{h}</div></section>')
 
 
-FREI = ('<section class="band himmel zugang" data-auf="coaches"><div class="in"><div class="zugaenge"><form class="zugangform"><h3>Zugang zum Werkzeugkasten</h3><p><i>(Mit deiner E-Mail-Adresse öffnest du alle Werkzeuge. Ich brauche sie nur für deinen Zugang.)</i></p>'
+FREI = ('<section class="band himmel zugang" id="zugang" data-auf="coaches"><div class="in"><div class="zugaenge"><form class="zugangform"><h3>Zugang zum Werkzeugkasten</h3><p><i>(Mit deiner E-Mail-Adresse öffnest du alle Werkzeuge. Ich brauche sie nur für deinen Zugang.)</i></p>'
         '<label>E-Mail-Adresse<input type="email" name="zugang" id="zugangmail" autocomplete="email" required></label><button class="btn">Zugang anfragen</button><p class="antwort2" role="status"></p></form>'
         '<form class="zugangform frei"><h3>Angebotsinfos, freiwillig</h3><p><i>(Hin und wieder eine Nachricht zu neuen Werkzeugen und Angeboten. Unabhängig vom Zugang, abbestellen geht jederzeit.)</i></p>'
         '<label>E-Mail-Adresse<input type="email" name="infos" id="infosmail" autocomplete="email" required></label><button class="btn hohl">Infos abonnieren</button><p class="antwort2" role="status"></p></form></div></div></section>')
@@ -340,7 +340,7 @@ $$('.tafelwerk').forEach(w=>{let uhr=0;const reihen=()=>[...w.querySelectorAll('
  if('IntersectionObserver'in window){const io=new IntersectionObserver(l=>{if(l.some(x=>x.isIntersecting)){io.disconnect();herein()}},{threshold:.35});io.observe(b)}
  b.style.cursor='pointer';b.onclick=()=>{if(faehrt)return;faehrt=1;r.animate([{transform:'none'},{transform:'translateX(-26px)',offset:.12},{transform:'translateX(900px)',offset:.48},{transform:'translateX(900px)',opacity:0,offset:.49},{transform:'translateX(-900px)',opacity:0,offset:.5},{transform:'translateX(-900px)',opacity:1,offset:.51},{transform:'translateX(14px)',offset:.92},{transform:'none'}],{duration:2600,easing:'ease-in-out'}).onfinish=()=>faehrt=0}}}
 // Zwei getrennte Anmeldungen. Entwurf: verschickt und speichert nichts.
-$$('.zugangform').forEach(f=>f.onsubmit=e=>{e.preventDefault();f.querySelector('.antwort2').textContent='Entwurf: Hier wird noch nichts verschickt oder gespeichert.'});
+$$('.zugangform').forEach(f=>f.onsubmit=e=>{e.preventDefault();const a=f.querySelector('.antwort2');a.textContent='Entwurf: Hier wird noch nichts verschickt oder gespeichert.';if(!f.classList.contains('frei')){a.textContent+=' Zum Ausprobieren sind die Regale jetzt offen.';dispatchEvent(new Event('zugangoffen'))}});
 $$('[data-oben]').forEach(a=>a.onclick=e=>{e.preventDefault();e.stopPropagation();scrollTo({top:0,behavior:ruhig?'instant':'smooth'})});''' + t[j:]
 k = t.rindex('}</script>')
 t = t[:k] + r'''
@@ -409,10 +409,10 @@ i = t.index('</style>')
 t = t[:i] + CSS + moebel.CSS + regal.CSS + t[i:]
 for _a, _b in (('#d3b078', '#c3b393'), ('#d9bb88', '#d3c4a5'), ('#fbeccd', '#fbf4e4'), ('#c79f62', '#bfae8d'), ('#8a6431', '#b3a486'), ('#dcb878', '#fbf4e4'), ('#a87b3e', '#cdbd9c'), ('--seil:#fff1d2', '--seil:#fdf6e8')):
     t = t.replace(_a, _b)
-open(O + 'badi-v43.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
+open(O + 'badi-v44.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
 
 # ---------- Die echten Seiten ----------
-Z = O + 'badi-v43/'
+Z = O + 'badi-v44/'
 G = Z + 'gemeinsam/'
 for d in ('fonts', 'bilder', 'ton'):
     os.makedirs(G + d, exist_ok=True)

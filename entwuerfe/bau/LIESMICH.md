@@ -4,9 +4,11 @@
 `moebel.py` enthält Wegweiser, Faltblätter, Karteikasten, Kommode und Plattenständer, `regal.py` die Kassetten und Hefte für Coaches.
 `python3 bau.py` erzeugt daraus die aktuelle Fassung (Versionsnummer steht im Skript):
 
-- `badi-v43.html`: Vorschau in einer Datei, Seiten hinter dem # (zum Beispiel `#workshops`)
-- `badi-v43/`: die echten Seiten als Ordner, bereit für Adressen wie `/workshops`
+- `badi-v44.html`: Vorschau in einer Datei, Seiten hinter dem # (zum Beispiel `#workshops`)
+- `badi-v44/`: die echten Seiten als Ordner, bereit für Adressen wie `/workshops`
 
 Ältere Fassungen des Skripts stehen in der Versionsgeschichte.
 
 Vor dem Aufschalten: `noindex` entfernen, offene Platzhalter füllen, Sitemap ergänzen.
+
+Regale für Coaches: Nur was in `regal.py` `frei=True` trägt, ist offen. Im Entwurf öffnet die Anmeldung alles zum Ausprobieren. Vor dem Aufschalten müssen die geschützten Inhalte aus den Seiten heraus und vom Server kommen, sonst stehen sie im Quelltext.
