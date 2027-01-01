@@ -1,4 +1,4 @@
-# Baut Badi v39: eine Vorschau-Datei (badi-v39.html) und die echten Seiten als Ordner (badi-v39/workshops/index.html …)
+# Baut Badi v40: eine Vorschau-Datei (badi-v40.html) und die echten Seiten als Ordner (badi-v40/workshops/index.html …)
 import os, re, shutil, sys
 from urllib.parse import quote
 H = os.path.dirname(os.path.abspath(__file__)) + '/'
@@ -58,7 +58,7 @@ def nur(wo, h):
     return f'<!--nur:{wo}-->{h}<!--/nur-->'
 
 
-e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v39</title>')
+e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v40</title>')
 e('<html lang="de-CH">', '<html lang="de-CH" data-basis="">')
 
 e('<section class="band fach gischt" id="fachbegleitung">', '<section class="band fach gischt" id="fach">')
@@ -380,10 +380,10 @@ i = t.index('</style>')
 t = t[:i] + CSS + t[i:]
 for _a, _b in (('#d3b078', '#c3b393'), ('#d9bb88', '#d3c4a5'), ('#fbeccd', '#fbf4e4'), ('#c79f62', '#bfae8d'), ('#8a6431', '#b3a486'), ('#dcb878', '#fbf4e4'), ('#a87b3e', '#cdbd9c'), ('--seil:#fff1d2', '--seil:#fdf6e8')):
     t = t.replace(_a, _b)
-open(O + 'badi-v39.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
+open(O + 'badi-v40.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
 
 # ---------- Die echten Seiten ----------
-Z = O + 'badi-v39/'
+Z = O + 'badi-v40/'
 G = Z + 'gemeinsam/'
 for d in ('fonts', 'bilder', 'ton'):
     os.makedirs(G + d, exist_ok=True)
