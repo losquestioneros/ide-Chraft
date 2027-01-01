@@ -79,13 +79,13 @@ SEITEN = [
  dict(id='essays', name='Essays', titel='{Essays}', lead='Texte von Valentin', farbe='gischt', angebote=['essays'], text='Essays von Valentin Lerchi über Scham, Grenzen, Eigenverantwortung, innere Freundschaft und Beziehung.'),
  dict(id='laden', name=f'Lädely{P}', titel=f'{{Lädely}}{P}', lead='Zeugs für Coaches', farbe='puder', angebote=['laden'], text='Persönliche Fragen, Werkzeuge für Coaches und Alltagszeug.'),
 ]
-# Startseite, Wäscheleine 1: Ziel, Titel, für wen, leiser Zusatz, kleines Bild
+# Startseite, hängende Tafel: Ziel, Titel, für wen, leiser Zusatz, kleines Bild
 HAUPT = [
  ('workshops', 'Workshops', 'Für Organisationen und Teams', '', 'k-workshops'),
  ('supervision', 'Systemische Supervision', 'Für Führungspersonen, Fachpersonen und Teams', 'ab Herbst 2027', 'k-supervision'),
  ('im-wald', 'Coaching', 'Für Einzelpersonen', '', 'k-coaching'),
 ]
-# Startseite, Wäscheleine 2 hinter «& mehr.»: Ziel, Titel, eine kurze Zeile
+# Startseite, hängende Tafel, hinter «& mehr.»: Ziel, Titel, eine kurze Zeile
 ZETTEL = [
  ('sozialberatung', 'Für Betriebe', 'Betriebliche Sozialberatung'),
  ('schulbesuche', 'Für Schulen', 'Workshops und Schulbesuche'),
