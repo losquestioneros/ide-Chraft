@@ -1,4 +1,4 @@
-# Baut Badi v46: eine Vorschau-Datei (badi-v46.html) und die echten Seiten als Ordner (badi-v46/workshops/index.html …)
+# Baut Badi v47: eine Vorschau-Datei (badi-v47.html) und die echten Seiten als Ordner (badi-v47/workshops/index.html …)
 import os, re, shutil, sys
 from urllib.parse import quote
 H = os.path.dirname(os.path.abspath(__file__)) + '/'
@@ -56,7 +56,7 @@ def nur(wo, h):
     return f'<!--nur:{wo}-->{h}<!--/nur-->'
 
 
-e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v46</title>')
+e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v47</title>')
 e('<html lang="de-CH">', '<html lang="de-CH" data-basis="">')
 
 e('<section class="band fach gischt" id="fachbegleitung">', '<section class="band fach gischt" id="fach">')
@@ -97,7 +97,7 @@ def satz(k):
 
 
 SKALA = '<div class="skala"><svg data-bild="skala" viewBox="0 0 2000 112" role="img" aria-label="Ein Skalierungsseil liegt in einer Linie am Boden, man sieht einen Ausschnitt der Zahlen von 0 bis 10"></svg></div>'
-HEIMWEG = '<a class="heimweg" href="#start" data-zurueck><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5L4 12L11 19"/></svg>Zurück</a>'
+HEIMWEG = '<a class="heimweg" href="#start" data-zurueck><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5L4 12L11 19"/></svg><span>Zurück</span></a>'
 BYLINE = f'<p class="byline">by coachery{P}</p>'
 
 # ---------- Seitenköpfe ----------
@@ -126,7 +126,7 @@ FREI = ('<section class="band himmel zugang" id="zugang" data-auf="coaches"><div
 extra = {
     'supervision': raum('supervision', moebel.kartei(('fachbegleitung', 'systemische-supervision'), 'Supervision &amp; Fachbegleitung')),
     'unterwegs': raum('unterwegs', moebel.wegweiser(('sozialberatung', 'schulbesuche', 'im-wald')), kennung='wohin'),
-    'coaches': raum('coaches', f'<svg class="at-licht" data-bild="regallicht" viewBox="0 0 900 700" aria-hidden="true"></svg><div class="pl-paar"><div>{satz("werkzeugkasten")}{regal.wege()}</div>{moebel.kommode("werkzeugkasten")}</div><svg class="at-pflanze" data-bild="pflanze" viewBox="-70 -190 140 196" aria-hidden="true"></svg>', 'at-wand at-raum', 'werkzeuge') + marke('coaches', regal.html(STRICH3)),
+    'coaches': raum('coaches', f'<div class="pl-paar"><div>{satz("werkzeugkasten")}{regal.wege()}</div>{moebel.kommode("werkzeugkasten")}</div><svg class="at-pflanze" data-bild="pflanze" viewBox="-70 -190 140 196" aria-hidden="true"></svg>', 'at-wand at-raum', 'werkzeuge') + marke('coaches', regal.html(STRICH3)),
     'zu-gast': raum('zu-gast', moebel.plattenstaender('zu-gast') + f'<div class="pl-paar pl-angaben"><div>{satz("zu-gast")}</div><div>{moebel.angaben("zu-gast", (ANGEBOTE["zu-gast"]["liste"],), False)}</div></div>', kennung='plattenstaender'),
     'laden': band('laden', angebot('laden')),
 }
@@ -157,7 +157,8 @@ for sid, wo in WO:
     vor = {'workshops': extra['workshops'], 'raum': extra['coaches'], 'supervision': extra['supervision'], 'unterwegs': extra['unterwegs'], 'gast': extra['zu-gast'], }.get(sid, '')
     nach = {'raum': marke('coaches', regal.gemeinschaft() + FREI), 'laedeli': extra['laden']}.get(sid, '')
     t = t[:a] + vor + marke(wo, h) + nach + t[b:]
-t = t.replace('<main>', '<main>' + nur('seite', HEIMWEG) + marke('start', einstiege) + koepfe, 1)
+t = t.replace('<main>', '<main>' + marke('start', einstiege) + koepfe, 1)
+t = t.replace('</main>', nur('seite', HEIMWEG) + '</main>', 1)
 
 
 def drin(sid, a, b, n=1):
@@ -358,6 +359,7 @@ $$('.zugangform').forEach(f=>f.onsubmit=e=>{e.preventDefault();const a=f.querySe
 $$('[data-oben]').forEach(a=>a.onclick=e=>{e.preventDefault();e.stopPropagation();scrollTo({top:0,behavior:ruhig?'instant':'smooth'})});''' + t[j:]
 k = t.rindex('}</script>')
 t = t[:k] + r'''
+{const h=$('.heimweg');if(h){const f=()=>h.classList.toggle('knapp',scrollY>140);addEventListener('scroll',f,{passive:true});f()}}
 // «Zurück» landet auf der Startseite genau dort, wo man sie verlassen hat, auch mit ausgerollter Tafel
 if(document.body.dataset.fest){const ab=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){return null}};
  if(document.body.dataset.seite==='start'){const R=['rolle1','rolle2'].map(i=>document.getElementById(i)),art=(performance.getEntriesByType('navigation')[0]||{}).type;addEventListener('pagehide',()=>ab('cy-start',JSON.stringify({y:scrollY,r:R.map(x=>!x.hidden)})));
@@ -375,7 +377,7 @@ if(!document.body.dataset.fest){const TITEL=document.title;
 
 CSS = '''
 /* v30 – Seiten */
-[data-auf][hidden]{display:none!important}body:not(.unterseite) .nur-seite,.unterseite .nur-start{display:none!important}
+[data-auf][hidden]{display:none!important}body:not(.unterseite) .nur-seite.nur-seite.nur-seite.nur-seite,body.unterseite .nur-start.nur-start.nur-start.nur-start{display:none!important}
 .unterseite .oben45{min-height:0;height:auto;overflow:visible;z-index:9}.einstieg h1{font-size:clamp(34px,4.5vw,67px)!important}.einstieg .fassung{padding-top:clamp(12px,1.2vw,20px)}@media(max-width:600px){.einstieg h1{font-size:min(7.5vw,46px)!important}}.fassung .lead+.lead{margin-top:12px}
 .nurton{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.einstiege{overflow:clip}.tafelwerk{width:min(100%,640px);margin:0 auto}.reihe{position:relative;transform-origin:50% 0;will-change:transform}.hangschild{transform-origin:50% 3%}.aufhaenger{display:block;width:100%;height:auto;margin-bottom:-4px;position:relative;z-index:2;pointer-events:none;overflow:visible}.hangschild h2{margin:0;max-width:none;font-size:inherit;letter-spacing:0;line-height:inherit}
 .tafel{appearance:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 18px;width:100%;margin-top:-10px;padding:clamp(34px,5vw,48px) var(--einzug) clamp(28px,4.4vw,42px);border:0;border-radius:22px;background:#083f49;color:#fffaf4;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}.ttitel{font:800 clamp(31px,5.4vw,58px)/1 Bricolage,sans-serif;letter-spacing:-.042em;text-wrap:balance}.ttitel .punkt{display:inline-block}.thinweis{grid-column:1;font:500 clamp(16px,2vw,19px)/1.4 Figtree,sans-serif;letter-spacing:0;text-wrap:balance}.tafel .mpfeil{grid-column:2;grid-row:1/3}.tafel:focus-visible,.brettli:focus-visible{outline:3px solid #ff8f66;outline-offset:4px}
@@ -402,7 +404,7 @@ CSS = '''
 .probierraum{text-align:center}.probierraum .lead{margin:16px auto 0}.probierraum svg#raumbild{display:block;width:min(100%,720px);height:auto;margin:clamp(6px,1vw,16px) auto 0;overflow:visible}.regler{display:flex;align-items:center;gap:16px;width:min(100%,520px);margin:18px auto 0;font-size:18px}.regler input{flex:1;appearance:none;-webkit-appearance:none;height:48px;margin:0;background:none;cursor:pointer}.regler input::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:repeating-linear-gradient(115deg,#fbf4e4 0 7px,#d3c4a5 7px 9px);box-shadow:0 0 0 2px #c3b393}.regler input::-moz-range-track{height:12px;border-radius:9px;background:repeating-linear-gradient(115deg,#fbf4e4 0 7px,#d3c4a5 7px 9px);box-shadow:0 0 0 2px #c3b393}.regler input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-16px;border:4px solid var(--blau);border-radius:50%;background:#ff8f66}.regler input::-moz-range-thumb{width:36px;height:36px;border:4px solid var(--blau);border-radius:50%;background:#ff8f66}.regler input:focus-visible{outline:3px solid var(--blau);outline-offset:4px;border-radius:30px}
 .weitere .chat{margin-top:0}
 @supports((-webkit-background-clip:text) or (background-clip:text)){.uepunkte{background:linear-gradient(#ff8f66 0 31%,var(--blau) 31%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}@media(forced-colors:active){.uepunkte{background:none;-webkit-text-fill-color:currentColor}}
-.heimweg{position:fixed;z-index:8;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 21px 0 16px;border-radius:99px;background:#fffaf4;box-shadow:0 0 0 3px #083f49;color:#083f49;font:700 18px/1 Figtree,sans-serif;text-decoration:none}.heimweg svg{width:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.heimweg:focus-visible{outline:3px solid #ff8f66;outline-offset:5px}@media(hover:hover){.heimweg:hover{background:#ff8f66}}@media print{.heimweg{display:none}}
+.heimweg{position:sticky;z-index:8;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;width:fit-content;height:52px;margin:-66px 0 14px max(14px,env(safe-area-inset-left));padding:0 15px;border-radius:99px;background:#fffaf4;box-shadow:0 0 0 3px #083f49;color:#083f49;font:700 18px/1 Figtree,sans-serif;text-decoration:none}.heimweg span{max-width:80px;padding-left:10px;overflow:hidden;white-space:nowrap;transition:max-width .3s,padding .3s,opacity .2s}.heimweg.knapp span{max-width:0;padding-left:0;opacity:0}@media(hover:hover){.heimweg.knapp:hover span{max-width:80px;padding-left:10px;opacity:1}}.heimweg svg{width:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.heimweg:focus-visible{outline:3px solid #ff8f66;outline-offset:5px}@media(hover:hover){.heimweg:hover{background:#ff8f66}}@media print{.heimweg{display:none}}
 .skala{width:100vw;margin:-14px 0 0 calc(50% - 50vw);overflow:clip}.bildkopf .skala svg:not(.stift){display:block;width:250vw;height:auto;margin-left:-112.5vw}.skala text{font-family:Bricolage,sans-serif;font-weight:800}@media(max-width:800px){.skala{margin-top:-26px}.bildkopf .skala svg:not(.stift){width:500vw;margin-left:-325vw}.kopfbild[data-bild="st-zu-gast"]{overflow:hidden!important}}@media(min-width:801px){.rosette{display:none}}.seitenkopf.bildkopf:has(.skala){padding-bottom:22px;overflow:clip}
 .ortzeile{margin-top:16px}.darunter{margin:14px 0 0}.unter .gross{margin-top:22px;max-width:15em}.baumel{transform-box:view-box;transform-origin:204px -60px}@media(prefers-reduced-motion:no-preference){.baumel{animation:baumel 3.4s ease-in-out 4}@keyframes baumel{0%,100%{transform:none}25%{transform:rotate(3.4deg)}75%{transform:rotate(-2.6deg)}}}
 h2+.byline,h1+.byline{position:relative;z-index:1;margin-top:clamp(19px,2.3vw,34px)!important}.gast .byline+.lead{margin-top:20px}.gast .nur-start p:not(.byline)+p{margin-top:10px}.seitenkopf h1{line-height:1.09!important}#kopf-supervision h1{line-height:1.17!important}
@@ -411,7 +413,8 @@ h2+.byline,h1+.byline{position:relative;z-index:1;margin-top:clamp(19px,2.3vw,34
 .unterseite .sup .in.zwei{display:block;text-align:center}.unterseite .sup .seilsatz{margin:0 auto}.unterseite .sup svg#traeger{display:block;width:min(100%,640px);height:auto;margin:clamp(18px,2vw,30px) auto 0}
 .essayangaben{margin-bottom:34px}.essayangaben .mb-reihen{margin-top:22px}.essayangaben .mb-reihen>div{grid-template-columns:110px minmax(0,1fr)}
 @media(min-width:561px) and (max-width:1000px){.dinge{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:none!important;width:auto!important}.dinge>*{grid-column:auto!important;width:auto!important;max-width:none!important}}
-@media(max-width:1000px){.pl-paar.pl-angaben{grid-template-columns:minmax(0,1fr)}}@media(max-width:800px){.pl-paar{row-gap:44px}.at-wand h2+.kfrage{margin-top:30px}}
+@media(max-width:1000px){.pl-paar.pl-angaben{grid-template-columns:minmax(0,1fr)}}@media(max-width:800px){.pl-paar.pl-paar{row-gap:46px}.at-wand h2+.kfrage{margin-top:30px}}
+body{--wand:#fcecdc}.wand{background:var(--wand)}.skala{margin-bottom:clamp(0px,1vw,10px)}.at-raum{padding-top:clamp(40px,4.4vw,70px)!important}
 .titellink{color:inherit;text-decoration:none}.titellink:focus-visible{outline:3px solid var(--blau);outline-offset:6px;border-radius:8px}.titellink .stift{transition:fill .25s,fill-opacity .25s}@media(hover:hover){.titellink:hover .stift{fill:#7cc8c3;fill-opacity:1}}
 
 @media(max-width:1100px){}@media(max-width:800px){.bildkopf .in{grid-template-columns:minmax(0,1fr)}.kfrage{margin-top:20px}.fassung .lead,.lead{font-size:17px}}@media(max-width:340px){.bbild{width:84px}.brettli{gap:12px}.tafelwerk{--einzug:32px!important}.brettli b{font-size:21px}}
@@ -439,10 +442,10 @@ i = t.index('</style>')
 t = t[:i] + CSS + moebel.CSS + regal.CSS + t[i:]
 for _a, _b in (('#d3b078', '#c3b393'), ('#d9bb88', '#d3c4a5'), ('#fbeccd', '#fbf4e4'), ('#c79f62', '#bfae8d'), ('#8a6431', '#b3a486'), ('#dcb878', '#fbf4e4'), ('#a87b3e', '#cdbd9c'), ('--seil:#fff1d2', '--seil:#fdf6e8')):
     t = t.replace(_a, _b)
-open(O + 'badi-v46.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
+open(O + 'badi-v47.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
 
 # ---------- Die echten Seiten ----------
-Z = O + 'badi-v46/'
+Z = O + 'badi-v47/'
 G = Z + 'gemeinsam/'
 for d in ('fonts', 'bilder', 'ton'):
     os.makedirs(G + d, exist_ok=True)
