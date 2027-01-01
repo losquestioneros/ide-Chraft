@@ -1,8 +1,9 @@
-# Baut Badi v42: eine Vorschau-Datei (badi-v42.html) und die echten Seiten als Ordner (badi-v42/workshops/index.html …)
+# Baut Badi v43: eine Vorschau-Datei (badi-v43.html) und die echten Seiten als Ordner (badi-v43/workshops/index.html …)
 import os, re, shutil, sys
 from urllib.parse import quote
 H = os.path.dirname(os.path.abspath(__file__)) + '/'
 sys.path.insert(0, H)
+import moebel
 import regal
 from angebote import ANGEBOTE, SEITEN, MAIL, P, ZETTEL, HAUPT
 O = H + '../'
@@ -60,7 +61,7 @@ def nur(wo, h):
     return f'<!--nur:{wo}-->{h}<!--/nur-->'
 
 
-e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v42</title>')
+e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v43</title>')
 e('<html lang="de-CH">', '<html lang="de-CH" data-basis="">')
 
 e('<section class="band fach gischt" id="fachbegleitung">', '<section class="band fach gischt" id="fach">')
@@ -90,43 +91,14 @@ einstiege = ('<section class="band t-creme einstiege" id="angebote" data-auf="st
              + f'<h2><button type="button" class="tafel" id="tafel" aria-expanded="false" aria-controls="rolle1"><span class="ttitel">coachery{P} Angebote</span><span class="thinweis">Ausrollen für den Überblick.<br>Weiterscrollen zum Entdecken.</span>{PFEIL}</button></h2></div>'
              + f'<div class="rolle" id="rolle1" hidden><ul>{bretter}</ul><div class="reihe"><button type="button" class="brettli undmehr" id="undmehr" aria-expanded="false" aria-controls="rolle2">{SCHLAUFE}{SCHLAUFE}<span>&amp; <span class="m">{STRICH2}mehr</span>{P}</span>{PFEIL}</button></div>'
              + f'<div class="rolle" id="rolle2" hidden><ul>{rest}</ul></div></div></div></div></section>')
-def faktentafel(k, art='auto'):
-    """hängende Tafel: auto = rollt beim Hinscrollen aus, zu = öffnet auf Antippen"""
-    o = ANGEBOTE[k]
-    offen = lambda x: f'<span class="tv"><small>{x}</small></span>'
-    fakt = lambda a, b, fehlt='': f'<li class="reihe"><div class="brettli fakt">{SCHLAUFE}{SCHLAUFE}<b>{a}</b><div class="finhalt">{text(b)}{offen(fehlt) if fehlt else ""}</div></div></li>'
-    reihen = o.get('tafel')
-    if not reihen:
-        reihen = [('Für wen', o['ziel']), (o.get('wie', 'Was passiert'), o['ablauf'])]
-        if 'schild' in o and k != 'im-wald':
-            reihen.insert(0, ('Darum gehts', o['anlass']))
-        if k == 'im-wald':
-            reihen[1] = ('Was passiert', f'<p>{o["anlass"]}</p><p>{o["ablauf"]}</p>')
-        if 'modelle' in o:
-            reihen.append(('Modelle', ''.join(f'<p><b>{a}</b><br>{b}</p>' for a, b in o['modelle'])))
-        if 'liste' in o:
-            reihen.append((o['liste'], '<ul class="punkte">' + ''.join(f'<li>{x}</li>' for x in o['aufgaben']) + '</ul>'))
-        if 'hinweis' in o:
-            reihen.append(('Vertraulichkeit', f'<i>{o["hinweis"][1]}</i>', o['hinweis'][0]))
-    titel = re.sub('(Werkzeug|Fach|Sozial)(kasten|begleitung|beratung)', r'\1&shy;\2', o.get('schild', o['titel']))
-    zusatz = o.get('darunter', o.get('zusatz', ''))
-    quer = f'<p class="querlink"><a href="#{o["quer"][0]}">{o["quer"][1]}</a></p>' if 'quer' in o and art == 'zu' else ''
-    return (f'<div class="tafelwerk" data-{art}><div class="reihe hangschild">{AUFHAENGER}<h2><button type="button" class="tafel" aria-expanded="true" aria-controls="rolle-{k}"><span class="ttitel">{titel}</span>'
-            + (f'<span class="thinweis">{zusatz}</span>' if zusatz else '') + f'{PFEIL}</button></h2></div><div class="rolle" id="rolle-{k}"><ul>{"".join(fakt(*r) for r in reihen)}'
-            f'<li class="reihe"><a class="brettli anfrage" href="mailto:{MAIL}?subject={quote(o["betreff"])}">{SCHLAUFE}{SCHLAUFE}<span><b>{o["knopf"]}</b><span>{MAIL}</span></span></a></li>'
-            f'<li class="reihe etikett"><span>{SCHLAUFE}{o.get("etikett", o["status"][1])}</span></li></ul>{quer}</div></div>')
+def raum(seite, inhalt, farbe='t-creme', kennung=''):
+    """ein Abschnitt der Detailseite, in dem ein Möbel steht"""
+    return marke(seite, f'<section class="band {farbe} moebelraum"{f' id="{kennung}"' if kennung else ""} data-auf="{seite}"><div class="in">{inhalt}</div></section>')
 
 
-def wseite(seite, k, links=None, um=False):
-    """ein Angebot auf der Detailseite: links ein Satz oder Bild, rechts die hängende Tafel; links='' stellt die Tafel allein in die Mitte"""
-    o = ANGEBOTE[k]
-    if links is None:
-        a = o['anlass']
-        links = f'<p class="tv"><small>{a[7:]}</small></p>' if a.startswith('OFFEN: ') else f'<p class="wgross">{a}</p>'
-        if 'quer' in o:
-            links += f'<p class="querlink"><a href="#{o["quer"][0]}">{o["quer"][1]}</a></p>'
-    art = ' wumgekehrt' if um else '' if links else ' wallein'
-    return marke(seite, f'<section class="band t-creme wseite{art}" id="{k if k not in IDS else k + "-tafel"}" data-auf="{seite}"><div class="in">' + (f'<div class="wtext">{links}</div>' if links else '') + faktentafel(k) + '</div></section>')
+def satz(k):
+    a = ANGEBOTE[k]['anlass']
+    return f'<p class="tv"><small>{a[7:]}</small></p>' if a.startswith('OFFEN: ') else f'<p class="wgross">{a}</p>'
 
 
 BYLINE = f'<p class="byline">by coachery{P}</p>'
@@ -155,11 +127,11 @@ FREI = ('<section class="band himmel zugang" data-auf="coaches"><div class="in">
         '<form class="zugangform frei"><h3>Angebotsinfos, freiwillig</h3><p><i>(Hin und wieder eine Nachricht zu neuen Werkzeugen und Angeboten. Unabhängig vom Zugang, abbestellen geht jederzeit.)</i></p>'
         '<label>E-Mail-Adresse<input type="email" name="infos" id="infosmail" autocomplete="email" required></label><button class="btn hohl">Infos abonnieren</button><p class="antwort2" role="status"></p></form></div></div></section>')
 extra = {
-    'supervision': wseite('supervision', 'fachbegleitung'),
-    'unterwegs': marke('unterwegs', '<section class="band t-creme wseite dreier" data-auf="unterwegs"><div class="in">' + ''.join(f'<div class="ort" id="{k}">{faktentafel(k, "zu")}</div>' for k in ('sozialberatung', 'schulbesuche', 'im-wald')) + '</div></section>'),
-    'coaches': wseite('coaches', 'werkzeugkasten') + marke('coaches', regal.html(STRICH3)),
-    'zu-gast': wseite('zu-gast', 'zu-gast'),
-    'essays': wseite('essays', 'essays'),
+    'supervision': raum('supervision', moebel.kartei(('fachbegleitung', 'systemische-supervision'), 'Supervision &amp; Fachbegleitung')),
+    'unterwegs': raum('unterwegs', moebel.wegweiser(('sozialberatung', 'schulbesuche', 'im-wald')), kennung='wohin'),
+    'coaches': raum('coaches', f'<div class="pl-paar"><div>{satz("werkzeugkasten")}{moebel.anfrage("werkzeugkasten")}</div>{moebel.kommode("werkzeugkasten")}</div>', kennung='werkzeuge') + marke('coaches', regal.html(STRICH3)),
+    'zu-gast': raum('zu-gast', moebel.plattenstaender('zu-gast') + f'<div class="pl-paar pl-angaben"><div>{satz("zu-gast")}</div><div>{moebel.angaben("zu-gast", (ANGEBOTE["zu-gast"]["liste"],))}</div></div>', kennung='plattenstaender'),
+    'essays': raum('essays', f'<div class="pl-paar"><div>{satz("essays")}</div><div>{moebel.angaben("essays")}</div></div>'),
     'laden': band('laden', angebot('laden')),
 }
 e('Dieser Workshop unterstützt Ihr Team dabei', 'Dieser Workshop unterstützt euer Team dabei')
@@ -172,10 +144,10 @@ _inputs = re.search(r'<div class="inputs">.*?</details></div>', t[_i:], re.S)[0]
 # Startseite: nur die zwei Haupt-Workshops, alles Weitere steht auf der Detailseite
 for h in _leer + [_inputs]:
     e(h, '')
-extra['workshops'] = (wseite('workshops', 'bei-sich-bleiben', links='') + marke('workshops',
+extra['workshops'] = (raum('workshops', '<div class="fb-tisch">' + moebel.faltblatt('bei-sich-bleiben', '<svg data-bild="f-beisich" viewBox="90 0 620 580" aria-hidden="true"></svg>')
+    + moebel.faltblatt('umgang-mit-scham', _finger, um=True) + '</div><p class="querlink"><a href="#schulbesuche">Für Schulen: Schulbesuche zu spezifischen Themen (Idee)</a></p>', 'wasser', 'faltblaetter') + marke('workshops',
     '<section class="band puder probierraum" data-auf="workshops"><div class="in"><h2>Mein Raum</h2><p class="lead"><i>(Mit einem Seil legst du deinen eigenen Raum. Wie viel Platz brauchst du?)</i></p>'
     '<svg id="raumbild" viewBox="0 0 800 590" role="img" aria-label="Eine Figur steht in ihrem Seilkreis"></svg><label class="regler"><span><i>(eng)</i></span><input type="range" id="raumregler" min="0" max="100" value="34" aria-label="Grösse des Seilkreises"><span><i>(weit)</i></span></label></div></section>')
-    + wseite('workshops', 'umgang-mit-scham', links=_finger + '<p class="querlink"><a href="#schulbesuche">Für Schulen: Schulbesuche zu spezifischen Themen (Idee)</a></p>', um=True)
     + marke('workshops', f'<section class="band t-creme weitere" data-auf="workshops"><div class="in"><div class="chat">{"".join(_leer)}</div>{_inputs}</div></section>'))
 WO = [('workshops', 'start'), ('supervision', 'start,supervision'), ('fach', 'start'), ('raum', 'start,coaches'), ('unterwegs', 'start,unterwegs'), ('coaches', 'start'),
       ('gast', 'start,zu-gast'), ('lesestoff', 'start,essays'), ('laedeli', 'start,laden'), ('ich', 'start')]
@@ -187,7 +159,7 @@ for sid, wo in WO:
     assert h.count('<section') == 1, sid
     h = h.replace('<section', f'<section data-auf="{wo.replace(",", " ")}"', 1)
     vor = {'workshops': extra['workshops'], 'raum': extra['coaches'], 'supervision': extra['supervision'], 'unterwegs': extra['unterwegs'], 'gast': extra['zu-gast'], 'lesestoff': extra['essays'], }.get(sid, '')
-    nach = {'raum': marke('coaches', FREI), 'laedeli': extra['laden'], 'supervision': wseite('supervision', 'systemische-supervision', um=True)}.get(sid, '')
+    nach = {'raum': marke('coaches', FREI), 'laedeli': extra['laden']}.get(sid, '')
     t = t[:a] + vor + marke(wo, h) + nach + t[b:]
 t = t.replace('<main>', '<main>' + marke('start', einstiege) + koepfe, 1)
 
@@ -300,8 +272,18 @@ const korall=t=>t.replace(/var\(--blau\)|#0f505c/g,'#ff8f66').replace(/#5b9aa1|#
  // alles, was in einem Seilkreis steht
  imseil=(cx,cy,rx,ry,w,inhalt)=>{const id='se'+gfNr++,r=seilfein(Array.from({length:121},(_,i)=>{const t=-2.2+i/120*Math.PI*2;return[cx+Math.cos(t)*rx,cy+Math.sin(t)*ry]}),w);return r+inhalt+`<clipPath id="${id}"><rect x="${cx-rx-40}" y="${cy}" width="${rx*2+80}" height="${ry+40}"/></clipPath><g clip-path="url(#${id})">${r}</g>`},
  kschatten=(x,y,s=1,f='#083f49')=>`<ellipse cx="${x}" cy="${y-4*s}" rx="${104*s}" ry="${15*s}" fill="${f}" opacity=".09"/>`,
- schuh4=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-15-30H10V-13C24-11 33-5 33 7H-17V-30Z" fill="#083f49" stroke="#083f49" stroke-width="3" stroke-linejoin="round"/><path d="M-15-22H9M1-9L9-13M7-5L15-10" stroke="#fffaf4" stroke-width="2.6" stroke-linecap="round"/><rect x="-20" y="7" width="56" height="7" rx="3.5" fill="#fffaf4" stroke="#083f49" stroke-width="2"/><g fill="#ff8f66" stroke="#083f49" stroke-width="3"><circle cx="-9" cy="21" r="8"/><circle cx="25" cy="21" r="8"/></g><path d="M34 8L43 15 36 20Z" fill="#ff8f66"/></g>`,
- rollstuhlfrei=(x,y,s)=>`<g transform="translate(${x} ${y}) rotate(-5) scale(${s}) translate(-100 -298)">${schuh4(56,286,.8)}${schuh4(143,286,.8)}${korall(stuhlfein())}${schuh4(20,300)}${schuh4(180,300)}<path d="M-52 96H-8M-78 156H-16M-58 216H-14" fill="none" stroke="#083f49" stroke-width="5" stroke-linecap="round" opacity=".35"/></g>`;
+ // Rollschuh: die Öffnung liegt hinter dem Stuhlbein, der Schuh davor; k = wohin sich das Bein oben neigt
+ schuhoben=(x,y,s,k)=>`<ellipse cx="${x+k*s}" cy="${y-47*s}" rx="${19*s}" ry="${6.5*s}" fill="#04252b"/>`,
+ schuhvorn=(x,y,s,k)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke-linecap="round" stroke-linejoin="round"><path d="M${k-19}-47C${k-19}-30-21-22-21 10H45C45-3 34-11 21-15 16-25 ${k+19}-36 ${k+19}-47Q${k}-38 ${k-19}-47Z" fill="#083f49"/><path d="M${k-19}-47Q${k}-38 ${k+19}-47L${k+18}-38Q${k}-29 ${k-18}-38Z" fill="#fffaf4"/><path d="M30-10C39-6 45 0 45 10H27C26 2 27-5 30-10Z" fill="#ff8f66"/><path d="M-20 4C-14-8-10-16-12-26" fill="none" stroke="#7cc8c3" stroke-width="3.500"/><path d="M${k*.5+4}-27L${k*.5+18}-31M4-19L19-22M9-11L25-14M${k*.5+18}-27L4-19M19-18L9-11" fill="none" stroke="#fffaf4" stroke-width="2.300"/><rect x="-23" y="9" width="70" height="7" rx="3.500" fill="#fffaf4" stroke="#083f49" stroke-width="2"/><path d="M-16 19H40M-8 20V29M32 20V29" stroke="#083f49" stroke-width="5"/><path d="M42 18L53 24" stroke="#083f49" stroke-width="4"/><circle cx="54" cy="26" r="5.500" fill="#ff8f66" stroke="#083f49" stroke-width="2"/>${[-8,32].map(c=>`<circle cx="${c}" cy="32" r="11" fill="#ff8f66" stroke="#083f49" stroke-width="3"/><circle cx="${c}" cy="32" r="4.500" fill="#fffaf4" stroke="#083f49" stroke-width="2"/><path d="M${c-7} 28A8 8 0 0 1 ${c-1} 24.500" fill="none" stroke="#ffd2bf" stroke-width="2"/>`).join('')}</g>`,
+ // Fahrtwind: Wirbel, Striche, Staub und ein Blatt
+ fahrtwind=`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 84H-104C-128 84-130 58-112 56-98 55-96 72-109 73" stroke="#083f49" stroke-width="6"/><path d="M-20 98H-72M-84 98H-88" stroke="#fffaf4" stroke-width="5"/><path d="M-26 152H-80M-93 152H-112M-124 152H-127" stroke="#083f49" stroke-width="6"/><path d="M-22 167H-128C-150 167-152 190-135 192-122 193-120 178-132 177" stroke="#fffaf4" stroke-width="5"/><path d="M-36 226H-96C-112 226-113 210-101 209-92 209-91 219-99 220" stroke="#083f49" stroke-width="5"/><path d="M-44 239H-70M-82 239H-85" stroke="#fffaf4" stroke-width="4"/></g><path d="M-92 120C-82 108-66 110-60 120-70 130-84 130-92 120Z" fill="#ff8f66" transform="rotate(-18 -76 120)"/><path d="M-90 123L-64 117" stroke="#b9512b" stroke-width="2"/><g fill="#fffaf4"><circle cx="-24" cy="326" r="11"/><circle cx="-42" cy="317" r="8"/><circle cx="-58" cy="327" r="6"/><circle cx="-76" cy="320" r="3.500"/></g>`,
+ rollstuhlfrei=(x,y,s)=>{const H=[[56.8,284,.84,6],[143.2,284,.84,-6]],V=[[21.6,298,1,11],[178.4,298,1,-11]];return`<g transform="translate(${x} ${y}) rotate(-5) scale(${s}) translate(-100 -298)">${fahrtwind}${[...H,...V].map(q=>schuhoben(...q)).join('')}${korall(stuhlfein())}${[...H,...V].map(q=>schuhvorn(...q)).join('')}</g>`},
+ // Wegweiser: Pfosten mit Hanfseil; der kleine steht in der Ferne
+ wegpfosten=(x,o,u,b)=>`<path d="M${x-b/2} ${u}V${o+b*.4}Q${x-b/2} ${o} ${x} ${o}T${x+b/2} ${o+b*.4}V${u}Z" fill="#e5734a"/><path d="M${x+b*.16} ${u}V${o+b*.1}Q${x+b/2} ${o+b*.1} ${x+b/2} ${o+b*.5}V${u}Z" fill="#b9512b" opacity=".55"/><path d="M${x-b*.24} ${o+b}V${u-b}" stroke="#ffd2bf" stroke-width="${b*.08}" stroke-linecap="round"/>`,
+ wickel=(x,y,b,n)=>Array.from({length:n},(_,i)=>{const Y=y+i*b*.36,d=`M${x-b*.56} ${Y+b*.12}L${x+b*.56} ${Y-b*.06}`;return`<path d="${d}" stroke="#b3a486" stroke-width="${b*.42}" stroke-linecap="round"/><path d="${d}" stroke="#fbf4e4" stroke-width="${b*.31}" stroke-linecap="round"/><path d="${[-.34,-.12,.1,.32].map(u=>`M${x+b*u} ${Y+b*(.14-.08*u)}L${x+b*(u+.1)} ${Y-b*.1}`).join('')}" stroke="#cdbd9c" stroke-width="${b*.05}"/>`}).join(''),
+ wegklein=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${wegpfosten(0,-300,0,22)}${[[-262,-1,-4],[-204,1,3],[-146,-1,-2]].map(([Y,r,a])=>`<g transform="translate(0 ${Y}) rotate(${a}) scale(${r} 1)"><path d="M-46 -2H84L108 23 84 48H-46Z" transform="translate(0 4)" fill="#b9512b"/><path d="M-46 -2H84L108 23 84 48H-46Z" fill="#ff8f66"/><path d="M-32 12H66M-32 24H80M-32 36H50" stroke="#083f49" stroke-width="5" stroke-linecap="round" opacity=".55"/></g>`).join('')}${wickel(0,-82,22,4)}</g>`;
+// Figur im Seilkreis, v = 0 eng bis 1 weit
+const raumfigur=(v,m)=>{const a=118+v*256,h=28+v*70,P=Math.PI,ring=(x,z)=>{const p=[];for(let i=0;i<=40;i++){const t=x+(z-x)*i/40;p.push([400+Math.cos(t)*a,474+Math.sin(t)*h])}return W.seil(p,15,1,1)};return ring(P*.98,P*2.02)+B(200,0,1,W.mensch('nein','ruhe',{m}))+ring(-.06,P+.06)};
 const mini=(l,um=.0)=>l.map(q=>kschatten(q[0],q[1],q[2])).join('')+l.map(q=>kstuhl(...q)).join('');
 Object.assign(BILD,{
  'k-workshops':()=>kschatten(284,140,.38)+kstuhl(284,138,.38)+imseil(116,134,108,23,5,kschatten(76,146,.38)+kschatten(156,146,.38)+kstuhl(76,144,.38)+kkopf(156,144,.38)),
@@ -310,7 +292,9 @@ Object.assign(BILD,{
  'rw-tasse':()=>ktasse(0,0,1).replace(/stroke="#fffaf4" stroke-width="4"/,'stroke="#083f49" stroke-width="4"'),
  'st-workshops':()=>kschatten(880,400,1.05)+kstuhl(880,398,1.08)+imseil(366,408,346,66,14,kschatten(236,426,1.08)+kschatten(490,426,1.08)+kstuhl(236,424,1.08)+kkopf(490,424,1.08)),
  'st-supervision':()=>mini([[500,262,.64],[326,296,.78],[674,296,.78],[130,406,1.04],[870,406,1.04]]),
- 'st-unterwegs':()=>`<g id="rolli">${rollstuhlfrei(310,384,1.2)}</g>`,
+ 'st-unterwegs':()=>`<path d="M-10 440C150 446 330 440 440 380 505 345 540 312 556 288 540 292 520 300 486 318 380 372 190 392 6 396-16 400-22 434-10 440Z" fill="#dff3f0"/><path d="M60 420C200 420 330 404 420 360" fill="none" stroke="#083f49" stroke-width="3" stroke-dasharray="3 17" stroke-linecap="round" opacity=".3"/><path d="M448 296Q520 268 596 292" fill="none" stroke="#7cc8c3" stroke-width="5" stroke-linecap="round"/>${wegklein(546,292,.5)}<path d="M524 293L519 281M530 293L531 279M563 292L566 280M570 293L577 284" stroke="#083f49" stroke-width="3" stroke-linecap="round"/><g id="rolli">${rollstuhlfrei(268,374,1.06)}</g>`,
+ 'wg-pfosten':()=>`<ellipse cx="210" cy="536" rx="196" ry="22" fill="#dff3f0"/>${wegpfosten(210,8,536,34)}<path d="M203 470C206 440 200 430 204 404M214 500C212 480 217 462 214 440" stroke="#b9512b" stroke-width="2.500" stroke-linecap="round" fill="none" opacity=".7"/>${wickel(210,352,34,5)}${seilfein([[226,398],[236,412],[233,432],[240,452],[237,470]],10)}<g fill="none" stroke="#083f49" stroke-width="5" stroke-linecap="round"><path d="M170 537C168 520 160 512 154 506M176 537C177 518 174 508 176 498M184 537C186 526 190 520 196 514M246 537C246 522 252 512 258 506M254 537C258 526 264 522 272 520"/></g><g fill="#7cc8c3"><ellipse cx="116" cy="536" rx="20" ry="11"/><ellipse cx="312" cy="538" rx="26" ry="13"/><ellipse cx="340" cy="541" rx="13" ry="7"/></g>`,
+ 'f-beisich':()=>raumfigur(.62,'ruhig'),
  'st-essays':()=>kschatten(280,404,1.25)+kstuhl(280,404,1.3)+`<path d="M186 234L204 200Q244 190 280 204Q316 190 356 200L374 234Q322 224 280 238Q238 224 186 234Z" fill="#083f49" stroke="#083f49" stroke-width="7" stroke-linejoin="round"/><path d="M194 226L210 196Q246 184 280 200V230Q240 214 194 226Z" fill="#fffaf4"/><path d="M366 226L350 196Q314 184 280 200V230Q320 214 366 226Z" fill="#fff1e6"/><path d="M280 200V230" stroke="#083f49" stroke-width="2" opacity=".4"/><path d="M217 201Q244 193 268 203M212 210Q242 202 268 212M207 219Q240 210 268 220M343 201Q316 193 292 203M348 210Q318 202 292 212" fill="none" stroke="#083f49" stroke-width="2.400" stroke-linecap="round" opacity=".5"/><path d="M292 232C296 250 288 262 294 282L301 275 309 280C304 262 308 248 304 230Z" fill="#7cc8c3"/>`,
  'st-laden':()=>kschatten(280,404,1.25)+kstuhl(280,404,1.3)+`<g transform="translate(${280-220*.56} ${240-374*.56}) scale(.56)">${BILD['a-shopper']().replace(/^<rect[^>]*>/,'')}</g>`,
  'st-kontakt':()=>kschatten(280,404,1.25,'#04252b')+kstuhl(280,404,1.3)+`<g transform="translate(280 240) scale(1 .46)"><text text-anchor="middle" font-size="27" letter-spacing=".3" fill="#8e3412" opacity=".6">nimm Platz</text></g>`+ktasse(462,404,.82),
@@ -347,10 +331,9 @@ $$('.tafelwerk').forEach(w=>{let uhr=0;const reihen=()=>[...w.querySelectorAll('
  const knoepfe=[...w.querySelectorAll('[aria-controls]')],t=knoepfe[0],r1=document.getElementById(t.getAttribute('aria-controls'));knoepfe.forEach(k=>{const z=document.getElementById(k.getAttribute('aria-controls'));k.onclick=()=>roll(z,k,z.hidden)});
  // «Angebote entdecken» oben rollt die Tafel gleich aus
  if(w.id==='tafelwerk')$$('a[href="#angebote"]').forEach(a=>a.addEventListener('click',()=>{if(r1.hidden)setTimeout(()=>roll(r1,t,true),ruhig?0:650)}));
- if('zu'in w.dataset){r1.hidden=true;t.setAttribute('aria-expanded',false);const auf=()=>{if(location.hash==='#'+w.parentElement.id&&r1.hidden)roll(r1,t,true)};addEventListener('hashchange',()=>setTimeout(auf,ruhig?0:350));setTimeout(auf,ruhig?0:600)}
- if(!ruhig&&'IntersectionObserver'in window){const auto='auto'in w.dataset;if(auto){r1.hidden=true;t.setAttribute('aria-expanded',false)}const io=new IntersectionObserver(l=>{if(l.some(x=>x.isIntersecting)){io.disconnect();auto?setTimeout(()=>{if(r1.hidden)roll(r1,t,true)},280):schwing(4.5,3.6)}},{threshold:.6});io.observe(t)}});
-''' + regal.JS + r'''// Mein Raum: den Seilkreis enger und weiter ziehen, das Gesicht verändert sich mit
-{const r=$('#raumregler'),s=$('#raumbild');if(r){const mal=()=>{const v=r.value/100,a=118+v*256,h=28+v*70,P=Math.PI,m=v<.16?'oh':v<.34?'zweifel':v<.52?'nachdenklich':v<.76?'ruhig':'freut',ring=(x,z)=>{const p=[];for(let i=0;i<=40;i++){const t=x+(z-x)*i/40;p.push([400+Math.cos(t)*a,474+Math.sin(t)*h])}return W.seil(p,15,1,1)};s.innerHTML=ring(P*.98,P*2.02)+B(200,0,1,W.mensch('nein','ruhe',{m}))+ring(-.06,P+.06)};r.oninput=mal;mal()}}
+ if(!ruhig&&'IntersectionObserver'in window){const io=new IntersectionObserver(l=>{if(l.some(x=>x.isIntersecting)){io.disconnect();schwing(4.5,3.6)}},{threshold:.6});io.observe(t)}});
+''' + moebel.JS + regal.JS + r'''// Mein Raum: den Seilkreis enger und weiter ziehen, das Gesicht verändert sich mit
+{const r=$('#raumregler'),s=$('#raumbild');if(r){const mal=()=>{const v=r.value/100;s.innerHTML=raumfigur(v,v<.16?'oh':v<.34?'zweifel':v<.52?'nachdenklich':v<.76?'ruhig':'freut')};r.oninput=mal;mal()}}
 // Unterwägs: der Stuhl fährt auf Antippen eine Runde
 {const b=$('.kopfbild[data-bild="st-unterwegs"]'),r=$('#rolli');if(b&&r&&!ruhig&&r.animate){let faehrt=0,da=0;
  const herein=()=>{if(da||!b.getBoundingClientRect().width)return;da=1;faehrt=1;r.animate([{transform:'translateX(-300px)',opacity:0},{opacity:1,offset:.16},{transform:'translateX(20px)',offset:.72,easing:'ease-in-out'},{transform:'translateX(-5px)',offset:.88,easing:'ease-in-out'},{transform:'none',opacity:1}],{duration:1900,easing:'cubic-bezier(.2,.6,.3,1)'}).onfinish=()=>faehrt=0};
@@ -379,19 +362,19 @@ CSS = '''
 .mpfeil{display:block;flex:none;width:clamp(46px,6vw,62px);height:auto;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}[aria-expanded=true]>.mpfeil{transform:rotate(180deg)}
 .rolle[hidden]{display:none}.rolle ul{list-style:none;margin:0;padding:0}.rolle .reihe{padding-top:19px}
 .brettli{appearance:none;position:relative;display:flex;align-items:center;gap:clamp(16px,3.4vw,34px);width:100%;min-height:118px;padding:clamp(22px,3vw,28px) var(--einzug);border:0;border-radius:20px;background:var(--gischt);color:var(--blau);text-align:left;text-decoration:none;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}.haupt2{background:var(--apri)}.haupt3{background:var(--wasser)}
-.schlaufe{position:absolute;left:5%;top:-35px;width:22px;height:50px;margin-left:-11px;z-index:2;overflow:visible;pointer-events:none}.schlaufe+.schlaufe{left:95%}.tafelwerk{--einzug:clamp(38px,6.6vw,56px)}.wseite .tafelwerk{--einzug:clamp(38px,3.6vw,50px)}
+.schlaufe{position:absolute;left:5%;top:-35px;width:22px;height:50px;margin-left:-11px;z-index:2;overflow:visible;pointer-events:none}.schlaufe+.schlaufe{left:95%}.tafelwerk{--einzug:clamp(38px,6.6vw,56px)}
 .bbild{display:block;flex:none;width:clamp(104px,26vw,190px);height:auto;overflow:visible}.btext{display:flex;flex-direction:column;gap:5px;text-wrap:balance}.brettli b{font:800 clamp(24px,4vw,34px)/1.04 Bricolage,sans-serif;letter-spacing:-.036em}.btext>span:not(.punkt),.btext small{font:500 clamp(16px,2vw,18px)/1.36 Figtree,sans-serif;letter-spacing:0}.btext small{font-style:italic}
 .schlank{min-height:0;padding:20px var(--einzug) 19px;border-radius:16px}.schlank .btext{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:baseline;gap:4px 24px;width:100%}.brettli.schlank b{font-size:clamp(21px,3.2vw,28px)}#rolle2 li:nth-child(3n+2) .schlank{background:var(--apri)}#rolle2 li:nth-child(3n) .schlank{background:var(--puder)}@media(max-width:560px){.schlank{padding-block:17px 16px}.schlank .btext{grid-template-columns:minmax(0,1fr)}}
 .undmehr{justify-content:space-between;min-height:104px;background:#fff;box-shadow:inset 0 0 0 3px var(--blau)}.undmehr>span{position:relative;isolation:isolate;font:800 clamp(34px,5.6vw,54px)/1.1 Bricolage,sans-serif;letter-spacing:-.038em}.undmehr .punkt{display:inline-block}.undmehr .stift{transition:fill .25s,fill-opacity .25s}
 @media(hover:hover){.undmehr:hover .stift{fill:#7cc8c3;fill-opacity:1}.tafel:hover .mpfeil,.undmehr:hover .mpfeil{transform:translateY(5px)}[aria-expanded=true]:hover>.mpfeil{transform:rotate(180deg) translateY(5px)!important}a.brettli b{transition:color .2s}a.brettli:hover b{text-decoration:underline;text-decoration-color:#ff7d9b;text-decoration-thickness:4px;text-underline-offset:5px}}.undmehr:active .stift{fill:#7cc8c3;fill-opacity:1}
 @media(prefers-reduced-motion:no-preference){[aria-expanded=false]>.mpfeil{animation:tippmich 2.8s ease-in-out infinite}@keyframes tippmich{0%,60%,100%{transform:none}72%{transform:translateY(7px)}84%{transform:translateY(-2px)}}}
-@media(max-width:560px){a.brettli,.fakt{padding-right:22px!important}}.bildkopf .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,50px);align-items:center}.bildkopf svg:not(.stift){display:block;width:100%;height:auto;overflow:visible}.kfrage{margin:clamp(22px,2.6vw,40px) 0 0;font:800 clamp(25px,2.7vw,40px)/1.12 Bricolage,sans-serif;letter-spacing:-.034em;text-wrap:balance}.seitenkopf.bildkopf{padding-bottom:clamp(50px,6vw,90px)}
-.wseite .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(34px,5vw,90px);align-items:start}.wseite{overflow:clip;scroll-margin-top:10px}.wtext{padding-top:clamp(0px,7vw,110px)}.wgross{margin:0;font:800 clamp(24px,2.3vw,35px)/1.16 Bricolage,sans-serif;letter-spacing:-.032em;text-wrap:pretty}.wtext details.ganz{margin-top:28px}.wseite .tafelwerk{width:100%}.wseite .ttitel{font-size:clamp(28px,3.7vw,52px)}.wseite .thinweis{font-style:normal}.wtext .finger{display:block;width:min(58%,230px);height:auto;margin:0 0 26px}.wtext .querlink{margin-top:18px}.wumgekehrt .wtext{order:2}
-.fakt{display:block;cursor:default;min-height:0;padding:28px var(--einzug) 24px}.fakt>b{display:block;font-size:clamp(22px,2vw,28px)}.finhalt{margin-top:6px;font-size:clamp(17px,1.3vw,19px);line-height:1.42}.rolle li:nth-child(4n+2) .fakt{background:var(--apri)}.rolle li:nth-child(4n+3) .fakt{background:var(--wasser)}.rolle li:nth-child(4n) .fakt{background:var(--puder)}.brettli.anfrage{background:#ff8f66;min-height:0;padding:28px var(--einzug) 24px}.anfrage>span{display:block}.anfrage b{display:block;font-size:clamp(22px,2vw,28px)}.anfrage b+span{display:block;margin-top:5px;font-size:17px;text-decoration:underline;text-underline-offset:.2em}
-.etikett>span{position:relative;display:block;width:fit-content;max-width:86%;margin:0 3% 0 auto;padding:20px 24px 13px;border-radius:12px;background:#fffaf4;box-shadow:inset 0 0 0 3px var(--blau);font:800 18px/1.15 Bricolage,sans-serif;letter-spacing:-.02em;text-align:center;text-wrap:balance}.etikett .schlaufe{left:50%}
-.brettli .finhalt p{margin:0;max-width:none}.brettli .finhalt p+p{margin-top:12px}.brettli .finhalt b{font-family:Figtree,sans-serif;font-size:1em;font-weight:700;line-height:inherit;letter-spacing:0}.finhalt .tv{display:block;margin-top:12px}.rolle .punkte{display:block}.rolle .punkte li{font-size:inherit}.rolle .querlink{margin-top:26px}
+@media(max-width:560px){a.brettli{padding-right:22px!important}}.bildkopf .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,50px);align-items:center}.bildkopf svg:not(.stift){display:block;width:100%;height:auto;overflow:visible}.kfrage{margin:clamp(22px,2.6vw,40px) 0 0;font:800 clamp(25px,2.7vw,40px)/1.12 Bricolage,sans-serif;letter-spacing:-.034em;text-wrap:balance}.seitenkopf.bildkopf{padding-bottom:clamp(50px,6vw,90px)}
+.wgross{margin:0;font:800 clamp(24px,2.3vw,35px)/1.16 Bricolage,sans-serif;letter-spacing:-.032em;text-wrap:pretty}.moebelraum{overflow:clip}.moebelraum .querlink{margin-top:26px}.pl-angaben{margin-top:clamp(56px,6vw,96px)}.pl-paar .mb-reihen{margin-top:0}.pl-paar .mb-reihen>div:first-child{border-top:0;padding-top:0}
+
+
+
 .schraeg{display:inline-block;transform:skewX(-8deg)}.kdazu{margin:18px 0 0;font-size:clamp(17px,1.4vw,21px);line-height:1.45;max-width:30em}
-.wallein .in{display:block}.wseite.wallein .tafelwerk{width:min(100%,760px)}.dreier .in{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,32px)}.dreier .tafelwerk{--einzug:clamp(30px,2.4vw,36px)}.dreier .ttitel{font-size:clamp(28px,2.7vw,40px)}.ort{scroll-margin-top:14px}@media(min-width:1001px){.dreier .tafel{min-height:212px}}@media(max-width:1000px){.dreier .in{grid-template-columns:minmax(0,1fr)}.dreier .tafelwerk{width:min(100%,640px)}}
+
 .waldfrage{padding-top:clamp(40px,5vw,80px)}.waldfrage .kfrage{margin:0;max-width:17em}.ichfrage{margin:0 0 clamp(20px,2.4vw,36px)}
 .kontaktreihe{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,4vw,70px);align-items:end}.kontakt .kfrage{margin:22px 0 0}@media(min-width:801px){.kontaktreihe .mail{font-size:clamp(30px,4.3vw,70px)!important}}.kontaktstuhl{display:block;width:100%;height:auto;overflow:visible}@media(max-width:800px){.kontaktreihe{grid-template-columns:minmax(0,1fr)}.kontaktstuhl{width:min(74%,290px);margin:14px auto 0}}
 .byline{margin:8px 0 0;font:700 clamp(20px,1.7vw,26px)/1.2 Bricolage,sans-serif;letter-spacing:-.025em}.seitenkopf .byline{margin-top:12px;font-size:clamp(24px,2.4vw,38px)}.abschluss{margin-top:clamp(34px,3.6vw,56px)}.wtext .punkte{grid-template-columns:minmax(0,1fr)}.wtext .whinweis{margin-top:26px}.kopfbild{max-height:520px}@media(min-width:801px){.seitenkopf.bildkopf h1{font-size:clamp(42px,5.2vw,86px)}}.in.abschluss{display:block!important}.unter .abschluss{padding-bottom:clamp(44px,5vw,80px)}.byline+.lead{margin-top:18px}
@@ -401,7 +384,7 @@ CSS = '''
 @supports((-webkit-background-clip:text) or (background-clip:text)){.uepunkte{background:linear-gradient(#ff8f66 0 31%,var(--blau) 31%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}@media(forced-colors:active){.uepunkte{background:none;-webkit-text-fill-color:currentColor}}
 .titellink{color:inherit;text-decoration:none}.titellink:focus-visible{outline:3px solid var(--blau);outline-offset:6px;border-radius:8px}.titellink .stift{transition:fill .25s,fill-opacity .25s}@media(hover:hover){.titellink:hover .stift{fill:#7cc8c3;fill-opacity:1}}
 
-@media(max-width:1100px){}@media(max-width:800px){.bildkopf .in,.wseite .in{grid-template-columns:minmax(0,1fr)}.wtext{padding-top:0}.wumgekehrt .wtext{order:0}.kfrage{margin-top:20px}.fassung .lead,.lead{font-size:17px}}@media(max-width:340px){.wseite .ttitel{font-size:24px}.wseite .mpfeil{width:38px}.wseite .tafel{column-gap:10px}.bbild{width:84px}.brettli{gap:12px}.tafelwerk{--einzug:32px!important}.brettli b{font-size:21px}}
+@media(max-width:1100px){}@media(max-width:800px){.bildkopf .in{grid-template-columns:minmax(0,1fr)}.kfrage{margin-top:20px}.fassung .lead,.lead{font-size:17px}}@media(max-width:340px){.bbild{width:84px}.brettli{gap:12px}.tafelwerk{--einzug:32px!important}.brettli b{font-size:21px}}
 .einstiege .lead{margin-top:18px}.einstiege .lead+.lead{margin-top:4px}
 .kacheln{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.3vw,20px);margin-top:clamp(28px,3.4vw,52px)}.kachel{grid-column:span 3;display:flex;flex-direction:column;gap:6px;min-height:200px;padding:clamp(20px,1.8vw,28px);border-radius:28px;color:var(--blau);text-decoration:none;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}.kachel:nth-child(n+5){grid-column:span 4}.kachel b,.vorschau b{font:800 clamp(23px,2vw,31px)/1.06 Bricolage,sans-serif;letter-spacing:-.035em}.kachel.apri,.seitenkopf.apri{background:var(--apri)}
 .staende{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:16px}.stand{display:inline-flex;align-items:center;gap:7px;font:700 15px/1.25 Figtree,sans-serif;letter-spacing:0;padding:5px 12px 6px;border-radius:99px;background:#fffaf4;color:var(--blau);box-shadow:inset 0 0 0 1.5px #083f4933}.stand::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:2px solid var(--blau)}.stand.da::before{background:var(--blau)}.stand.anfrage::before{background:#ff8f66;border-color:#ff8f66}.stand.idee{box-shadow:none;outline:1.5px dashed #083f4980;outline-offset:-1.5px}.stand+.stand{margin-left:0}
@@ -423,13 +406,13 @@ CSS = '''
 @media(max-width:560px){.kachel,.kachel:nth-child(n+5){grid-column:1/-1;min-height:0}.fakten>div{grid-template-columns:minmax(0,1fr)}.staende{padding-top:12px}}
 '''
 i = t.index('</style>')
-t = t[:i] + CSS + regal.CSS + t[i:]
+t = t[:i] + CSS + moebel.CSS + regal.CSS + t[i:]
 for _a, _b in (('#d3b078', '#c3b393'), ('#d9bb88', '#d3c4a5'), ('#fbeccd', '#fbf4e4'), ('#c79f62', '#bfae8d'), ('#8a6431', '#b3a486'), ('#dcb878', '#fbf4e4'), ('#a87b3e', '#cdbd9c'), ('--seil:#fff1d2', '--seil:#fdf6e8')):
     t = t.replace(_a, _b)
-open(O + 'badi-v42.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
+open(O + 'badi-v43.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
 
 # ---------- Die echten Seiten ----------
-Z = O + 'badi-v42/'
+Z = O + 'badi-v43/'
 G = Z + 'gemeinsam/'
 for d in ('fonts', 'bilder', 'ton'):
     os.makedirs(G + d, exist_ok=True)
