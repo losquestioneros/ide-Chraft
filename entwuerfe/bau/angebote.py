@@ -9,12 +9,14 @@ ANGEBOTE = {
   anlass='Wenn unterschiedliche Bedürfnisse, hohe Erwartungen und komplexe Lebenslagen aufeinandertreffen, können die eigenen Grenzen im Berufsalltag aus dem Blick geraten.',
   ziel='Teams und Organisationen, Fachpersonen in der Sozialen Arbeit',
   ablauf='Mit drei einfachen Tools erkunden Sie, wie Sie bewusst wählen, bei sich bleiben und Ihrem Gegenüber zugewandt begegnen können.<br><b>Kurz (60 Min.) · intensiv (3 Std.) · Input nach Absprache</b>',
+  lange='Kurz (60 Min.) · intensiv (3 Std.) · Input nach Absprache', was='Mit drei einfachen Tools erkunden Sie, wie Sie bewusst wählen, bei sich bleiben und Ihrem Gegenüber zugewandt begegnen können.',
   status=('anfrage', 'Auf Anfrage'), knopf='Workshop für mein Team anfragen', betreff='Workshop Bei sich bleiben'),
  'umgang-mit-scham': dict(
   titel='Umgang mit Scham', kurz='Wie kann ich als junger Mensch lernen, mit Scham umzugehen?',
   anlass='Wie kann ich als junger Mensch lernen, mit Scham umzugehen?',
   ziel='Jugendliche in Klassen und Gruppen, Lehrpersonen, Eltern, Vereine sowie Teams aus Schulen, Heimen und Institutionen, die junge Menschen begleiten',
   ablauf='<i>(Interaktiver Workshop)</i><br>Dauer &amp; Kosten nach Absprache',
+  lange='Dauer &amp; Kosten nach Absprache', was='<i>(Interaktiver Workshop)</i>',
   status=('anfrage', 'Auf Anfrage'), knopf='Workshop anfragen', betreff='Workshop Umgang mit Scham'),
  'fachbegleitung': dict(
   titel='Fachbegleitung für Fachpersonen', kurz='Lösungsorientiert und mit systemischem Blick.',
@@ -66,7 +68,7 @@ ANGEBOTE = {
 }
 # Seiten: Adresse, Name, Titel gross, Leuchtstift-Wort, Farbe, Angebote darauf, Beschreibung für Suchmaschinen und Link-Vorschau
 SEITEN = [
- dict(id='workshops', name='Workshops', titel='{Workshops}', lead='Für Organisationen und Teams', farbe='gischt', angebote=['bei-sich-bleiben', 'umgang-mit-scham'],
+ dict(id='workshops', name='Workshops', titel='{Workshops}', lead='Für Organisationen und Teams', farbe='gischt', angebote=['bei-sich-bleiben', 'umgang-mit-scham'], frage='Wo sagst du Ja, obwohl in dir ein Nein steht?', bild=('st-workshops', '0 0 1000 500', 'Zwei aufeinandergestellte Stühle und ein umgekehrter Stuhl, alle in einem Seilkreis'),
       text='Workshops für Organisationen, Teams und Schulen: «Bei sich bleiben» und «Umgang mit Scham». Auf Anfrage.'),
  dict(id='supervision', name='Supervision', titel='{Supervision} &amp; Fachbegleitung', lead='Für Führungspersonen, Fachpersonen und Teams', farbe='apri', angebote=['fachbegleitung', 'systemische-supervision'],
       text='Fachbegleitung für Fachpersonen, bereits verfügbar. Systemische Supervision ist ab Herbst 2027 geplant.'),

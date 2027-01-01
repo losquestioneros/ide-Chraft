@@ -1,4 +1,4 @@
-# Baut Badi v36: eine Vorschau-Datei (badi-v36.html) und die echten Seiten als Ordner (badi-v36/workshops/index.html …)
+# Baut Badi v37: eine Vorschau-Datei (badi-v37.html) und die echten Seiten als Ordner (badi-v37/workshops/index.html …)
 import os, re, shutil, sys
 from urllib.parse import quote
 H = os.path.dirname(os.path.abspath(__file__)) + '/'
@@ -70,7 +70,7 @@ def nur(wo, h):
     return f'<!--nur:{wo}-->{h}<!--/nur-->'
 
 
-e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v36</title>')
+e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v37</title>')
 e('<html lang="de-CH">', '<html lang="de-CH" data-basis="">')
 
 e('<section class="band fach gischt" id="fachbegleitung">', '<section class="band fach gischt" id="fach">')
@@ -89,19 +89,27 @@ assert held.endswith('</div>')
 t = t[:i] + marke('start', held[:-6].replace('<div class="in einstieg">', '<div class="in einstieg" data-auf="start">', 1)) + '</div>\n' + t[j:]
 e('<a class="btn" href="#workshops">Angebote entdecken', '<a class="btn" href="#angebote">Angebote entdecken')
 _h = lambda d, w=5: f'<path d="{d}" stroke="#8a6431" stroke-width="{w}"/><path d="{d}" stroke="#dcb878" stroke-width="{w - 1.6}"/><path d="{d}" stroke="#a87b3e" stroke-width="{w - 1.4}" stroke-linecap="butt" stroke-dasharray="1.3 3"/>'
-SCHLAUFE = '<svg class="schlaufe" viewBox="0 0 22 46" aria-hidden="true"><circle cx="11" cy="8" r="4.200" fill="#04252b" opacity=".5"/><circle cx="11" cy="38" r="4.200" fill="#04252b" opacity=".5"/><g fill="none" stroke-linecap="round">' + _h('M11 7C2 9 2 37 11 39C20 37 20 9 11 7', 4.6) + '</g></svg>'
-AUFHAENGER = ('<svg class="aufhaenger" viewBox="0 0 600 124" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">' + _h('M300 22L72 112', 6) + _h('M300 22L528 112', 6)
-              + _h('M64 104C60 116 82 122 82 110C82 100 62 104 68 116L58 124', 5) + _h('M536 104C540 116 518 122 518 110C518 100 538 104 532 116L542 124', 5)
+SCHLAUFE = '<svg class="schlaufe" viewBox="0 0 22 50" aria-hidden="true"><circle cx="11" cy="8" r="4.600" fill="#04252b" opacity=".45"/><circle cx="11" cy="42" r="4.600" fill="#04252b" opacity=".45"/><g fill="none" stroke-linecap="round">' + _h('M11 8V42', 4.6) + '</g></svg>'
+AUFHAENGER = ('<svg class="aufhaenger" viewBox="0 0 600 124" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">' + _h('M300 22L30 112', 6) + _h('M300 22L570 112', 6)
+              + _h('M22 104C18 116 40 122 40 110C40 100 20 104 26 116L16 124', 5) + _h('M578 104C582 116 560 122 560 110C560 100 580 104 574 116L584 124', 5)
               + '</g><circle cx="300" cy="18" r="15" fill="#ff8f66" stroke="#083f49" stroke-width="4"/><path d="M291 13a10 10 0 0 1 8-5" fill="none" stroke="#ffd2bf" stroke-width="3" stroke-linecap="round"/></svg>')
 PFEIL = '<svg class="mpfeil" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#ff8f66"/><path d="M30 17V42M19 31.500L30 42.500 41 31.500" fill="none" stroke="#083f49" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 bretter = ''.join(f'<li class="reihe"><a class="brettli haupt{n}" href="#{z}">{SCHLAUFE}{SCHLAUFE}<svg class="bbild" data-bild="{bild}" viewBox="0 0 320 170" aria-hidden="true"></svg><span class="btext"><b>{t_}</b><span>{x}</span>' + (f'<small>{zu}</small>' if zu else '') + '</span></a></li>' for n, (z, t_, x, zu, bild) in enumerate(HAUPT, 1))
-paar = lambda z, n, x: f'<a class="brettli halbbrett" href="#{z}">{SCHLAUFE}{SCHLAUFE}<span class="btext"><b>{n}</b><span>{x}</span></span></a>'
-rest = ''.join('<li class="reihe paarreihe">' + ''.join(paar(*q) for q in ZETTEL[k:k + 2]) + '</li>' for k in range(0, len(ZETTEL), 2))
+rest = ''.join(f'<li class="reihe"><a class="brettli schlank" href="#{z}">{SCHLAUFE}{SCHLAUFE}<span class="btext"><b>{n}</b><span>{x}</span></span></a></li>' for z, n, x in ZETTEL)
 einstiege = ('<section class="band t-creme einstiege" id="angebote" data-auf="start"><div class="in"><div class="tafelwerk" id="tafelwerk"><div class="reihe hangschild">' + AUFHAENGER
              + f'<h2><button type="button" class="tafel" id="tafel" aria-expanded="false" aria-controls="rolle1"><span class="ttitel">coachery{P} Angebote</span><span class="thinweis"><i>(Zur Kurzübersicht ausrollen lassen oder scrollen zum Entdecken.)</i></span>{PFEIL}</button></h2></div>'
              + f'<div class="rolle" id="rolle1" hidden><ul>{bretter}</ul><div class="reihe"><button type="button" class="brettli undmehr" id="undmehr" aria-expanded="false" aria-controls="rolle2">{SCHLAUFE}{SCHLAUFE}<span>&amp; <span class="m">{STRICH2}mehr</span>{P}</span>{PFEIL}</button></div>'
              + f'<div class="rolle" id="rolle2" hidden><ul>{rest}</ul></div></div></div></div></section>')
-STUHLBILD = {'workshops': ('gischt', 'Sechs korallenrote Stühle, einer liegt auf der Seite, jeder steht ein bisschen anders'), 'supervision': ('apri', 'Korallenrote Stühle in einem offenen Halbkreis'), 'zu-gast': ('apri', 'Zwei korallenrote Stühle an einem kleinen Tisch')}
+def faktentafel(k, zusatz):
+    o = ANGEBOTE[k]
+    fakt = lambda a, b: f'<li class="reihe"><div class="brettli fakt">{SCHLAUFE}{SCHLAUFE}<b>{a}</b><span>{b}</span></div></li>'
+    return (f'<div class="tafelwerk" data-auto><div class="reihe hangschild">{AUFHAENGER}<h2><button type="button" class="tafel" aria-expanded="true" aria-controls="rolle-{k}"><span class="ttitel">{o["titel"]}</span><span class="thinweis">{zusatz}</span>{PFEIL}</button></h2></div>'
+            f'<div class="rolle" id="rolle-{k}"><ul>{fakt("Für wen", o["ziel"])}{fakt("Was passiert", o["was"])}{fakt("Wie lange", o["lange"])}'
+            f'<li class="reihe"><a class="brettli anfrage" href="mailto:{MAIL}?subject={quote(o["betreff"])}">{SCHLAUFE}{SCHLAUFE}<span><b>{o["knopf"]}</b><span>{MAIL}</span></span></a></li>'
+            f'<li class="reihe etikett">{SCHLAUFE}<span>{o["status"][1]}</span></li></ul></div></div>')
+
+
+STUHLBILD = {'supervision': ('apri', 'Korallenrote Stühle in einem offenen Halbkreis'), 'zu-gast': ('apri', 'Zwei korallenrote Stühle an einem kleinen Tisch')}
 
 # ---------- Seitenköpfe ----------
 stift = re.search(r'<svg class="stift".*?</svg>', t[t.index('id="lesestoff"'):], re.S)[0]
@@ -111,6 +119,10 @@ for s in SEITEN:
     titel = re.sub(r'\{(.*?)\}', lambda m: f'<span class="m">{k}{m[1]}</span>', s['titel'])
     sprung = ''.join(f'<li><a href="#{x}">{ANGEBOTE[x]["titel"]}</a>{status(ANGEBOTE[x])}</li>' for x in s['angebote']) if len(s['angebote']) > 1 else ''
     einzel = f'<p class="kopfstand">{status(ANGEBOTE[s["angebote"][0]])}</p>' if not sprung else ''
+    if 'bild' in s:   # neue Art: Bild und eine Frage statt Liste und Status
+        b = s['bild']
+        koepfe += marke(s['id'], f'<section class="band seitenkopf bildkopf {s["farbe"]}" id="kopf-{s["id"]}" data-auf="{s["id"]}"><div class="in"><div><h1>{titel}</h1><p class="lead">{s["lead"]}</p><p class="kfrage">{s["frage"]}</p></div><svg data-bild="{b[0]}" viewBox="{b[1]}" role="img" aria-label="{b[2]}"></svg></div></section>')
+        continue
     koepfe += marke(s['id'], f'<section class="band seitenkopf {s["farbe"]}" id="kopf-{s["id"]}" data-auf="{s["id"]}"><div class="in"><h1>{titel}</h1><p class="lead">{s["lead"]}</p>' + (f'<ul class="sprung">{sprung}</ul>' if sprung else einzel) + '</div></section>')
 
 
@@ -130,7 +142,21 @@ extra = {
     'essays': band('essays', angebot('essays')),
     'laden': band('laden', angebot('laden')),
 }
-WO = [('workshops', 'start,workshops'), ('supervision', 'start'), ('fach', 'start'), ('raum', 'start,coaches'), ('unterwegs', 'start,unterwegs'), ('coaches', 'start,coaches'),
+_i = t.index('<article class="mit t-creme" id="grenzen">')
+_ganz = re.search(r'<details class="ganz">.*?</details><a class="btn"[^>]*>.*?</a></details>', t[_i:], re.S)[0]
+_ganz = re.sub(r'<a class="btn" href="mailto[^>]*>Workshop für mein Team anfragen</a></details>$', '</details>', _ganz)
+_finger = re.search(r'<svg class="finger".*?</svg>', t[_i:], re.S)[0]
+_leer = ''.join(re.findall(r'<article class="leer">.*?</article>', t[_i:], re.S)[:2])
+_inputs = re.search(r'<div class="inputs">.*?</details></div>', t[_i:], re.S)[0]
+_inputs = re.sub(r'(id="|url\(#)', r'\g<1>ws-', _inputs)
+bei, scham = ANGEBOTE['bei-sich-bleiben'], ANGEBOTE['umgang-mit-scham']
+extra['workshops'] = marke('workshops',
+    f'<section class="band t-creme wseite" id="bei-sich-bleiben" data-auf="workshops"><div class="in"><div class="wtext"><p class="wgross">{bei["anlass"]}</p>{_ganz}</div>{faktentafel("bei-sich-bleiben", bei["kurz"])}</div></section>'
+    '<section class="band puder probierraum" data-auf="workshops"><div class="in"><h2>Mein Raum</h2><p class="lead"><i>(Mit einem Seil legst du deinen eigenen Raum. Wie viel Platz brauchst du?)</i></p>'
+    '<svg id="raumbild" viewBox="0 0 800 590" role="img" aria-label="Eine Figur steht in ihrem Seilkreis"></svg><label class="regler"><span><i>(eng)</i></span><input type="range" id="raumregler" min="0" max="100" value="34" aria-label="Grösse des Seilkreises"><span><i>(weit)</i></span></label></div></section>'
+    f'<section class="band t-creme wseite wumgekehrt" id="umgang-mit-scham" data-auf="workshops"><div class="in"><div class="wtext">{_finger}<p class="wgross">{scham["anlass"]}</p><p class="querlink"><a href="#schulbesuche">Für Schulen: Schulbesuche zu spezifischen Themen (Idee)</a></p></div>{faktentafel("umgang-mit-scham", "<i>(Für Klassen, Gruppen und Teams)</i>")}</div></section>'
+    f'<section class="band t-creme weitere" data-auf="workshops"><div class="in"><div class="chat">{_leer}</div>{_inputs}</div></section>')
+WO = [('workshops', 'start'), ('supervision', 'start'), ('fach', 'start'), ('raum', 'start,coaches'), ('unterwegs', 'start,unterwegs'), ('coaches', 'start,coaches'),
       ('gast', 'start,zu-gast'), ('lesestoff', 'start,essays'), ('laedeli', 'start,laden'), ('ich', 'start')]
 m0 = t.index('<main>') + 6
 for sid, wo in WO:
@@ -139,7 +165,7 @@ for sid, wo in WO:
     h = t[a:b]
     assert h.count('<section') == 1, sid
     h = h.replace('<section', f'<section data-auf="{wo.replace(",", " ")}"', 1)
-    vor = {'workshops': '', 'raum': extra['coaches'], 'supervision': extra['supervision'], 'unterwegs': extra['unterwegs'], 'gast': extra['zu-gast'], 'lesestoff': extra['essays'], }.get(sid, '')
+    vor = {'workshops': extra['workshops'], 'raum': extra['coaches'], 'supervision': extra['supervision'], 'unterwegs': extra['unterwegs'], 'gast': extra['zu-gast'], 'lesestoff': extra['essays'], }.get(sid, '')
     nach = marke('coaches', FREI) if sid == 'raum' else extra['laden'] if sid == 'laedeli' else ''
     t = t[:a] + vor + marke(wo, h) + nach + t[b:]
 t = t.replace('<main>', '<main>' + marke('start', einstiege) + koepfe, 1)
@@ -168,11 +194,10 @@ for h in (hole('workshops', r'<h2 class="gruppe haupt">.*?</h2>'), hole('worksho
     drin('workshops', h, nur('start', h))
 h = hole('grenzen', r'<p><b>Workshop kurz.*?</b></p>')
 drin('workshops', h, nur('start', h))
-drin('workshops', '<details class="ganz"><summary>Zum Workshop', nur('seite', '<div class="karteifakten" id="bei-sich-bleiben">' + fakten(ANGEBOTE['bei-sich-bleiben']) + '</div>') + '<details class="ganz"><summary>Zum Workshop')
 h = hole('workshops', r'<p>Wie kann ich als junger Mensch.*?</p><p class="unterzeile lehr">.*?</p>')
 p1, p2 = h.split('</p>', 1)
 p1 += '</p>'
-drin('workshops', h, nur('start', p1) + nur('start', p2) + nur('seite', '<div class="karteifakten" id="umgang-mit-scham">' + fakten(ANGEBOTE['umgang-mit-scham']) + '<p class="querlink"><a href="#schulbesuche">Für Schulen: Schulbesuche zu spezifischen Themen (Idee)</a></p></div>'))
+drin('workshops', h, nur('start', p1) + nur('start', p2))
 # Supervision: auf der Unterseite bleiben nur die Lampen
 i = t.index('id="supervision"', m0)
 h = hole('supervision', r'<div class="in zwei"><div>.*?</div></div>')
@@ -242,20 +267,25 @@ e(" return LS.tint([[352,398,.42,1]", " const ROLLI=roll?rollstuhlfrei(660,566,.
 e("const BSB=BILD.beisich", r'''// ---- Stühle in Koralle: auf jeder Seite ein ruhiges Bild ----
 const korall=t=>t.replace(/var\(--blau\)|#0f505c/g,'#ff8f66').replace(/#5b9aa1|#7cc8c3/g,'#ffd2bf').replace(/#04252b/g,'#b9512b').replace(/#0a434e/g,'#ee7850'),
  // Stuhl mit den Füssen auf y; a dreht ihn nach links (-) oder rechts (+)
- kstuhl=(x,y,s=1,a=0)=>`<g transform="translate(${x} ${y}) matrix(${(s*(1-Math.abs(a)*.3)).toFixed(3)} ${(s*a*.16).toFixed(3)} 0 ${s} 0 0) translate(-100 -298)">${korall(stuhlfein())}</g>`,
+ kstuhl=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s}) translate(-100 -298)">${korall(stuhlfein())}</g>`,
+ // zwei Stühle aufeinander, einer steht Kopf; alles liegt in einem Seilkreis
+ kstapel=(x,y,s)=>kstuhl(x,y,s)+kstuhl(x+4*s,y-64*s,s),kkopf=(x,y,s)=>`<g transform="translate(${x} ${y}) rotate(180) scale(${s}) translate(-100 -1)">${korall(stuhlfein())}</g>`,
+ imseil=(cx,cy,rx,ry,w,inhalt)=>{const id='se'+gfNr++,r=seilfein(Array.from({length:121},(_,i)=>{const t=-2.2+i/120*Math.PI*2;return[cx+Math.cos(t)*rx,cy+Math.sin(t)*ry]}),w);return r+inhalt+`<clipPath id="${id}"><rect x="${cx-rx-40}" y="${cy}" width="${rx*2+80}" height="${ry+40}"/></clipPath><g clip-path="url(#${id})">${r}</g>`},
  kschatten=(x,y,s=1,f='#083f49')=>`<ellipse cx="${x}" cy="${y-4*s}" rx="${104*s}" ry="${15*s}" fill="${f}" opacity=".09"/>`,
  schuh4=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-15-30H10V-13C24-11 33-5 33 7H-17V-30Z" fill="#083f49" stroke="#083f49" stroke-width="3" stroke-linejoin="round"/><path d="M-15-22H9M1-9L9-13M7-5L15-10" stroke="#fffaf4" stroke-width="2.6" stroke-linecap="round"/><rect x="-20" y="7" width="56" height="7" rx="3.5" fill="#fffaf4" stroke="#083f49" stroke-width="2"/><g fill="#ff8f66" stroke="#083f49" stroke-width="3"><circle cx="-9" cy="21" r="8"/><circle cx="25" cy="21" r="8"/></g><path d="M34 8L43 15 36 20Z" fill="#ff8f66"/></g>`,
  rollstuhlfrei=(x,y,s)=>`<g transform="translate(${x} ${y}) rotate(-5) scale(${s}) translate(-100 -298)">${schuh4(56,286,.8)}${schuh4(143,286,.8)}${korall(stuhlfein())}${schuh4(20,300)}${schuh4(180,300)}<path d="M-52 96H-8M-78 156H-16M-58 216H-14" fill="none" stroke="#083f49" stroke-width="5" stroke-linecap="round" opacity=".35"/></g>`;
 const mini=(l,um=.0)=>l.map(q=>kschatten(q[0],q[1],q[2])).join('')+l.map(q=>kstuhl(...q)).join('');
 Object.assign(BILD,{wegrollen:()=>LS.weg(1),
- 'k-workshops':()=>kschatten(246,150,.42)+mini([[62,136,.42,.4],[138,152,.48,-.25]])+`<g transform="translate(246 150) rotate(-90) scale(.4) translate(-14 -150)">${korall(stuhlfein(1))}</g>`,
- 'k-supervision':()=>mini([[160,110,.3,0],[106,118,.33,.4],[214,118,.33,-.4],[56,152,.43,.75],[264,152,.43,-.75]]),
- 'k-coaching':()=>mini([[104,152,.48,.55],[216,152,.48,-.55]]),
- 'st-workshops':()=>{const l=[[110,330,.78,.55],[300,392,.98,-.3],[520,322,.76,0],[705,398,1.02,.3],[895,334,.8,-.5]];return l.map(q=>kschatten(q[0],q[1],q[2])).join('')+kschatten(1130,392,1.1)+l.sort((a,b)=>a[1]-b[1]).map(q=>kstuhl(...q)).join('')+`<g transform="translate(1130 392) rotate(-90) scale(.84) translate(-14 -150)">${korall(stuhlfein())}</g>`},
- 'st-supervision':()=>{const l=[[650,262,.62,0],[478,278,.68,.35],[822,278,.68,-.35],[322,322,.8,.6],[978,322,.8,-.6],[212,396,.96,.85],[1088,396,.96,-.85]];return l.map(q=>kschatten(q[0],q[1],q[2])).join('')+l.map(q=>kstuhl(...q)).join('')},
- 'st-zu-gast':()=>kschatten(470,396,1)+kschatten(830,396,1)+kschatten(650,398,.8)+kstuhl(470,396,1.06,.45)+kstuhl(830,396,1.06,-.45)+`<path d="M650 262V388" stroke="#083f49" stroke-width="13"/><path d="M606 394C620 376 680 376 694 394" fill="none" stroke="#083f49" stroke-width="11" stroke-linecap="round"/><ellipse cx="650" cy="256" rx="92" ry="20" fill="#083f49"/><ellipse cx="650" cy="251" rx="92" ry="20" fill="#0f505c"/>`+[[622,1],[678,0]].map(([x,h])=>`<path d="M${x-15} 222H${x+15}L${x+12} 250Q${x} 256 ${x-12} 250Z" fill="${h?'#fffaf4':'#b9e2de'}" stroke="#083f49" stroke-width="2.5"/>`).join(''),
+ 'k-workshops':()=>imseil(160,132,146,25,5.5,kschatten(108,144,.4)+kschatten(220,144,.4)+kstapel(104,142,.42)+kkopf(220,142,.42)),
+ 'k-supervision':()=>mini([[160,102,.28],[106,110,.31],[214,110,.31],[40,150,.41],[280,150,.41]]),
+ 'k-coaching':()=>mini([[104,152,.48],[216,152,.48]]),
+ 'st-workshops':()=>imseil(500,408,450,72,15,kschatten(330,426,1.18)+kschatten(690,426,1.18)+kstapel(322,424,1.16)+kkopf(690,424,1.16)),
+ 'st-supervision':()=>{const l=[[650,258,.6],[500,270,.66],[800,270,.66],[338,304,.78],[962,304,.78],[152,386,.96],[1148,386,.96]];return l.map(q=>kschatten(q[0],q[1],q[2])).join('')+l.map(q=>kstuhl(...q)).join('')},
+ 'st-zu-gast':()=>kschatten(470,396,1)+kschatten(830,396,1)+kschatten(650,398,.8)+kstuhl(470,396,1.06)+kstuhl(830,396,1.06)+`<path d="M650 262V388" stroke="#083f49" stroke-width="13"/><path d="M606 394C620 376 680 376 694 394" fill="none" stroke="#083f49" stroke-width="11" stroke-linecap="round"/><ellipse cx="650" cy="256" rx="92" ry="20" fill="#083f49"/><ellipse cx="650" cy="251" rx="92" ry="20" fill="#0f505c"/>`+[[622,1],[678,0]].map(([x,h])=>`<path d="M${x-15} 222H${x+15}L${x+12} 250Q${x} 256 ${x-12} 250Z" fill="${h?'#fffaf4':'#b9e2de'}" stroke="#083f49" stroke-width="2.5"/>`).join(''),
  'st-coaches':()=>{const q=(a,b,c,d,e0,n=50)=>Array.from({length:n+1},(_,i)=>{const t=i/n*Math.PI*2+e0;return[a+Math.cos(t)*c,b+Math.sin(t)*d]});return kschatten(280,404,1.25)+kstuhl(280,404,1.3)+[[226,118,40,86,-1.4],[238,126,44,94,-1.2],[250,120,40,88,-1.5]].map(r=>seilfein(q(...r),13)).join('')+seilfein([[246,210],[252,250],[240,290],[250,326],[244,352]],13)}});
 const BSB=BILD.beisich''')
+e("{const f=$('.finger');if(f&&!ruhig", "$$('.finger').forEach(f=>{if(!ruhig")
+e("{threshold:.45});io.observe(f)}}", "{threshold:.45});io.observe(f)}})")
 # Bausteine laufen nur, wenn ihr Element auf der Seite steht
 WACHE = [("$('#platte').onclick=", "if($('#platte'))"), ("{const s=$('#zweikarten')", "if($('#zweikarten'))"), ("{const F=[", "if($('#kioskseite'))"), ("{const k=$('#platz')", "if($('#platz'))"),
          ("{const k=$('#shopper')", "if($('#shopper'))"), ("{const k=$('#kassette')", "if($('#kassette'))"), ("{const s=$('#traeger')", "if($('#traeger'))"), ("{const TH=", "if($('.muesterli'))"), ("{const k=$('#kreis')", "if($('#kreis'))")]
@@ -264,17 +294,19 @@ for a, w in WACHE:
 i = t.index("// «& allerlei»: kleiner Wegweiser")
 j = t.index('\n// ', i + 10)
 t = t[:i] + r'''// «& mehr.»: das Seil mit den Zetteln
-{const w=$('#tafelwerk');if(w){let uhr=0;const reihen=()=>[...w.querySelectorAll('.reihe')].filter(x=>x.offsetHeight);
+$$('.tafelwerk').forEach(w=>{let uhr=0;const reihen=()=>[...w.querySelectorAll('.reihe')].filter(x=>x.offsetHeight);
  // Bambeln: jede Reihe hängt an der oberen, der Schwung wandert nach unten und klingt aus
  const schwing=(A=3.2,dauer=4.6)=>{if(ruhig)return;const r=reihen(),h=r.map(x=>x.offsetHeight),n=r.length,t0=performance.now(),lauf=++uhr;const bild=t=>{if(lauf!==uhr)return;const s=(t-t0)/1000;if(s>dauer){r.forEach(x=>x.style.transform='');return}let x=0;const aus=Math.exp(-1.05*s)*Math.min(1,(dauer-s)/1.2);r.forEach((e,i)=>{const a=A*(.35+.65*i/Math.max(1,n-1))*aus*Math.sin(5*s-i*.42);e.style.transform=`translateX(${x.toFixed(2)}px) rotate(${a.toFixed(3)}deg)`;x-=h[i]*Math.sin(a*Math.PI/180)});requestAnimationFrame(bild)};requestAnimationFrame(bild)};
  // Ausrollen: die Höhe wächst, ein Brett nach dem anderen klappt herunter
- const roll=(z,knopf,auf)=>{if(z.dataset.laeuft)return;knopf.setAttribute('aria-expanded',auf);if(ruhig||!z.animate){z.hidden=!auf;return}z.dataset.laeuft=1;uhr++;reihen().forEach(x=>x.style.transform='');z.hidden=false;const H=z.offsetHeight,r=[...z.querySelectorAll('.reihe')].filter(x=>x.offsetHeight),T=260+r.length*190;
-  r.forEach((x,i)=>x.animate(auf?[{transform:'perspective(900px) rotateX(-96deg)',opacity:0},{opacity:1,offset:.25},{transform:'perspective(900px) rotateX(16deg)',offset:.72},{transform:'none',opacity:1}]:[{transform:'none',opacity:1},{transform:'perspective(900px) rotateX(-96deg)',opacity:0}],{duration:auf?460:240,delay:(auf?i:r.length-1-i)*(auf?190:70),easing:'cubic-bezier(.3,.7,.4,1)',fill:'backwards'}));
+ const roll=(z,knopf,auf)=>{if(z.dataset.laeuft)return;knopf.setAttribute('aria-expanded',auf);if(ruhig||!z.animate){z.hidden=!auf;return}z.dataset.laeuft=1;uhr++;reihen().forEach(x=>x.style.transform='');z.hidden=false;const H=z.offsetHeight,r=[...z.querySelectorAll('.reihe')].filter(x=>x.offsetHeight),takt=r.length>5?120:190,T=260+r.length*takt;
+  r.forEach((x,i)=>x.animate(auf?[{transform:'perspective(900px) rotateX(-96deg)',opacity:0},{opacity:1,offset:.25},{transform:'perspective(900px) rotateX(16deg)',offset:.72},{transform:'none',opacity:1}]:[{transform:'none',opacity:1},{transform:'perspective(900px) rotateX(-96deg)',opacity:0}],{duration:auf?460:240,delay:(auf?i:r.length-1-i)*(auf?takt:70),easing:'cubic-bezier(.3,.7,.4,1)',fill:'backwards'}));
   z.style.overflow='clip';z.style.overflowClipMargin='60px';z.animate([{height:auf?'0px':H+'px'},{height:auf?H+'px':'0px'}],{duration:auf?T:r.length*70+200,easing:auf?'linear':'ease-in'}).onfinish=()=>{z.style.overflow='';delete z.dataset.laeuft;if(!auf)z.hidden=true;schwing(auf?3.4:1.6,auf?5:2.6)}};
- const t=$('#tafel'),m=$('#undmehr'),r1=$('#rolle1'),r2=$('#rolle2');t.onclick=()=>roll(r1,t,r1.hidden);m.onclick=()=>roll(r2,m,r2.hidden);
+ const knoepfe=[...w.querySelectorAll('[aria-controls]')],t=knoepfe[0],r1=document.getElementById(t.getAttribute('aria-controls'));knoepfe.forEach(k=>{const z=document.getElementById(k.getAttribute('aria-controls'));k.onclick=()=>roll(z,k,z.hidden)});
  // «Angebote entdecken» oben rollt die Tafel gleich aus
- $$('a[href="#angebote"]').forEach(a=>a.addEventListener('click',()=>{if(r1.hidden)setTimeout(()=>roll(r1,t,true),ruhig?0:650)}));
- if(!ruhig&&'IntersectionObserver'in window){const io=new IntersectionObserver(l=>{if(l[0].isIntersecting){io.disconnect();schwing(4.5,3.6)}},{threshold:.6});io.observe(t)}}}
+ if(w.id==='tafelwerk')$$('a[href="#angebote"]').forEach(a=>a.addEventListener('click',()=>{if(r1.hidden)setTimeout(()=>roll(r1,t,true),ruhig?0:650)}));
+ if(!ruhig&&'IntersectionObserver'in window){const auto='auto'in w.dataset;if(auto){r1.hidden=true;t.setAttribute('aria-expanded',false)}const io=new IntersectionObserver(l=>{if(l.some(x=>x.isIntersecting)){io.disconnect();auto?setTimeout(()=>{if(r1.hidden)roll(r1,t,true)},280):schwing(4.5,3.6)}},{threshold:.6});io.observe(t)}});
+// Mein Raum: den Seilkreis enger und weiter ziehen, das Gesicht verändert sich mit
+{const r=$('#raumregler'),s=$('#raumbild');if(r){const mal=()=>{const v=r.value/100,a=118+v*256,h=28+v*70,P=Math.PI,m=v<.16?'oh':v<.34?'zweifel':v<.52?'nachdenklich':v<.76?'ruhig':'freut',ring=(x,z)=>{const p=[];for(let i=0;i<=40;i++){const t=x+(z-x)*i/40;p.push([400+Math.cos(t)*a,474+Math.sin(t)*h])}return W.seil(p,15,1,1)};s.innerHTML=ring(P*.98,P*2.02)+B(200,0,1,W.mensch('nein','ruhe',{m}))+ring(-.06,P+.06)};r.oninput=mal;mal()}}
 // Zwei getrennte Anmeldungen. Entwurf: verschickt und speichert nichts.
 $$('.zugangform').forEach(f=>f.onsubmit=e=>{e.preventDefault();f.querySelector('.antwort2').textContent='Entwurf: Hier wird noch nichts verschickt oder gespeichert.'});
 $$('[data-oben]').forEach(a=>a.onclick=e=>{e.preventDefault();e.stopPropagation();scrollTo({top:0,behavior:ruhig?'instant':'smooth'})});''' + t[j:]
@@ -294,19 +326,25 @@ CSS = '''
 [data-auf][hidden]{display:none!important}body:not(.unterseite) .nur-seite,.unterseite .nur-start{display:none!important}
 .unterseite .oben45{min-height:0;height:auto;overflow:visible;z-index:9}.einstieg h1{font-size:clamp(34px,4.5vw,67px)!important}.einstieg .fassung{padding-top:clamp(12px,1.2vw,20px)}@media(max-width:600px){.einstieg h1{font-size:min(7.5vw,46px)!important}}.fassung .lead+.lead{margin-top:12px}
 .nurton{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.einstiege{overflow:clip}.tafelwerk{width:min(100%,640px);margin:0 auto}.reihe{position:relative;transform-origin:50% 0;will-change:transform}.hangschild{transform-origin:50% 3%}.aufhaenger{display:block;width:100%;height:auto;margin-bottom:-4px;position:relative;z-index:2;pointer-events:none;overflow:visible}.hangschild h2{margin:0;max-width:none;font-size:inherit;letter-spacing:0;line-height:inherit}
-.tafel{appearance:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 18px;width:100%;margin-top:-10px;padding:clamp(34px,5vw,48px) clamp(24px,5vw,46px) clamp(28px,4.4vw,42px);border:0;border-radius:22px;background:#083f49;color:#fffaf4;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}.ttitel{font:800 clamp(31px,5.4vw,58px)/1 Bricolage,sans-serif;letter-spacing:-.042em;text-wrap:balance}.ttitel .punkt{display:inline-block}.thinweis{grid-column:1;font:500 clamp(16px,2vw,19px)/1.4 Figtree,sans-serif;letter-spacing:0;text-wrap:balance}.tafel .mpfeil{grid-column:2;grid-row:1/3}.tafel:focus-visible,.brettli:focus-visible{outline:3px solid #ff8f66;outline-offset:4px}
+.tafel{appearance:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 18px;width:100%;margin-top:-10px;padding:clamp(34px,5vw,48px) var(--einzug) clamp(28px,4.4vw,42px);border:0;border-radius:22px;background:#083f49;color:#fffaf4;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}.ttitel{font:800 clamp(31px,5.4vw,58px)/1 Bricolage,sans-serif;letter-spacing:-.042em;text-wrap:balance}.ttitel .punkt{display:inline-block}.thinweis{grid-column:1;font:500 clamp(16px,2vw,19px)/1.4 Figtree,sans-serif;letter-spacing:0;text-wrap:balance}.tafel .mpfeil{grid-column:2;grid-row:1/3}.tafel:focus-visible,.brettli:focus-visible{outline:3px solid #ff8f66;outline-offset:4px}
 .mpfeil{display:block;flex:none;width:clamp(46px,6vw,62px);height:auto;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}[aria-expanded=true]>.mpfeil{transform:rotate(180deg)}
-.rolle[hidden]{display:none}.rolle ul{list-style:none;margin:0;padding:0}.rolle .reihe{padding-top:14px}
-.brettli{appearance:none;position:relative;display:flex;align-items:center;gap:clamp(16px,3.4vw,34px);width:100%;min-height:118px;padding:clamp(22px,3vw,28px) clamp(20px,4vw,40px);border:0;border-radius:20px;background:var(--gischt);color:var(--blau);text-align:left;text-decoration:none;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}.haupt2{background:var(--apri)}.haupt3{background:var(--wasser)}
-.schlaufe{position:absolute;left:12%;top:-30px;width:22px;height:46px;margin-left:-11px;z-index:2;overflow:visible;pointer-events:none}.schlaufe+.schlaufe{left:88%}.halbbrett .schlaufe{left:20%}.halbbrett .schlaufe+.schlaufe{left:80%}
+.rolle[hidden]{display:none}.rolle ul{list-style:none;margin:0;padding:0}.rolle .reihe{padding-top:19px}
+.brettli{appearance:none;position:relative;display:flex;align-items:center;gap:clamp(16px,3.4vw,34px);width:100%;min-height:118px;padding:clamp(22px,3vw,28px) var(--einzug);border:0;border-radius:20px;background:var(--gischt);color:var(--blau);text-align:left;text-decoration:none;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}.haupt2{background:var(--apri)}.haupt3{background:var(--wasser)}
+.schlaufe{position:absolute;left:5%;top:-35px;width:22px;height:50px;margin-left:-11px;z-index:2;overflow:visible;pointer-events:none}.schlaufe+.schlaufe{left:95%}.tafelwerk{--einzug:clamp(38px,6.6vw,56px)}.wseite .tafelwerk{--einzug:clamp(38px,3.6vw,50px)}
 .bbild{display:block;flex:none;width:clamp(104px,26vw,190px);height:auto;overflow:visible}.btext{display:flex;flex-direction:column;gap:5px;text-wrap:balance}.brettli b{font:800 clamp(24px,4vw,34px)/1.04 Bricolage,sans-serif;letter-spacing:-.036em}.btext>span:not(.punkt),.btext small{font:500 clamp(16px,2vw,18px)/1.36 Figtree,sans-serif;letter-spacing:0}.btext small{font-style:italic}
-.paarreihe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.halbbrett{min-height:0;padding:24px clamp(15px,3vw,26px) 22px;border-radius:16px;align-items:flex-start}.halbbrett b{font-size:clamp(20px,2.8vw,26px)}.paarreihe:nth-child(odd) .halbbrett:last-child,.paarreihe:nth-child(3) .halbbrett:first-child{background:var(--apri)}.paarreihe:nth-child(2) .halbbrett:first-child{background:var(--puder)}.paarreihe:nth-child(3) .halbbrett:last-child{background:var(--puder)}
+.schlank{min-height:0;padding:20px var(--einzug) 19px;border-radius:16px}.schlank .btext{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:baseline;gap:4px 24px;width:100%}.brettli.schlank b{font-size:clamp(21px,3.2vw,28px)}#rolle2 li:nth-child(3n+2) .schlank{background:var(--apri)}#rolle2 li:nth-child(3n) .schlank{background:var(--puder)}@media(max-width:560px){.schlank{padding-block:17px 16px}.schlank .btext{grid-template-columns:minmax(0,1fr)}}
 .undmehr{justify-content:space-between;min-height:104px;background:#fff;box-shadow:inset 0 0 0 3px var(--blau)}.undmehr>span{position:relative;isolation:isolate;font:800 clamp(34px,5.6vw,54px)/1.1 Bricolage,sans-serif;letter-spacing:-.038em}.undmehr .punkt{display:inline-block}.undmehr .stift{transition:fill .25s,fill-opacity .25s}
 @media(hover:hover){.undmehr:hover .stift{fill:#7cc8c3;fill-opacity:1}.tafel:hover .mpfeil,.undmehr:hover .mpfeil{transform:translateY(5px)}[aria-expanded=true]:hover>.mpfeil{transform:rotate(180deg) translateY(5px)!important}a.brettli b{transition:color .2s}a.brettli:hover b{text-decoration:underline;text-decoration-color:#ff7d9b;text-decoration-thickness:4px;text-underline-offset:5px}}.undmehr:active .stift{fill:#7cc8c3;fill-opacity:1}
 @media(prefers-reduced-motion:no-preference){[aria-expanded=false]>.mpfeil{animation:tippmich 2.8s ease-in-out infinite}@keyframes tippmich{0%,60%,100%{transform:none}72%{transform:translateY(7px)}84%{transform:translateY(-2px)}}}
+@media(max-width:560px){a.brettli,.fakt{padding-right:22px!important}}.bildkopf .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,50px);align-items:center}.bildkopf svg:not(.stift){display:block;width:100%;height:auto;overflow:visible}.kfrage{margin:clamp(22px,2.6vw,40px) 0 0;font:800 clamp(25px,2.7vw,40px)/1.12 Bricolage,sans-serif;letter-spacing:-.034em;text-wrap:balance}.seitenkopf.bildkopf{padding-bottom:clamp(50px,6vw,90px)}
+.wseite .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(34px,5vw,90px);align-items:start}.wseite{overflow:clip;scroll-margin-top:10px}.wtext{padding-top:clamp(0px,7vw,110px)}.wgross{margin:0;font:800 clamp(24px,2.3vw,35px)/1.16 Bricolage,sans-serif;letter-spacing:-.032em;text-wrap:pretty}.wtext details.ganz{margin-top:28px}.wseite .tafelwerk{width:100%}.wseite .ttitel{font-size:clamp(31px,3.7vw,52px)}.wseite .thinweis{font-style:normal}.wtext .finger{display:block;width:min(58%,230px);height:auto;margin:0 0 26px}.wtext .querlink{margin-top:18px}.wumgekehrt .wtext{order:2}
+.fakt{display:block;cursor:default;min-height:0;padding:28px var(--einzug) 24px}.fakt>b{display:block;font-size:clamp(22px,2vw,28px)}.fakt>span{display:block;margin-top:6px;font-size:clamp(17px,1.3vw,19px);line-height:1.42}.rolle li:nth-child(2) .fakt{background:var(--apri)}.rolle li:nth-child(3) .fakt{background:var(--wasser)}.brettli.anfrage{background:#ff8f66;min-height:0;padding:28px var(--einzug) 24px}.anfrage>span{display:block}.anfrage b{display:block;font-size:clamp(22px,2vw,28px)}.anfrage b+span{display:block;margin-top:5px;font-size:17px;text-decoration:underline;text-underline-offset:.2em}
+.etikett .schlaufe{left:80%}.etikett>span{display:block;width:fit-content;margin-left:80%;transform:translateX(-50%);white-space:nowrap;padding:20px 24px 13px;border-radius:12px;background:#fffaf4;box-shadow:inset 0 0 0 3px var(--blau);font:800 18px/1.1 Bricolage,sans-serif;letter-spacing:-.02em}
+.probierraum{text-align:center}.probierraum .lead{margin:16px auto 0}.probierraum svg#raumbild{display:block;width:min(100%,720px);height:auto;margin:clamp(6px,1vw,16px) auto 0;overflow:visible}.regler{display:flex;align-items:center;gap:16px;width:min(100%,520px);margin:18px auto 0;font-size:18px}.regler input{flex:1;appearance:none;-webkit-appearance:none;height:48px;margin:0;background:none;cursor:pointer}.regler input::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:repeating-linear-gradient(115deg,#fbeccd 0 7px,#d9bb88 7px 9px);box-shadow:0 0 0 2px #d3b078}.regler input::-moz-range-track{height:12px;border-radius:9px;background:repeating-linear-gradient(115deg,#fbeccd 0 7px,#d9bb88 7px 9px);box-shadow:0 0 0 2px #d3b078}.regler input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-16px;border:4px solid var(--blau);border-radius:50%;background:#ff8f66}.regler input::-moz-range-thumb{width:36px;height:36px;border:4px solid var(--blau);border-radius:50%;background:#ff8f66}.regler input:focus-visible{outline:3px solid var(--blau);outline-offset:4px;border-radius:30px}
+.weitere .chat{margin-top:0}
 .titellink{color:inherit;text-decoration:none}.titellink:focus-visible{outline:3px solid var(--blau);outline-offset:6px;border-radius:8px}.titellink .stift{transition:fill .25s,fill-opacity .25s}@media(hover:hover){.titellink:hover .stift{fill:#7cc8c3;fill-opacity:1}}
 .stuhlband{padding-block:clamp(36px,5vw,80px)}.stuhlband svg{display:block;width:min(92%,1100px);margin-inline:auto;height:auto;overflow:visible}
-@media(max-width:1100px){}@media(max-width:800px){.fassung .lead,.lead{font-size:17px}.stuhlband svg{width:112%;margin-left:-6%}}@media(max-width:340px){.bbild{width:84px}.brettli{gap:12px;padding-inline:14px}.brettli b{font-size:21px}}@media(max-width:560px){.stuhlband{overflow:clip}}
+@media(max-width:1100px){}@media(max-width:800px){.bildkopf .in,.wseite .in{grid-template-columns:minmax(0,1fr)}.wtext{padding-top:0}.wumgekehrt .wtext{order:0}.kfrage{margin-top:20px}.fassung .lead,.lead{font-size:17px}.stuhlband svg{width:112%;margin-left:-6%}}@media(max-width:340px){.bbild{width:84px}.brettli{gap:12px}.tafelwerk{--einzug:32px!important}.brettli b{font-size:21px}}@media(max-width:560px){.stuhlband{overflow:clip}}
 .einstiege .lead{margin-top:18px}.einstiege .lead+.lead{margin-top:4px}
 .kacheln{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.3vw,20px);margin-top:clamp(28px,3.4vw,52px)}.kachel{grid-column:span 3;display:flex;flex-direction:column;gap:6px;min-height:200px;padding:clamp(20px,1.8vw,28px);border-radius:28px;color:var(--blau);text-decoration:none;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}.kachel:nth-child(n+5){grid-column:span 4}.kachel b,.vorschau b{font:800 clamp(23px,2vw,31px)/1.06 Bricolage,sans-serif;letter-spacing:-.035em}.kachel.apri,.seitenkopf.apri{background:var(--apri)}
 .staende{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:16px}.stand{display:inline-flex;align-items:center;gap:7px;font:700 15px/1.25 Figtree,sans-serif;letter-spacing:0;padding:5px 12px 6px;border-radius:99px;background:#fffaf4;color:var(--blau);box-shadow:inset 0 0 0 1.5px #083f4933}.stand::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:2px solid var(--blau)}.stand.da::before{background:var(--blau)}.stand.anfrage::before{background:#ff8f66;border-color:#ff8f66}.stand.idee{box-shadow:none;outline:1.5px dashed #083f4980;outline-offset:-1.5px}.stand+.stand{margin-left:0}
@@ -329,17 +367,16 @@ CSS = '''
 '''
 i = t.index('</style>')
 t = t[:i] + CSS + t[i:]
-open(O + 'badi-v36.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
+open(O + 'badi-v37.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
 
 # ---------- Die echten Seiten ----------
-Z = O + 'badi-v36/'
-shutil.rmtree(Z, ignore_errors=True)
+Z = O + 'badi-v37/'
 G = Z + 'gemeinsam/'
 for d in ('fonts', 'bilder', 'ton'):
-    os.makedirs(G + d)
+    os.makedirs(G + d, exist_ok=True)
 for f in ('fonts/bricolage-grotesque.woff2', 'fonts/figtree.woff2', 'bilder/siebkorn.webp', 'bilder/valentin-badi.webp', 'ton/platte.mp3'):
     shutil.copy(O + f, G + f)
-shutil.copytree(O + 'icons-stuhl-v9', G + 'icons')
+shutil.copytree(O + 'icons-stuhl-v9', G + 'icons', dirs_exist_ok=True)
 i = t.index('<style>')
 j = t.index('</style>', i)
 open(G + 'coachery.css', 'w').write(t[i + 7:j].strip() + '\n')
