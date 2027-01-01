@@ -1,0 +1,81 @@
+# Alle Angebote an einem Ort. Vorschauen auf der Startseite und Detailseiten entstehen beide aus dieser Datei.
+# <i>(…)</i> = Vorschlag, noch zu prüfen.   Zeilen mit «OFFEN: …» = hier fehlt noch Text von Valentin.
+P = '<span class="punkt">.</span>'
+MAIL = 'kontakt@idechraft.ch'
+# Status: (Art, Text)   Arten: da = verfügbar, anfrage, plan, idee
+ANGEBOTE = {
+ 'bei-sich-bleiben': dict(
+  titel='Bei sich bleiben', kurz='Selbstfürsorgliche Grenzen setzen im Kontext von mehrdimensionalen Problemstellungen',
+  anlass='Wenn unterschiedliche Bedürfnisse, hohe Erwartungen und komplexe Lebenslagen aufeinandertreffen, können die eigenen Grenzen im Berufsalltag aus dem Blick geraten.',
+  ziel='Teams und Organisationen, Fachpersonen in der Sozialen Arbeit',
+  ablauf='Mit drei einfachen Tools erkunden Sie, wie Sie bewusst wählen, bei sich bleiben und Ihrem Gegenüber zugewandt begegnen können.<br><b>Kurz (60 Min.) · intensiv (3 Std.) · Input nach Absprache</b>',
+  status=('anfrage', 'Auf Anfrage'), knopf='Workshop für mein Team anfragen', betreff='Workshop Bei sich bleiben'),
+ 'umgang-mit-scham': dict(
+  titel='Umgang mit Scham', kurz='Wie kann ich als junger Mensch lernen, mit Scham umzugehen?',
+  anlass='Wie kann ich als junger Mensch lernen, mit Scham umzugehen?',
+  ziel='Jugendliche in Klassen und Gruppen, Lehrpersonen, Eltern, Vereine sowie Teams aus Schulen, Heimen und Institutionen, die junge Menschen begleiten',
+  ablauf='<i>(Interaktiver Workshop)</i><br>Dauer &amp; Kosten nach Absprache',
+  status=('anfrage', 'Auf Anfrage'), knopf='Workshop anfragen', betreff='Workshop Umgang mit Scham'),
+ 'fachbegleitung': dict(
+  titel='Fachbegleitung für Fachpersonen', kurz='Lösungsorientiert und mit systemischem Blick.',
+  anlass='Wenn ein Fall festgefahren ist oder die Beziehungsgestaltung in einer komplexen Problemstellung an Grenzen stösst',
+  ziel='Fachpersonen', ablauf='Wir schauen gemeinsam von aussen darauf. Lösungsorientiert und mit systemischem Blick.',
+  status=('da', 'Bereits verfügbar'), knopf='Fachbegleitung anfragen', betreff='Fachbegleitung'),
+ 'systemische-supervision': dict(
+  titel='Systemische Supervision', kurz='Ab Herbst 2027 · geplantes Angebot',
+  anlass='Wir schauen auf Fälle, Rollen, Teamentwicklung und Zusammenarbeit, damit neue Perspektiven entstehen, Reflexion stattfinden kann und ihr handlungsfähig und gesund bleibt.',
+  ziel='Führungspersonen und Teams, die professionell mit Menschen arbeiten – etwa in Sozialer Arbeit, Schule, Beratung, Pflege oder Polizei',
+  ablauf='<i>(Einzel-, Fall- und Teamsupervision)</i>', status=('plan', 'Geplant ab Herbst 2027'), knopf='Interesse melden', betreff='Supervision ab Herbst 2027'),
+ 'sozialberatung': dict(
+  titel='Externe betriebliche Sozialberatung', zusatz='Die «betriebliche Spitex»', kurz='Beratung für Mitarbeitende und Führungskräfte, auf Abruf oder vor Ort',
+  anlass='OFFEN: Anlass, 1 bis 2 Sätze', ziel='Unternehmen, ihre Mitarbeitenden und Führungskräfte',
+  ablauf='<i>(Nach einem ersten Gespräch wählen wir das passende Modell, siehe unten.)</i>',
+  status=('plan', 'Pilotbetrieb in Vorbereitung'), knopf='Pilotbetrieb besprechen', betreff='Externe betriebliche Sozialberatung',
+  aufgaben=['Beratung bei persönlichen und familiären Belastungen', 'Finanzielle Schwierigkeiten und Sozialversicherungsfragen', 'Konflikte am Arbeitsplatz', 'Umgang mit Überlastung und Stress',
+            'Unterstützung bei der Rückkehr nach Krankheit', 'Beratung von Führungskräften bei herausfordernden Situationen', 'Vermittlung an geeignete Fachstellen', 'Präventionsangebote und Workshops'],
+  modelle=[('Auf Abruf', 'Beratung nach individuellem Bedarf'), ('Sprechstunde', 'Ein halber Tag pro Monat vor Ort'), ('Jahreskontingent', 'Vereinbarte Beratungsstunden für Mitarbeitende und Führungskräfte')],
+  hinweis=('Vertraulichkeit, 2 bis 3 Sätze', '(Vor dem Start halten wir schriftlich fest, was vertraulich bleibt und welche Aufträge das Unternehmen und die Mitarbeitenden haben.)')),
+ 'schulbesuche': dict(
+  titel='Schulbesuche', zusatz='zu spezifischen Themen, in Kooperation mit der Schulsozialarbeit', kurz='Schulbesuche zu spezifischen Themen, in Kooperation mit der Schulsozialarbeit',
+  anlass='OFFEN: Anlass, 1 bis 2 Sätze', ziel='Schulen, Klassen, Lehrpersonen und die Schulsozialarbeit',
+  ablauf='OFFEN: Ablauf eines Schulbesuchs, 2 Sätze', status=('idee', 'Idee'), knopf='Über die Idee sprechen', betreff='Schulbesuch',
+  quer=('umgang-mit-scham', 'Schon möglich: Workshop «Umgang mit Scham»')),
+ 'im-wald': dict(
+  titel='Unterwägs im Wald', zusatz='Systemisches Coaching für Einzelpersonen', kurz='Systemisches Coaching für Einzelpersonen',
+  anlass='Wir sind mit einem Thema unterwegs. Ich gehe mit dir mit – und mit den Dingen, die da sind.', ziel='Einzelpersonen',
+  ablauf='Wir nutzen die Bewegung des Körpers, um auch innere Prozesse in Bewegung zu bringen – und den Ausgleich, die Gelassenheit und die Kraft des Waldes. Unterwegs in der Natur begleite ich dich ein Stück auf deinem Weg.',
+  status=('anfrage', 'Auf Anfrage, nach Abklärung'), knopf='Kostenloses Erstgespräch', betreff='Coaching im Wald'),
+ 'werkzeugkasten': dict(
+  titel='Interaktiver Werkzeugkasten', zusatz='ein wachsendes Toolkit', kurz='Praxiswissen und Austausch',
+  anlass='Im Lädely kaufe ich das Seil. Bei Coachery für Coaches entdecke ich, was ich damit alles machen kann.', ziel='Von Coaches für Coaches, von Coaches für Coachees',
+  ablauf='Ein Werkzeug ist frei zugänglich. Weitere können nach einer Registrierung genutzt werden.', status=('plan', 'Im Aufbau, ein Werkzeug ist frei'), knopf='Kontakt aufnehmen', betreff='Werkzeugkasten für Coaches',
+  aufgaben=['Systemische Fragen', 'Coachingmethoden', 'Digitale Skalierungsinstrumente', 'Seilübungen', 'Ressourcensammlungen', 'Arbeitsblätter', 'Erfahrungswissen aus der Praxis', 'Kollegialer Austausch']),
+ 'zu-gast': dict(
+  titel='Zu Gast by coachery', kurz='Kleine Abende mit Gästen',
+  anlass='<i>(Ich lade Menschen mit unterschiedlichen Erfahrungen, Fachkenntnissen und Geschichten ein und moderiere die Begegnung.)</i>',
+  ziel='OFFEN: Für wen sind die Abende?', ablauf='Ein kleiner Abend mit Gästen<br><i>(In einer Buchhandlung, einem Café oder irgendwann i dä Stubä)</i>',
+  status=('plan', 'In Planung, zurzeit ist kein Abend festgelegt'), knopf='Kontakt aufnehmen', betreff='Zu Gast by coachery',
+  aufgaben=['Schlafqualität mit einer Fachperson für Schlafmedizin', 'Scham und die Beziehung zu uns selbst', 'Die Kunst des Zuhörens', 'Innere Freundschaft', 'Was uns als Menschen verbindet',
+            'Grenzen setzen und in Beziehung bleiben', 'Eine Lesung mit anschliessendem Gespräch']),
+ 'essays': dict(
+  titel='Essays', kurz='Texte von Valentin', anlass='OFFEN: Worum geht es in deinen Texten? 1 Satz', ziel='OFFEN: Für wen schreibst du?', ablauf='<i>(Lesen, wenn ein Thema dich gerade beschäftigt)</i>',
+  status=('plan', 'Im Aufbau'), knopf='Zu einem Text schreiben', betreff='Essay'),
+ 'laden': dict(
+  titel='Lädely', kurz='Zeugs für Coaches', anlass='<i>(Werkzeuge für Menschen, die mit Menschen arbeiten)</i>', ziel='<i>(Coaches, Fachpersonen und alle, die gern gute Fragen stellen)</i>',
+  ablauf='Fragen kommen innerhalb von 3–5 Werktagen zu dir. Bezahlt wird unkompliziert per Twint.', status=('da', 'Persönliche Fragen verfügbar'), status2=('plan', 'Produkte im Aufbau'), knopf='Zum Lädely schreiben', betreff='Lädely'),
+}
+# Seiten: Adresse, Name, Titel gross, Leuchtstift-Wort, Farbe, Angebote darauf, Beschreibung für Suchmaschinen und Link-Vorschau
+SEITEN = [
+ dict(id='workshops', name='Workshops', titel='{Workshops}', lead='Für Organisationen und Teams', farbe='gischt', angebote=['bei-sich-bleiben', 'umgang-mit-scham'],
+      text='Workshops für Organisationen, Teams und Schulen: «Bei sich bleiben» und «Umgang mit Scham». Auf Anfrage.'),
+ dict(id='supervision', name='Supervision', titel='{Supervision} &amp; Fachbegleitung', lead='Für Führungspersonen, Fachpersonen und Teams', farbe='apri', angebote=['fachbegleitung', 'systemische-supervision'],
+      text='Fachbegleitung für Fachpersonen, bereits verfügbar. Systemische Supervision ist ab Herbst 2027 geplant.'),
+ dict(id='unterwegs', name=f'coachery{P} Unterwägs', titel=f'coachery{P} {{Unterwägs}}', lead='Im Betrieb, in der Schule und im Wald', farbe='wasser', angebote=['sozialberatung', 'schulbesuche', 'im-wald'],
+      text='Externe betriebliche Sozialberatung, Schulbesuche und systemisches Coaching im Wald.'),
+ dict(id='coaches', name=f'coachery{P} für Coaches', titel=f'coachery{P} für {{Coaches}}', lead='Praxiswissen und Austausch', farbe='apri', angebote=['werkzeugkasten'],
+      text='Ein interaktiver, wachsender Werkzeugkasten für Coaches. Eine Übung ist frei zugänglich.'),
+ dict(id='zu-gast', name=f'Zu Gast by coachery{P}', titel=f'{{Zu Gast}} by coachery{P}', lead='Kleine Abende mit Gästen', farbe='apri', angebote=['zu-gast'],
+      text='Kleine Abende mit Gästen, Gesprächen und Lesungen. In Planung.'),
+ dict(id='essays', name='Essays', titel='{Essays}', lead='Texte von Valentin', farbe='gischt', angebote=['essays'], text='Essays von Valentin Lerchi über Scham, Grenzen, Eigenverantwortung, innere Freundschaft und Beziehung.'),
+ dict(id='laden', name=f'Lädely{P}', titel=f'{{Lädely}}{P}', lead='Zeugs für Coaches', farbe='puder', angebote=['laden'], text='Persönliche Fragen, Werkzeuge für Coaches und Alltagszeug.'),
+]
