@@ -1,4 +1,5 @@
 # Baut Badi v50: eine Vorschau-Datei (badi-v50.html) und die echten Seiten als Ordner (badi-v50/workshops/index.html …)
+import json
 import os, re, shutil, sys
 from urllib.parse import quote
 H = os.path.dirname(os.path.abspath(__file__)) + '/'
@@ -242,6 +243,7 @@ for sid, ziel_ in (('workshops', 'workshops'), ('supervision', 'supervision'), (
     drin(sid, h, f'{h[:a]}<a class="titellink" href="#{ziel_}">{h[a:b]}</a></h2>')
 
 # ---------- Über mich, Kontakt ----------
+e('src="bilder/valentin-badi.webp" width="1584" height="1568" alt="Valentin', 'src="bilder/valentin-start.webp" width="1584" height="1083" alt="Valentin')
 e('<footer class="band blau kontakt" id="kontakt">', '<footer class="band blau kontakt" id="lernen">')
 i = t.index('<div class="slot"><b>(Kontakt und Anfrage)')
 j = t.index('</div>', i) + 6
@@ -285,8 +287,6 @@ const korall=t=>t.replace(/var\(--blau\)|#0f505c/g,'#ff8f66').replace(/#5b9aa1|#
  kstuhl=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s}) translate(-100 -298)">${korall(stuhlfein())}</g>`,
  // ein Stuhl, der auf dem Kopf steht
  kkopf=(x,y,s)=>`<g transform="translate(${x} ${y}) rotate(180) scale(${s}) translate(-100 -1)">${korall(stuhlfein())}</g>`,
- // Valentin auf dem Stuhl: Foto 340 x 760, Sitzfläche bei 200/398
- ksitzt=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${kstuhl(200,646,1.85)}<image href="${document.documentElement.dataset.basis}bilder/valentin-sitzt.webp" width="340" height="760"/></g>`,
  // Teetasse mit Untertasse und Teebeutel, steht auf y
  kteetasse=(x,y,s,f='#fffaf4',b='#fffaf4')=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="-4" rx="50" ry="9" fill="${b}"/><ellipse cy="-6" rx="34" ry="5" fill="#04252b" opacity=".14"/><path d="M33-44C60-48 60-18 26-18" fill="none" stroke="${f}" stroke-width="8" stroke-linecap="round"/><path d="M-38-52H38C38-22 24-7 10-7H-10C-24-7-38-22-38-52Z" fill="${f}"/><path d="M38-52C38-22 24-7 10-7H2C18-18 24-34 24-52Z" fill="#04252b" opacity=".13"/><ellipse cy="-52" rx="38" ry="9" fill="${f}"/><ellipse cy="-51.500" rx="32" ry="6.800" fill="#d5e4b4"/><path d="M-18-50C-26-42-24-36-25-30" fill="none" stroke="#04252b" stroke-width="1.800"/><rect x="-33" y="-31" width="16" height="17" rx="2" fill="#ff8f66" stroke="#04252b" stroke-width="1.500"/></g>`,
  kdampf=(x,y,s,f='#fffaf4')=>`<g transform="translate(${x} ${y}) scale(${s})"><path class="dampf" d="M-11 0C-20-13 0-21-9-36" fill="none" stroke="${f}" stroke-width="4.500" stroke-linecap="round" opacity=".6"/><path class="dampf" d="M11-2C2-15 20-23 11-38" fill="none" stroke="${f}" stroke-width="4.500" stroke-linecap="round" opacity=".6"/></g>`,
@@ -329,10 +329,10 @@ Object.assign(BILD,{
   +kschatten(550,414,.34)+kpflanze(550,414,.72)},
  'c-zeichen':()=>CC(.62),
  'uk-ring':()=>seilfein(Array.from({length:161},(_,i)=>{const t=-2.2+i/160*Math.PI*2;return[380+Math.cos(t)*352,350+Math.sin(t)*318]}),19).replace(/^/,'<ellipse cx="380" cy="350" rx="352" ry="318" fill="#fffaf4"/>'),
- // Valentin im Siebdruck auf dem Coachery-Stuhl (kein Schatten und kein Licht hinter dem Foto)
- 'st-valentin':()=>ksitzt(0,0,1),
- // Nimm Platz: zweimal derselbe Stuhl, gerade nebeneinander, einer ist frei
- 'st-platz':()=>kschatten(414,372,.92)+`<g id="kt-stuhl">${kstuhl(414,372,1.06)}</g>`+ksitzt(0,8,.573),
+ // Valentin im Siebdruck auf dem Coachery-Stuhl (kein Schatten und kein Licht hinter dem Foto). Masse wie im Foto, Stühle aus stuehle.json
+ 'st-valentin':()=>`@@STUHL_ICH@@<image href="${document.documentElement.dataset.basis}bilder/valentin-ich.webp" x="430" y="288" width="570" height="1470"/>`,
+ // Nimm Platz: zwei gleiche Stühle, je 30 Grad zueinander gedreht, einer ist frei
+ 'st-platz':()=>`<g id="kt-stuhl">@@STUHL_FREI@@</g>@@STUHL_SITZT@@<image href="${document.documentElement.dataset.basis}bilder/valentin-platz.webp" x="380" y="246" width="656" height="1656"/>`,
  // Briefmarke mit Stuhl
  'ko-marke':()=>`<path d="M6 6H114V134H6Z" fill="#ffd2bf" stroke="#083f49" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round"/><rect x="14" y="14" width="92" height="112" fill="#b9e2de"/>${kstuhl(60,110,.3)}<g transform="translate(95 27)">${CC(.022).replace('#fffaf4','#083f49')}</g>`,
  // altes Telefon mit Drehscheibe auf dem Stuhl
@@ -444,7 +444,7 @@ h2+.byline,h1+.byline{position:relative;z-index:1;margin-top:clamp(19px,2.3vw,34
 @media(max-width:1000px){.pl-paar.pl-angaben{grid-template-columns:minmax(0,1fr)}}@media(max-width:800px){.pl-paar.pl-paar{row-gap:46px}.at-wand h2+.kfrage{margin-top:30px}}
 body{--wand:#fcecdc}.wand{background:var(--wand)}.skala{margin-bottom:clamp(0px,1vw,10px)}.at-raum{padding-top:clamp(40px,4.4vw,70px)!important}
 .zeugstitel{margin-top:clamp(64px,7vw,110px);scroll-margin-top:100px}.zeugstitel p{margin:10px 0 0}.zeugstitel+.brett.leer{margin-top:clamp(30px,3.4vw,52px)}
-#kopf-kontakt{overflow:clip}#kopf-kontakt .at-licht.at-licht{width:min(330px,25%);right:3.500%;top:96px}@media(max-width:800px){#kopf-kontakt .at-licht.at-licht{width:46%;right:2%;top:auto;bottom:70px}}
+#kopf-kontakt{overflow:clip}@media(min-width:801px){#ich{overflow-x:clip}.ich .valentin{width:120%;margin:0 0 0 -13%}}#kopf-kontakt .at-licht.at-licht{width:min(330px,25%);right:3.500%;top:96px}@media(max-width:800px){#kopf-kontakt .at-licht.at-licht{width:46%;right:1%;top:auto;bottom:176px}}
 .titellink{color:inherit;text-decoration:none}.titellink:focus-visible{outline:3px solid var(--blau);outline-offset:6px;border-radius:8px}.titellink .stift{transition:fill .25s,fill-opacity .25s}@media(hover:hover){.titellink:hover .stift{fill:#7cc8c3;fill-opacity:1}}
 
 @media(max-width:1100px){}@media(max-width:800px){.bildkopf .in{grid-template-columns:minmax(0,1fr)}.kfrage{margin-top:20px}.fassung .lead,.lead{font-size:17px}}@media(max-width:340px){.bbild{width:84px}.brettli{gap:12px}.tafelwerk{--einzug:32px!important}.brettli b{font-size:21px}}
@@ -472,6 +472,8 @@ i = t.index('</style>')
 t = t[:i] + CSS + moebel.CSS + regal.CSS + ichkontakt.CSS + t[i:]
 for _a, _b in (('#d3b078', '#c3b393'), ('#d9bb88', '#d3c4a5'), ('#fbeccd', '#fbf4e4'), ('#c79f62', '#bfae8d'), ('#8a6431', '#b3a486'), ('#dcb878', '#fbf4e4'), ('#a87b3e', '#cdbd9c'), ('--seil:#fff1d2', '--seil:#fdf6e8')):
     t = t.replace(_a, _b)
+for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stuehle.json'))).items():   # gerechnete Stühle, siehe stuhl3d.py
+    e(f'@@STUHL_{k.upper()}@@', v)
 open(O + 'badi-v50.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
 
 # ---------- Die echten Seiten ----------
@@ -479,7 +481,7 @@ Z = O + 'badi-v50/'
 G = Z + 'gemeinsam/'
 for d in ('fonts', 'bilder', 'ton'):
     os.makedirs(G + d, exist_ok=True)
-for f in ('fonts/bricolage-grotesque.woff2', 'fonts/figtree.woff2', 'bilder/siebkorn.webp', 'bilder/valentin-badi.webp', 'bilder/valentin-sitzt.webp', 'ton/platte.mp3'):
+for f in ('fonts/bricolage-grotesque.woff2', 'fonts/figtree.woff2', 'bilder/siebkorn.webp', 'bilder/valentin-start.webp', 'bilder/valentin-kreis.webp', 'bilder/valentin-ich.webp', 'bilder/valentin-platz.webp', 'ton/platte.mp3'):
     shutil.copy(O + f, G + f)
 shutil.copytree(O + 'icons-stuhl-v9', G + 'icons', dirs_exist_ok=True)
 i = t.index('<style>')

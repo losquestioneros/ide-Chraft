@@ -15,9 +15,9 @@ def kamera(i):
     if i==24:   # Bein angehoben: Kamera aus Kopfgrösse und Nachbarfotos, Winkel aus der Kopfhöhe
         p=least_squares(lambda v:[Kam(101,166,v[0])(0,135,4)[1]-yh],[.25]).x[0];k=Kam(101,166,p);k.x0=(xc-22-750)/k(0,49,9)[2];return k
     v=least_squares(r,[155,190,.4]).x;k=Kam(*v);k.x0=(xc-750)/k(0,49,9)[2];return k
-def svg(k,dx=0,kennung=''):
-    """gibt den Stuhl als SVG-Gruppe im Mass des Fotos zurück; dx = seitlich versetzt, in cm"""
-    q=lambda p:k(p[0]+dx,p[1],p[2]);o=[]
+def svg(k,dx=0,kennung='',grad=0):
+    """gibt den Stuhl als SVG-Gruppe im Mass des Fotos zurück; dx = seitlich versetzt, in cm; grad = um die eigene Achse gedreht, plus schaut nach rechts"""
+    c,n=np.cos(np.radians(grad)),np.sin(np.radians(grad));q=lambda p:k(p[0]*c+p[2]*n+dx,p[1],p[2]*c-p[0]*n);o=[]
     def weg(L): return 'M'+'L'.join(f'{a:.1f} {b:.1f}' for a,b,_ in map(q,L))
     def rohr(L,d):
         L=[np.array(x,float) for x in L];w=np.mean([q(x)[2] for x in L])*d;a=weg(L)
@@ -27,7 +27,7 @@ def svg(k,dx=0,kennung=''):
         # oben leicht eingezogen, unten ausgestellt
         L=[(x*(.80+.20*t**1.6),43*(1-t),z*(.80+.20*t**1.6)) for t in T(0,1,12)];w=rohr(L,d);o.append(f'<path d="{weg(L[-2:])}" fill="none" stroke="#b9512b" stroke-width="{w:.1f}" stroke-linecap="round"/>')
     def bogen(b,h0,h1,z0,z1,d):
-        zz=lambda y:z0+(z1-z0)*(y-45)/(h1-45);L=[(b*.93+b*.07*t,45+(h0-45)*t,zz(45+(h0-45)*t)) for t in T(0,1,8)]
+        zz=lambda y:z0+(z1-z0)*(y-45)/(h1-45);L=[(b*(.80+.20*t**.7),45+(h0-45)*t,zz(45+(h0-45)*t)) for t in T(0,1,8)]
         L+=[(b*np.cos(a),h0+(h1-h0)*np.sin(a),zz(h0+(h1-h0)*np.sin(a))) for a in T(0,np.pi,40)];L+=[(-x,y,z) for x,y,z in L[:8][::-1]];rohr(L,d)
     kreis=lambda r,y,n=72:[(r*np.cos(a),y,r*np.sin(a)) for a in T(0,2*np.pi,n)]
     ring=lambda a,b:rohr([(16.2*np.cos(t),21.5,16.2*np.sin(t)) for t in T(a,b,30)],2.1)

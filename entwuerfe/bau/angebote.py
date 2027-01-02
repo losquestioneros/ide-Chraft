@@ -91,10 +91,10 @@ SEITEN = [
       text='Events und Lesungen. In Planung.'),
  dict(id='essays', name='Essays', titel='{Essays}', lead='Texte von Valentin', farbe='gischt', angebote=['essays'], frage='Welcher Gedanke lässt dich gerade nicht los?', bild=('st-essays', '60 0 440 430', 'Auf einem korallenroten Stuhl liegt ein aufgeschlagenes Buch'), text='Essays von Valentin Lerchi über Scham, Grenzen, Eigenverantwortung, innere Freundschaft und Beziehung.'),
  dict(id='laden', name=f'Lädely{P}', titel=f'{{Lädely}}{P}', lead='Für Einzelpersonen und Coaches', farbe='puder', angebote=['laden'], frage='Was könntest du gerade gut gebrauchen?', bild=('st-laden', '60 0 440 430', 'Auf einem korallenroten Stuhl steht der Coachery-Shopper'), text='Persönliche Fragen für Einzelpersonen und Coaches, Zeugs für Coaches und Alltagszeug.'),
- dict(id='ueber-mich', name='Über mich', titel=f'{{Valentin}} Lerchi{P}', oben='Wer fragt hier eigentlich?', farbe='apri', angebote=[], bild=('st-valentin', '20 14 330 732', 'Valentin Lerchi sitzt mit überschlagenem Bein auf dem korallenroten Coachery-Stuhl und lächelt, im Siebdruck'),
+ dict(id='ueber-mich', name='Über mich', titel=f'{{Valentin}} Lerchi{P}', oben='Wer fragt hier eigentlich?', farbe='apri', angebote=[], bild=('st-valentin', '330 262 770 1520', 'Valentin Lerchi sitzt mit überschlagenem Bein auf dem korallenroten Coachery-Stuhl und lächelt, im Siebdruck'),
       unten='<p class="kopfzeilen"><span>Sozialarbeiter BSc, Fragender,</span><span>Perspektivenwechsler</span><span>&amp; natürlich Coach mit @@HERZ@@</span></p>', text='Valentin Lerchi: Ausbildungen, Haltung, Arbeitsweise und was er sonst im Rucksack hat.'),
  dict(id='kontakt', name='Kontakt', titel='Nimm {Platz}.', farbe='wand', angebote=[], licht=True, lead='Dein Leben, dein Platz.<br>Mein ehrliches Interesse an dir.', frage='Was führt dich zu mir?', dazu='<i>(Ich freue mich, von dir zu hören.)</i>',
-      bild=('st-platz', '8 8 520 426', 'Valentin Lerchi sitzt links auf einem korallenroten Stuhl und lächelt. Der gleiche Stuhl rechts daneben ist frei'),
+      bild=('st-platz', '350 220 1400 1710', 'Valentin Lerchi sitzt auf einem korallenroten Stuhl und schaut lachend zum gleichen Stuhl rechts, der ihm zugedreht und frei ist'),
       unten='<p class="wahl"><a class="btn" href="#nachricht">Nachricht schreiben</a><a class="btn hohl" href="#erstgespraech">Kostenloses Erstgespräch</a></p>', text='Nimm Platz und schreib mir. Das erste Gespräch ist unverbindlich und kostenlos.'),
 ]
 # Startseite, hängende Tafel: Ziel, Titel, für wen, leiser Zusatz, kleines Bild
