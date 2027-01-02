@@ -11,7 +11,7 @@ def zeit(*z):
 
 # ---------- Was mich ausmacht: Blätter im Seilkreis ----------
 BLAETTER = [
-    ('Neugier', 'Mich interessiert, was unter der Oberfläche liegt – Muster, Beziehungen, Widersprüche, Ressourcen und die Frage, was für einen Menschen wirklich stimmig ist.'),
+    ('Humor', 'Hier wird gelacht, gefragt &amp; nachgefragt, zugehört und Wissen geteilt.'),
     ('Gelassenheit', 'Ich gehe den Dingen gerne auf den Grund. Dabei helfen mir Gelassenheit, eine wertfreie Haltung und Kreativität.'),
     ('Metaphern', 'Ich arbeite gerne mit Bildern und Metaphern und nehme die Dinge auch mit einer gewissen Leichtigkeit.'),
     ('Atem', 'Ein einfaches, ehrliches Werkzeug ist mir besonders wichtig: der Atem. Er ist immer da, kostet nichts und bringt dich zurück in den Augenblick.'),
@@ -26,7 +26,7 @@ DINGE = [
     ('kompass', 'Haltung und Grundannahmen', '<p>Ich gehe davon aus, dass du der Experte für dein Leben bist. Wir ergründen die Fähigkeiten, Erfahrungen und Ressourcen, die du mitbringst und die dir in deiner aktuellen Situation nützlich sein können.</p>'
      '<p>Dabei hilft mir auch der systemische Blick: Nicht nur auf dich zu schauen, sondern auch auf Beziehungen, Rollen und das Umfeld, in dem ein Thema entstanden ist.</p>'),
     ('buch', 'Menschen und Literatur, die mich inspirieren', '<p>«Becoming becomes a denial of being.»<br>Bruce Lee</p>' + zeit(('seit 2019', 'Herzwerk-Jahresgruppe mit Heinz Rataj'), ('seit 2019', 'Supervision &amp; Persönlichkeitsentwicklung mit Ester Streb'), ('seit 2017', 'Persönliches Mentoring mit Heinz Rataj')) + offen('2 bis 3 Bücher, je 1 Satz dazu')),
-    ('kamera', 'Persönliches und Interessen', '<p>Ich bin verheiratet und Vater. Vieles von dem, worüber wir sprechen, übe ich zu Hause jeden Tag.</p>' + zeit(('seit 2020', 'Gracie Jiu-Jitsu, Blaugurt unter Franco Vacirca')) + offen('Was machst du sonst gern? 1 bis 2 Sätze')),
+    ('kamera', 'Persönliches und Interessen', '<p>Ich bin verheiratet und Vater. Vieles von dem, worüber wir sprechen, übe ich zu Hause jeden Tag.</p>' + zeit(('seit 2020', 'Gracie Jiu-Jitsu, Blaugurt')) + offen('Was machst du sonst gern? 1 bis 2 Sätze')),
     ('seil', 'Meine Arbeitsweise', '<p>Coaching, Beratung und Training – drei Zugänge, die ineinandergreifen.</p>'
      '<p><b>Coaching</b><br>Im Coaching bist du die Expertin oder der Experte für dein Leben. Ich stelle Fragen, spiegle und halte den Raum, bis du selbst siehst, wo der Wendepunkt liegt.</p>'
      '<p><b>Beratung</b><br>Beratung heisst bei mir nicht, dir zu sagen, was du tun sollst. Ich bringe Fachwissen ein, wo es dir hilft, und lege verschiedene Wege nebeneinander.</p>'
