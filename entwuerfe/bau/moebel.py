@@ -37,7 +37,7 @@ def anfrage(k):
     o = ANGEBOTE[k]
     art, wort = o['status']
     quer = f'<p class="querlink"><a href="#{o["quer"][0]}">{o["quer"][1]}</a></p>' if 'quer' in o else ''
-    return (f'<p class="mb-anfrage"><a class="btn" href="mailto:{MAIL}?subject={quote(o["betreff"])}">{o["knopf"]}</a><span class="stand {art}">{o.get("etikett", wort)}</span></p>' + quer)
+    return (f'<p class="mb-anfrage"><a class="btn" href="{o.get("link") or f"mailto:{MAIL}?subject=" + quote(o["betreff"])}">{o["knopf"]}</a><span class="stand {art}">{o.get("etikett", wort)}</span></p>' + quer)
 
 
 def angaben(k, weg=(), knopf=True):

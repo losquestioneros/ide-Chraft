@@ -57,7 +57,7 @@ ANGEBOTE = {
   titel='Unterwägs im Wald', schild='Im Wald.', darunter='Systemisches Einzelcoaching in Bewegung.', kurz='Systemisches Coaching für Einzelpersonen',
   anlass='Wir sind mit einem Thema unterwegs. Ich gehe mit dir mit – und mit den Dingen, die da sind.', ziel='Einzelpersonen',
   ablauf='Wir nutzen die Bewegung des Körpers, um auch innere Prozesse in Bewegung zu bringen – und den Ausgleich, die Gelassenheit und die Kraft des Waldes. Unterwegs in der Natur begleite ich dich ein Stück auf deinem Weg.',
-  status=('anfrage', 'Auf Anfrage, nach Abklärung'), knopf='Kostenloses Erstgespräch', betreff='Coaching im Wald'),
+  status=('anfrage', 'Auf Anfrage, nach Abklärung'), knopf='Kostenloses Erstgespräch', betreff='Coaching im Wald', link='#erstgespraech'),
  'werkzeugkasten': dict(
   titel='Interaktiver Werkzeugkasten', zusatz='ein wachsendes Toolkit', kurz='Praxiswissen und Austausch',
   anlass='Best Practice, gemeinsamer Werkzeugkoffer &amp; Austausch unter Coaches.', ziel='Von Coaches für Coaches, von Coaches für Coachees',
@@ -91,6 +91,11 @@ SEITEN = [
       text='Events und Lesungen. In Planung.'),
  dict(id='essays', name='Essays', titel='{Essays}', lead='Texte von Valentin', farbe='gischt', angebote=['essays'], frage='Welcher Gedanke lässt dich gerade nicht los?', bild=('st-essays', '60 0 440 430', 'Auf einem korallenroten Stuhl liegt ein aufgeschlagenes Buch'), text='Essays von Valentin Lerchi über Scham, Grenzen, Eigenverantwortung, innere Freundschaft und Beziehung.'),
  dict(id='laden', name=f'Lädely{P}', titel=f'{{Lädely}}{P}', lead='Für Einzelpersonen und Coaches', farbe='puder', angebote=['laden'], frage='Was könntest du gerade gut gebrauchen?', bild=('st-laden', '60 0 440 430', 'Auf einem korallenroten Stuhl steht der Coachery-Shopper'), text='Persönliche Fragen für Einzelpersonen und Coaches, Zeugs für Coaches und Alltagszeug.'),
+ dict(id='ueber-mich', name='Über mich', titel=f'{{Valentin}} Lerchi{P}', oben='Wer fragt hier eigentlich?', farbe='apri', angebote=[], bild=('st-valentin', '60 0 440 430', 'Valentin Lerchi lacht. Das Porträt im Siebdruck steht gerahmt auf einem korallenroten Stuhl'),
+      unten='<p class="kopfzeilen"><span>Sozialarbeiter BSc, Fragender,</span><span>Perspektivenwechsler</span><span>&amp; natürlich Coach mit @@HERZ@@</span></p>', text='Valentin Lerchi: Ausbildungen, Haltung, Arbeitsweise und was er sonst im Rucksack hat.'),
+ dict(id='kontakt', name='Kontakt', titel='Nimm {Platz}.', farbe='wand', angebote=[], licht=True, lead='Zwei Stühle. Zwei Tassen. Eine Frage.', frage='Was führt dich zu mir?', dazu='<i>(Ich freue mich, von dir zu hören.)</i>',
+      bild=('st-tisch', '0 0 760 470', 'Zwei korallenrote Stühle an einem runden Holztisch, darauf eine petrolfarbene Teekanne, zwei Tassen und eine umgedrehte Karte'),
+      unten='<p class="wahl"><a class="btn" href="#nachricht">Nachricht schreiben</a><a class="btn hohl" href="#erstgespraech">Kostenloses Erstgespräch</a></p>', text='Nimm Platz und schreib mir. Das erste Gespräch ist unverbindlich und kostenlos.'),
 ]
 # Startseite, hängende Tafel: Ziel, Titel, für wen, leiser Zusatz, kleines Bild
 HAUPT = [

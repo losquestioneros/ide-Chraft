@@ -1,8 +1,9 @@
-# Baut Badi v49: eine Vorschau-Datei (badi-v49.html) und die echten Seiten als Ordner (badi-v49/workshops/index.html …)
+# Baut Badi v50: eine Vorschau-Datei (badi-v50.html) und die echten Seiten als Ordner (badi-v50/workshops/index.html …)
 import os, re, shutil, sys
 from urllib.parse import quote
 H = os.path.dirname(os.path.abspath(__file__)) + '/'
 sys.path.insert(0, H)
+import ichkontakt
 import moebel
 import regal
 from angebote import ANGEBOTE, SEITEN, MAIL, P, ZETTEL, HAUPT
@@ -56,7 +57,7 @@ def nur(wo, h):
     return f'<!--nur:{wo}-->{h}<!--/nur-->'
 
 
-e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v49</title>')
+e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v50</title>')
 e('<html lang="de-CH">', '<html lang="de-CH" data-basis="">')
 
 e('<section class="band fach gischt" id="fachbegleitung">', '<section class="band fach gischt" id="fach">')
@@ -107,13 +108,8 @@ koepfe = ''
 for s in SEITEN:
     k = re.sub(r'(id="|url\(#)', r'\g<1>kopf-' + s['id'] + '-', stift)
     titel = re.sub(r'\{(.*?)\}', lambda m: f'<span class="m">{k}{m[1]}</span>', s['titel'])
-    sprung = ''.join(f'<li><a href="#{x}">{ANGEBOTE[x]["titel"]}</a>{status(ANGEBOTE[x])}</li>' for x in s['angebote']) if len(s['angebote']) > 1 else ''
-    einzel = f'<p class="kopfstand">{status(ANGEBOTE[s["angebote"][0]])}</p>' if not sprung else ''
-    if 'bild' in s:   # neue Art: Bild und eine Frage statt Liste und Status
-        b = s['bild']
-        koepfe += marke(s['id'], f'<section class="band seitenkopf bildkopf {s["farbe"]}" id="kopf-{s["id"]}" data-auf="{s["id"]}">{LICHT if "skala" in s else ""}<div class="in"><div><h1>{titel}</h1>{BYLINE if "by" in s else ""}<p class="lead">{s["lead"]}</p><p class="kfrage">{s["frage"]}</p>{"<p class='kdazu'>" + s["dazu"] + "</p>" if "dazu" in s else ""}</div><svg data-bild="{b[0]}" class="kopfbild" viewBox="{b[1]}" role="img" aria-label="{b[2]}"></svg></div>{SKALA if "skala" in s else ""}</section>')
-        continue
-    koepfe += marke(s['id'], f'<section class="band seitenkopf {s["farbe"]}" id="kopf-{s["id"]}" data-auf="{s["id"]}"><div class="in"><h1>{titel}</h1><p class="lead">{s["lead"]}</p>' + (f'<ul class="sprung">{sprung}</ul>' if sprung else einzel) + '</div></section>')
+    b = s['bild']
+    koepfe += marke(s['id'], f'<section class="band seitenkopf bildkopf {s["farbe"]}" id="kopf-{s["id"]}" data-auf="{s["id"]}">{LICHT if "skala" in s or "licht" in s else ""}<div class="in"><div>' + (f'<p class="kfrage kopfoben">{s["oben"]}</p>' if 'oben' in s else '') + f'<h1>{titel}</h1>{BYLINE if "by" in s else ""}' + (f'<p class="lead">{s["lead"]}</p>' if 'lead' in s else '') + (f'<p class="kfrage">{s["frage"]}</p>' if 'frage' in s else '') + (f'<p class="kdazu">{s["dazu"]}</p>' if 'dazu' in s else '') + s.get('unten', '') + f'</div><svg data-bild="{b[0]}" class="kopfbild" viewBox="{b[1]}" role="img" aria-label="{b[2]}"></svg></div>{SKALA if "skala" in s else ""}</section>')
 
 
 def band(seite, h, farbe='t-creme'):
@@ -130,6 +126,8 @@ extra = {
     'coaches': raum('coaches', f'<div class="pl-paar"><div>{satz("werkzeugkasten")}{regal.wege()}</div>{moebel.kommode("werkzeugkasten")}</div><svg class="at-pflanze" data-bild="pflanze" viewBox="-70 -190 140 196" aria-hidden="true"></svg>', 'at-wand at-raum', 'werkzeuge') + marke('coaches', regal.html(STRICH3)),
     'zu-gast': raum('zu-gast', moebel.plattenstaender('zu-gast') + f'<div class="pl-paar pl-angaben"><div>{satz("zu-gast")}</div><div>{moebel.angaben("zu-gast", (ANGEBOTE["zu-gast"]["liste"],), False)}</div></div>', kennung='plattenstaender'),
     'laden': band('laden', angebot('laden')),
+    'ueber-mich': marke('ueber-mich', ichkontakt.ueber()),
+    'kontakt': marke('kontakt', ichkontakt.kontakt()),
 }
 e('Dieser Workshop unterstützt Ihr Team dabei', 'Dieser Workshop unterstützt euer Team dabei')
 e('Mit drei einfachen Tools erkunden Sie, wie Sie bewusst wählen, bei sich bleiben und Ihrem Gegenüber zugewandt begegnen können.', 'Mit drei einfachen Tools erkundet ihr, wie ihr bewusst wählt, bei euch bleibt und eurem Gegenüber zugewandt begegnen könnt.')
@@ -156,7 +154,7 @@ for sid, wo in WO:
     assert h.count('<section') == 1, sid
     h = h.replace('<section', f'<section data-auf="{wo.replace(",", " ")}"', 1)
     vor = {'workshops': extra['workshops'], 'raum': extra['coaches'], 'supervision': extra['supervision'], 'unterwegs': extra['unterwegs'], 'gast': extra['zu-gast'], }.get(sid, '')
-    nach = {'raum': marke('coaches', regal.gemeinschaft() + FREI), 'laedeli': extra['laden']}.get(sid, '')
+    nach = {'ich': extra['ueber-mich'] + extra['kontakt'], 'raum': marke('coaches', regal.gemeinschaft() + FREI), 'laedeli': extra['laden']}.get(sid, '')
     t = t[:a] + vor + marke(wo, h) + nach + t[b:]
 t = t.replace('<main>', '<main>' + marke('start', einstiege) + koepfe, 1)
 t = t.replace('</main>', nur('seite', HEIMWEG) + '</main>', 1)
@@ -238,12 +236,21 @@ DAZU = {'coaches': '<a class="btn hohl" href="#zeugs">Zeugs für Coaches</a>', '
 for sid, ziel_, was in (('workshops', 'workshops', 'Workshops'), ('fach', 'supervision', 'Supervision'), ('unterwegs', 'unterwegs', 'Unterwägs'), ('coaches', 'coaches', 'Für Coaches'),
                         ('gast', 'zu-gast', 'Zu Gast'), ('lesestoff', 'essays', 'Essays'), ('laedeli', 'laden', 'Lädely')):
     ganzunten(sid, ziel_, was + ' im Detail', DAZU.get(sid, ''))
-for sid, ziel_ in (('workshops', 'workshops'), ('supervision', 'supervision'), ('unterwegs', 'unterwegs'), ('coaches', 'coaches'), ('gast', 'zu-gast'), ('lesestoff', 'essays'), ('laedeli', 'laden')):
+for sid, ziel_ in (('workshops', 'workshops'), ('supervision', 'supervision'), ('unterwegs', 'unterwegs'), ('coaches', 'coaches'), ('gast', 'zu-gast'), ('lesestoff', 'essays'), ('laedeli', 'laden'), ('ich', 'ueber-mich')):
     h = hole(sid, r'<h2[^>]*>.*?</h2>')
     a, b = h.index('>') + 1, h.rindex('</h2>')
     drin(sid, h, f'{h[:a]}<a class="titellink" href="#{ziel_}">{h[a:b]}</a></h2>')
 
 # ---------- Über mich, Kontakt ----------
+e('<footer class="band blau kontakt" id="kontakt">', '<footer class="band blau kontakt" id="lernen">')
+i = t.index('<div class="slot"><b>(Kontakt und Anfrage)')
+j = t.index('</div>', i) + 6
+t = t[:i] + '<p class="wahl"><a class="btn" href="#nachricht">Nachricht schreiben</a><a class="btn hohl" href="#erstgespraech">Kostenloses Erstgespräch</a></p>' + t[j:]
+e('<a class="btn hohl" href="#kontakt">Kostenloses Erstgespräch</a>', '<a class="btn hohl" href="#erstgespraech">Kostenloses Erstgespräch</a>')
+ichtext = re.search(r'<div class="ichtext">(.*?)</div>', hole('ich', r'<div class="ichtext">.*?</div>'), re.S)[1]
+e('@@ICHTEXT@@', ichtext)
+e('@@HERZ@@', hole('ich', r'<svg class="herz".*?</svg>'))
+drin('ich', ichtext + '</div>', ichtext + '</div>' + nur('start', '<p class="wahl"><a class="btn" href="#ueber-mich">Über mich im Detail</a></p>'))
 h = hole('ich', r'<h2')
 drin('ich', h, '<p class="kfrage ichfrage">Wer fragt hier eigentlich?</p><h2')
 i = t.index('<div class="in">', t.index('<footer class="band blau kontakt"')) + len('<div class="in">')
@@ -253,11 +260,11 @@ t = (t[:i] + '<div class="kontaktreihe"><div>' + a + '</h3><p class="kfrage">Was
      + '</div><svg class="kontaktstuhl" data-bild="st-kontakt" viewBox="100 0 440 430" role="img" aria-label="Ein freier korallenroter Stuhl, daneben eine Tasse Kaffee. Auf der Sitzfläche steht kaum lesbar: nimm Platz"></svg></div>' + t[j:])
 
 # ---------- Links, Menü, Fusszeile ----------
-n = {'#gast': '#zu-gast', '#lesestoff': '#essays', '#laedeli': '#laden'}
+n = {'#ich': '#ueber-mich', '#gast': '#zu-gast', '#lesestoff': '#essays', '#laedeli': '#laden'}
 for a, b in n.items():
     t = t.replace(f'href="{a}"', f'href="{b}"')
 e('<a href="#coaches">Für Coaches</a><a href="#laden">Lädely<span class="punkt">.</span></a><a href="#kontakt">Kontakt</a>',
-  '<a href="#coaches">Für Coaches</a><a href="#zu-gast">Zu Gast</a><a href="#essays">Essays</a><a href="#laden">Lädely<span class="punkt">.</span></a><a href="#kontakt">Kontakt</a>')
+  '<a href="#coaches">Für Coaches</a><a href="#zu-gast">Zu Gast</a><a href="#essays">Essays</a><a href="#laden">Lädely<span class="punkt">.</span></a><a href="#ueber-mich">Über mich</a><a href="#kontakt">Kontakt</a>')
 e('<a href="#start">Nach oben</a>', '<a href="#start" data-oben>Nach oben</a>')
 i = t.index('<nav id="nav">')
 j = t.index('</nav>', i)
@@ -267,7 +274,7 @@ t = t[:i] + re.sub(r'<a href="#([\w-]+)"', r'<a data-n="\1" href="#\1"', t[i:j])
 i = t.index('const aktiv=()=>')
 j = t.index('\n// jeder Menüpunkt', i)
 t = t[:i] + r'''const seiteJetzt=()=>document.body.dataset.seite||'start';
-const aktiv=()=>{const zu={fach:'supervision',gast:'zu-gast',lesestoff:'essays',laedeli:'laden'},h=innerHeight*.45,q=$$('main>section[id],footer[id]').filter(x=>x.offsetHeight&&x.getBoundingClientRect().top<h).pop(),s=seiteJetzt(),id=q&&q.id==='kontakt'&&scrollY>40?'kontakt':s!=='start'?s:scrollY>40&&q&&(zu[q.id]||q.id);
+const aktiv=()=>{const zu={fach:'supervision',gast:'zu-gast',lesestoff:'essays',laedeli:'laden',ich:'ueber-mich'},h=innerHeight*.45,q=$$('main>section[id],footer[id]').filter(x=>x.offsetHeight&&x.getBoundingClientRect().top<h).pop(),s=seiteJetzt(),id=q&&q.id==='lernen'&&scrollY>40?'kontakt':s!=='start'?s:scrollY>40&&q&&(zu[q.id]||q.id);
  $$('#nav a').forEach(a=>{const an=a.dataset.n===id;a.classList.toggle('jetzt',an);if(an)a.setAttribute('aria-current',s!=='start'?'page':'true');else a.removeAttribute('aria-current');stiftan(a,an)})};''' + t[j:]
 e("m=$('#lesestoff h2 .stift').cloneNode(true);const k='nav'+a.getAttribute('href').slice(1)+'-'", "m=$('main .stift').cloneNode(true);const k='nav'+a.dataset.n+'-'")
 e("aus=()=>{if(matchMedia('(min-width:1121px)').matches)stiftan(a,false)}", "aus=()=>{if(matchMedia('(min-width:1121px)').matches)stiftan(a,a.classList.contains('jetzt')&&seiteJetzt()!=='start')}")
@@ -278,6 +285,14 @@ const korall=t=>t.replace(/var\(--blau\)|#0f505c/g,'#ff8f66').replace(/#5b9aa1|#
  kstuhl=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s}) translate(-100 -298)">${korall(stuhlfein())}</g>`,
  // ein Stuhl, der auf dem Kopf steht
  kkopf=(x,y,s)=>`<g transform="translate(${x} ${y}) rotate(180) scale(${s}) translate(-100 -1)">${korall(stuhlfein())}</g>`,
+ // derselbe Stuhl von der Seite, schaut nach rechts (r=1) oder links (r=-1)
+ kseite=(x,y,s,r=1)=>{const st=(d,w)=>`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="#ff8f66" stroke-width="${w}"/><path d="${d}" transform="translate(${w*.23} ${w*.1})" stroke="#b9512b" stroke-width="${w*.26}" opacity=".6"/><path d="${d}" transform="translate(${-w*.22} ${-w*.13})" stroke="#ffd2bf" stroke-width="${w*.16}"/></g>`;
+  return`<g transform="translate(${x} ${y}) scale(${s*r} ${s}) translate(-92 -298)">`+st('M60 180C60 220 66 258 74 290',12)+st('M128 180C126 220 122 258 118 290',12)+st('M52 232H136',9)+st('M50 158C52 118 46 84 34 54',10)+st('M44 166C50 112 42 56 20 12',14)
+  +`<path d="M26 164V173Q28 184 92 184T158 173V164Z" fill="#b9512b"/><ellipse cx="92" cy="164" rx="66" ry="12.500" fill="#ff8f66"/><ellipse cx="92" cy="163.600" rx="65" ry="11.600" fill="none" stroke="#ffd2bf" stroke-width="1.700"/><ellipse cx="92" cy="164" rx="51" ry="8" fill="#ee7850" stroke="#ffd2bf" stroke-width="1.500"/>`
+  +st('M42 182C38 222 26 262 14 297',14)+st('M144 182C148 222 156 262 166 297',14)+`<path d="M17 288L14 297M163 288L166 297" fill="none" stroke="#b9512b" stroke-width="14" stroke-linecap="round"/></g>`},
+ // Teetasse mit Untertasse und Teebeutel, steht auf y
+ kteetasse=(x,y,s,f='#fffaf4',b='#fffaf4')=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="-4" rx="50" ry="9" fill="${b}"/><ellipse cy="-6" rx="34" ry="5" fill="#04252b" opacity=".14"/><path d="M33-44C60-48 60-18 26-18" fill="none" stroke="${f}" stroke-width="8" stroke-linecap="round"/><path d="M-38-52H38C38-22 24-7 10-7H-10C-24-7-38-22-38-52Z" fill="${f}"/><path d="M38-52C38-22 24-7 10-7H2C18-18 24-34 24-52Z" fill="#04252b" opacity=".13"/><ellipse cy="-52" rx="38" ry="9" fill="${f}"/><ellipse cy="-51.500" rx="32" ry="6.800" fill="#d98a3d"/><path d="M-18-50C-26-42-24-36-25-30" fill="none" stroke="#04252b" stroke-width="1.800"/><rect x="-33" y="-31" width="16" height="17" rx="2" fill="#ff8f66" stroke="#04252b" stroke-width="1.500"/></g>`,
+ kdampf=(x,y,s,f='#fffaf4')=>`<g transform="translate(${x} ${y}) scale(${s})"><path class="dampf" d="M-11 0C-20-13 0-21-9-36" fill="none" stroke="${f}" stroke-width="4.500" stroke-linecap="round" opacity=".6"/><path class="dampf" d="M11-2C2-15 20-23 11-38" fill="none" stroke="${f}" stroke-width="4.500" stroke-linecap="round" opacity=".6"/></g>`,
  // Tasse Kaffee, steht auf y
  ktasse=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M34-46C62-50 62-14 30-16" fill="none" stroke="#fffaf4" stroke-width="9" stroke-linecap="round"/><path d="M-38-62H38L32-10Q30 0 20 0H-20Q-30 0-32-10Z" fill="#fffaf4"/><ellipse cy="-62" rx="38" ry="9" fill="#fffaf4"/><ellipse cy="-61" rx="32" ry="6.500" fill="#5b3a2b"/><path d="M38-62L32-10Q30 0 20 0H8Q20-30 20-54Z" fill="#083f49" opacity=".1"/><g transform="translate(-5 -28)">${CC(.05).replace('#fffaf4','#083f49')}</g><path d="M-12-84C-20-96-2-104-10-118M10-84C2-96 20-104 12-118" fill="none" stroke="#fffaf4" stroke-width="4" stroke-linecap="round" opacity=".55"/></g>`,
  // alles, was in einem Seilkreis steht
@@ -308,13 +323,26 @@ Object.assign(BILD,{
  'f-beisich':()=>raumfigur(.62,'ruhig'),
  'st-essays':()=>kschatten(280,404,1.25)+kstuhl(280,404,1.3)+`<path d="M186 234L204 200Q244 190 280 204Q316 190 356 200L374 234Q322 224 280 238Q238 224 186 234Z" fill="#083f49" stroke="#083f49" stroke-width="7" stroke-linejoin="round"/><path d="M194 226L210 196Q246 184 280 200V230Q240 214 194 226Z" fill="#fffaf4"/><path d="M366 226L350 196Q314 184 280 200V230Q320 214 366 226Z" fill="#fff1e6"/><path d="M280 200V230" stroke="#083f49" stroke-width="2" opacity=".4"/><path d="M217 201Q244 193 268 203M212 210Q242 202 268 212M207 219Q240 210 268 220M343 201Q316 193 292 203M348 210Q318 202 292 212" fill="none" stroke="#083f49" stroke-width="2.400" stroke-linecap="round" opacity=".5"/><path d="M292 232C296 250 288 262 294 282L301 275 309 280C304 262 308 248 304 230Z" fill="#7cc8c3"/>`,
  'st-laden':()=>kschatten(280,404,1.25)+kstuhl(280,404,1.3)+`<g transform="translate(${280-220*.56} ${240-374*.56}) scale(.56)">${BILD['a-shopper']().replace(/^<rect[^>]*>/,'')}</g>`,
- 'st-kontakt':()=>kschatten(280,404,1.25,'#04252b')+kstuhl(280,404,1.3)+`<g transform="translate(280 240) scale(1 .46)"><text text-anchor="middle" font-size="27" letter-spacing=".3" fill="#8e3412" opacity=".6">nimm Platz</text></g>`+ktasse(462,404,.82),
+ 'st-kontakt':()=>kschatten(280,404,1.25,'#04252b')+kstuhl(280,404,1.3)+`<g transform="translate(280 240) scale(1 .46)"><text text-anchor="middle" font-size="27" letter-spacing=".3" fill="#8e3412" opacity=".6">nimm Platz</text></g>`+kteetasse(464,410,.92)+kdampf(464,350,.9),
  'st-zu-gast':()=>{const S='#dfe7e9',T='#7d9299';return kschatten(204,414,.95)+kstuhl(204,412,.9)
   // silbernes Mikrofon, baumelt von oben
   +`<g class="baumel"><path d="M204-400V22" stroke="#083f49" stroke-width="5"/><path class="rosette" d="M180 0H228Q226 11 204 11T180 0Z" fill="#ff8f66"/><rect x="196" y="16" width="16" height="16" rx="4" fill="${T}"/><path d="M176 74V50Q176 30 204 30T232 50V74" fill="none" stroke="${T}" stroke-width="6"/><rect x="180" y="38" width="48" height="84" rx="24" fill="${S}" stroke="${T}" stroke-width="3.500"/><path d="M188 52H220M184 62H224M184 92H224M186 102H222M192 112H216M194 42V68M204 40V68M214 42V68M194 88V118M204 88V120M214 88V118" stroke="${T}" stroke-width="2"/><rect x="178" y="70" width="52" height="17" rx="4" fill="#f6fafa" stroke="${T}" stroke-width="3"/><circle cx="204" cy="78.500" r="4" fill="#ff8f66"/><path d="M187 58Q188 48 195 44" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`
   // Plattenspieler auf dem Höckerchen
   +kschatten(420,414,.8)+`<g fill="none" stroke-linecap="round"><path d="M392 318L386 392M448 318L454 392" stroke="#b9512b" stroke-width="10"/><path d="M374 322L358 408M466 322L482 408" stroke="#ff8f66" stroke-width="13"/><path d="M370 370Q420 386 470 370" stroke="#ff8f66" stroke-width="8"/></g><path d="M344 312V320A76 15 0 0 0 496 320V312Z" fill="#b9512b"/><ellipse cx="420" cy="312" rx="76" ry="15" fill="#ff8f66"/><path d="M360 302H376V312H360ZM464 302H480V312H464Z" fill="#04252b"/><path d="M360 246H480L498 284H342Z" fill="#0f505c"/><rect x="342" y="283" width="156" height="21" rx="4" fill="#083f49"/><circle cx="480" cy="293.500" r="4.500" fill="#ff8f66"/><path d="M356 293.500H384" stroke="#7cc8c3" stroke-width="3" stroke-linecap="round"/><ellipse cx="409" cy="265" rx="53" ry="16" fill="#04252b"/><g fill="none" stroke="#5b9aa1" stroke-width="1.200" opacity=".85"><ellipse cx="409" cy="264.500" rx="45" ry="13.300"/><ellipse cx="409" cy="264.500" rx="37" ry="10.800"/><ellipse cx="409" cy="264.500" rx="29" ry="8.400"/></g><ellipse cx="409" cy="264.500" rx="17" ry="5" fill="#ff8f66"/><ellipse cx="409" cy="264.500" rx="3" ry="1.300" fill="#fffaf4"/><path d="M472 256L463 270 438 272" fill="none" stroke="${S}" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="472" cy="255" rx="7" ry="4.500" fill="${S}" stroke="${T}" stroke-width="2"/>`
   +kschatten(550,414,.34)+kpflanze(550,414,.72)},
+ 'c-zeichen':()=>CC(.62),
+ 'uk-ring':()=>seilfein(Array.from({length:161},(_,i)=>{const t=-2.2+i/160*Math.PI*2;return[380+Math.cos(t)*352,350+Math.sin(t)*318]}),19).replace(/^/,'<ellipse cx="380" cy="350" rx="352" ry="318" fill="#fffaf4"/>'),
+ // Porträt im Siebdruck, gerahmt auf dem Stuhl, bis es ein Foto im Sitzen gibt
+ 'st-valentin':()=>kschatten(280,404,1.25)+kstuhl(280,404,1.3)+`<g transform="rotate(-2 280 150)"><rect x="190" y="38" width="180" height="200" rx="7" fill="#083f49"/><rect x="201" y="49" width="158" height="178" fill="#fbd5cb"/><svg x="201" y="49" width="158" height="178" viewBox="0 0 158 178"><image href="${document.documentElement.dataset.basis}bilder/valentin-badi.webp" x="-14" y="14" width="186" height="184"/></svg><path d="M201 49H359V227" fill="none" stroke="#04252b" stroke-width="2" opacity=".25"/></g>`,
+ // Nimm Platz: zwei Stühle, Holztisch, Teekanne, zwei Tassen, eine umgedrehte Karte
+ 'st-tisch':()=>kschatten(140,430,1.05)+kschatten(620,430,1.05)+kschatten(380,432,.9)+kseite(140,428,1.16)+`<g id="kt-stuhl">${kseite(620,428,1.16,-1)}</g><path d="M380 262V412" stroke="#083f49" stroke-width="17"/><path d="M314 426Q380 388 446 426" fill="none" stroke="#083f49" stroke-width="14" stroke-linecap="round"/><path d="M248 252V262A132 21 0 0 0 512 262V252Z" fill="#b97a48"/><ellipse cx="380" cy="252" rx="132" ry="23" fill="#e3ae7c"/><path d="M276 250Q380 238 484 250M292 259Q380 268 470 259M330 243Q380 238 436 243" fill="none" stroke="#cf9560" stroke-width="2.500" stroke-linecap="round"/>`
+  +`<g><path d="M352 206C324 208 322 176 306 168" fill="none" stroke="#083f49" stroke-width="13" stroke-linecap="round"/><path d="M420 180C456 176 456 220 416 220" fill="none" stroke="#083f49" stroke-width="10" stroke-linecap="round"/><path d="M342 196C342 168 358 158 384 158S426 168 426 196 412 244 384 244 342 224 342 196Z" fill="#083f49"/><path d="M352 190C352 176 360 169 370 167" fill="none" stroke="#5b9aa1" stroke-width="4" stroke-linecap="round"/><ellipse cx="384" cy="160" rx="27" ry="6.500" fill="#0f505c"/><circle cx="384" cy="149" r="7.500" fill="#ff8f66"/><g transform="translate(385 204)">${CC(.06)}</g></g>`
+  +kteetasse(300,258,.62,'#0f505c','#fffaf4')+kdampf(300,214,.62,'#b9a68c')+kteetasse(466,258,.62,'#ff8f66','#fffaf4')+kdampf(466,214,.62,'#b9a68c')+kdampf(300,160,.5,'#b9a68c')
+  +`<g id="kt-karte" role="button" tabindex="0" aria-label="Umgedrehte Karte auf dem Tisch. Antippen und umdrehen"><rect x="330" y="244" width="92" height="44" fill="transparent"/><g class="kt-hinten"><path class="kt-rand" d="M352 254H402L412 270H342Z" fill="#083f49" stroke="#fffaf4" stroke-width="2.500" stroke-linejoin="round"/><path d="M357 258H397L403 266H351Z" fill="none" stroke="#7cc8c3" stroke-width="1.500"/></g><g class="kt-vorn" style="display:none"><rect class="kt-rand" x="341" y="208" width="72" height="100" rx="7" fill="#ff8f66" stroke="#083f49" stroke-width="2.500"/><rect x="347" y="214" width="60" height="88" rx="4" fill="none" stroke="#083f49" stroke-width="1.200" opacity=".5"/><g font-size="13.500" text-anchor="middle" fill="#083f49" letter-spacing="-.4"><text x="377" y="246">Was führt</text><text x="377" y="262">dich</text><text x="377" y="278">hierher?</text></g></g></g>`,
+ // Briefmarke mit Stuhl
+ 'ko-marke':()=>`<path d="M6 6H114V134H6Z" fill="#ffd2bf" stroke="#083f49" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round"/><rect x="14" y="14" width="92" height="112" fill="#b9e2de"/>${kstuhl(60,110,.3)}<g transform="translate(95 27)">${CC(.022).replace('#fffaf4','#083f49')}</g>`,
+ // altes Telefon mit Drehscheibe auf dem Stuhl
+ 'ko-telefon':()=>kschatten(280,404,1.25)+kstuhl(280,404,1.3)+`<path d="M196 236C190 214 206 176 224 166H336C354 176 370 214 364 236Q362 244 352 244H208Q198 244 196 236Z" fill="#083f49"/><path d="M212 232C210 212 220 190 232 180" fill="none" stroke="#5b9aa1" stroke-width="4" stroke-linecap="round"/><path d="M236 168V150H254V162H306V150H324V168Z" fill="#04252b"/><g class="tf-hoerer" style="transform-box:fill-box;transform-origin:50% 60%"><path d="M182 158Q178 124 222 122H338Q382 124 378 158Q378 166 368 166H336Q327 166 326 156 325 147 314 147H246Q235 147 234 156 233 166 224 166H192Q182 166 182 158Z" fill="#083f49"/><path d="M198 138Q208 130 226 130H300" fill="none" stroke="#5b9aa1" stroke-width="4" stroke-linecap="round"/></g><circle cx="280" cy="203" r="35" fill="#fffaf4"/><g class="tf-scheibe" style="transform-box:fill-box;transform-origin:50% 50%"><circle cx="280" cy="203" r="31" fill="#7cc8c3"/>${Array.from({length:10},(_,i)=>{const a=-.9-i*.52;return`<circle cx="${(280+Math.cos(a)*22).toFixed(1)}" cy="${(203+Math.sin(a)*22).toFixed(1)}" r="4.900" fill="#083f49"/>`}).join('')}<circle cx="280" cy="203" r="11" fill="#ff8f66"/></g><path d="M364 232C392 240 404 262 392 288 384 306 400 318 396 344" fill="none" stroke="#083f49" stroke-width="5" stroke-linecap="round"/>`,
  pflanze:()=>kschatten(0,2,.45)+kpflanze(0,0,1),
  // Skalierungsseil: liegt in einer Linie am Boden
  skala:()=>seilfein(Array.from({length:120},(_,i)=>[-60+i*17.800,38+Math.sin(i*.31)*3.200]),13)+Array.from({length:11},(_,i)=>{const x=i*200,y=38+Math.sin((x+60)/17.8*.31)*3.2;return`<rect x="${x-6}" y="${(y-11).toFixed(1)}" width="12" height="22" rx="3" fill="#ff8f66"/><text x="${x}" y="98" font-size="42" text-anchor="middle" fill="#083f49" letter-spacing="-1.500">${i}</text>`}).join(''),
@@ -353,7 +381,7 @@ $$('.tafelwerk').forEach(w=>{let uhr=0;const reihen=()=>[...w.querySelectorAll('
  // «Angebote entdecken» oben rollt die Tafel gleich aus
  if(w.id==='tafelwerk')$$('a[href="#angebote"]').forEach(a=>a.addEventListener('click',()=>{if(r1.hidden)setTimeout(()=>roll(r1,t,true),ruhig?0:650)}));
  if(!ruhig&&'IntersectionObserver'in window){const io=new IntersectionObserver(l=>{if(l.some(x=>x.isIntersecting)){io.disconnect();schwing(4.5,3.6)}},{threshold:.6});io.observe(t)}});
-''' + moebel.JS + regal.JS + r'''// Mein Raum: den Seilkreis enger und weiter ziehen, das Gesicht verändert sich mit
+''' + moebel.JS + regal.JS + ichkontakt.JS + r'''// Mein Raum: den Seilkreis enger und weiter ziehen, das Gesicht verändert sich mit
 {const r=$('#raumregler'),s=$('#raumbild');if(r){const mal=()=>{const v=r.value/100;s.innerHTML=raumfigur(v,v<.16?'oh':v<.34?'zweifel':v<.52?'nachdenklich':v<.76?'ruhig':'freut')};r.oninput=mal;mal()}}
 // Unterwägs: der Stuhl fährt auf Antippen eine Runde
 {const b=$('.kopfbild[data-bild="st-unterwegs"]'),r=$('#rolli');if(b&&r&&!ruhig&&r.animate){let faehrt=0,da=0;
@@ -422,6 +450,7 @@ h2+.byline,h1+.byline{position:relative;z-index:1;margin-top:clamp(19px,2.3vw,34
 @media(max-width:1000px){.pl-paar.pl-angaben{grid-template-columns:minmax(0,1fr)}}@media(max-width:800px){.pl-paar.pl-paar{row-gap:46px}.at-wand h2+.kfrage{margin-top:30px}}
 body{--wand:#fcecdc}.wand{background:var(--wand)}.skala{margin-bottom:clamp(0px,1vw,10px)}.at-raum{padding-top:clamp(40px,4.4vw,70px)!important}
 .zeugstitel{margin-top:clamp(64px,7vw,110px);scroll-margin-top:100px}.zeugstitel p{margin:10px 0 0}.zeugstitel+.brett.leer{margin-top:clamp(30px,3.4vw,52px)}
+#kt-karte{transform-box:fill-box;transform-origin:50% 50%}#kopf-kontakt{overflow:clip}#kopf-kontakt .at-licht.at-licht{width:min(520px,41%);right:5%;top:74px}@media(max-width:800px){#kopf-kontakt .at-licht.at-licht{width:96%;right:-12%;top:auto;bottom:34px}}
 .titellink{color:inherit;text-decoration:none}.titellink:focus-visible{outline:3px solid var(--blau);outline-offset:6px;border-radius:8px}.titellink .stift{transition:fill .25s,fill-opacity .25s}@media(hover:hover){.titellink:hover .stift{fill:#7cc8c3;fill-opacity:1}}
 
 @media(max-width:1100px){}@media(max-width:800px){.bildkopf .in{grid-template-columns:minmax(0,1fr)}.kfrage{margin-top:20px}.fassung .lead,.lead{font-size:17px}}@media(max-width:340px){.bbild{width:84px}.brettli{gap:12px}.tafelwerk{--einzug:32px!important}.brettli b{font-size:21px}}
@@ -446,13 +475,13 @@ body{--wand:#fcecdc}.wand{background:var(--wand)}.skala{margin-bottom:clamp(0px,
 @media(max-width:560px){.kachel,.kachel:nth-child(n+5){grid-column:1/-1;min-height:0}.fakten>div{grid-template-columns:minmax(0,1fr)}.staende{padding-top:12px}}
 '''
 i = t.index('</style>')
-t = t[:i] + CSS + moebel.CSS + regal.CSS + t[i:]
+t = t[:i] + CSS + moebel.CSS + regal.CSS + ichkontakt.CSS + t[i:]
 for _a, _b in (('#d3b078', '#c3b393'), ('#d9bb88', '#d3c4a5'), ('#fbeccd', '#fbf4e4'), ('#c79f62', '#bfae8d'), ('#8a6431', '#b3a486'), ('#dcb878', '#fbf4e4'), ('#a87b3e', '#cdbd9c'), ('--seil:#fff1d2', '--seil:#fdf6e8')):
     t = t.replace(_a, _b)
-open(O + 'badi-v49.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
+open(O + 'badi-v50.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
 
 # ---------- Die echten Seiten ----------
-Z = O + 'badi-v49/'
+Z = O + 'badi-v50/'
 G = Z + 'gemeinsam/'
 for d in ('fonts', 'bilder', 'ton'):
     os.makedirs(G + d, exist_ok=True)
