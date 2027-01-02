@@ -88,7 +88,7 @@ def kontakt():
             '<button class="btn">Nachricht absenden</button><p class="ko-antwort" role="status"></p></div></div></form></div></section>'
             '<section class="band wasser ko-weg" id="erreichen" data-auf="kontakt"><div class="in"><button type="button" class="ko-telefon" aria-label="Ein altes Telefon mit Drehscheibe steht auf einem korallenroten Stuhl. Antippen: Es klingelt"><svg data-bild="ko-telefon" viewBox="60 0 440 430" aria-hidden="true"></svg></button>'
             '<div><h2>So erreichst du mich</h2><p class="lead">Du erreichst mich per Formular oder E-Mail. Das kostenlose Erstgespräch dauert ca. 30 Minuten und findet online statt.</p>'
-            f'<dl class="um-zeit"><div><dt>E-Mail</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd></div><div><dt>Standort</dt><dd>Bei euch (Teams), in einem passenden Raum, online oder unterwegs in der Natur</dd></div><div><dt>Erreichbarkeit</dt><dd>Die ganze Woche per Mail. Termine abends individuell oder am Freitag und Samstag nach Absprache.</dd></div></dl></div></div></section>')
+            f'<dl class="um-zeit"><div><dt>E-Mail</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd></div><div><dt>Standort</dt><dd>Region Winterthur<br>Bei euch (Teams), in einem passenden Raum, online oder unterwegs in der Natur</dd></div><div><dt>Erreichbarkeit</dt><dd>Die ganze Woche per Mail. Termine abends individuell oder am Freitag und Samstag nach Absprache.</dd></div></dl></div></div></section>')
 
 
 CSS = '''
