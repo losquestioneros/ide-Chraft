@@ -324,16 +324,8 @@ const korall=t=>t.replace(/var\(--blau\)|#0f505c/g,'#ff8f66').replace(/#5b9aa1|#
  kstuhl=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s}) translate(-100 -298)">${korall(stuhlfein())}</g>`,
  // ein Stuhl, der auf dem Kopf steht
  kkopf=(x,y,s)=>`<g transform="translate(${x} ${y}) rotate(180) scale(${s}) translate(-100 -1)">${korall(stuhlfein())}</g>`,
- // derselbe Stuhl räumlich gerechnet und um «grad» gedreht (minus = schaut nach links), damit nichts verzerrt
- kdreh=(x,y,s,grad)=>{const a=grad*Math.PI/180,c=Math.cos(a),q=Math.sin(a),pt=([X,Y,Z])=>`${(X*c+Z*q).toFixed(1)} ${(-Y+(Z*c-X*q)*.19).toFixed(1)}`,lin=p=>'M'+p.map(pt).join('L'),n=(k,f)=>Array.from({length:k+1},(_,i)=>f(i/k));
-  const st=(p,w)=>{const d=lin(p);return`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="#ff8f66" stroke-width="${w}"/><path d="${d}" transform="translate(${w*.23} ${w*.1})" stroke="#b9512b" stroke-width="${w*.26}" opacity=".6"/><path d="${d}" transform="translate(${-w*.22} ${-w*.13})" stroke="#ffd2bf" stroke-width="${w*.16}"/></g>`};
-  const bein=(X,Z,w)=>{const p=n(8,t=>[X*(.84+.16*t*t),128*(1-t),Z*(.84+.16*t*t)]);return st(p,w)+`<path d="${lin(p.slice(-2))}" fill="none" stroke="#b9512b" stroke-width="${w}" stroke-linecap="round"/>`},
-   kreis=(r,Y)=>lin(n(60,t=>[Math.cos(t*2*Math.PI)*r,Y,Math.sin(t*2*Math.PI)*r]))+'Z',
-   bogen=(b,h0,h1,z0,z1)=>[...n(6,t=>[b*(.94+.06*t),134+(h0-134)*t,z0+(z1-z0)*t*.55]),...n(30,t=>[Math.cos(t*Math.PI)*b,h0+Math.sin(t*Math.PI)*(h1-h0),z0+(z1-z0)*(.55+.45*Math.sin(t*Math.PI))]),...n(6,t=>[-b*(1-.06*t),h0+(134-h0)*t,z0+(z1-z0)*.55*(1-t)])];
-  const ring=(von,bis)=>st(n(24,t=>{const w=von+(bis-von)*t;return[Math.cos(w)*50,66,Math.sin(w)*50]}),8);
-  return`<g transform="translate(${x} ${y}) scale(${s})">`+bein(-50,-56,12)+bein(50,-56,12)+ring(Math.PI,2*Math.PI)+st(bogen(30,180,238,-50,-72),10)+st(bogen(54,212,286,-46,-84),14)
-   +`<path d="${kreis(64,122)}" fill="#b9512b"/><path d="${kreis(64,128)}" fill="#b9512b"/><path d="${kreis(66,134)}" fill="#ff8f66"/><path d="${kreis(65,134.400)}" fill="none" stroke="#ffd2bf" stroke-width="1.700"/><path d="${kreis(51,134)}" fill="#ee7850" stroke="#ffd2bf" stroke-width="1.500"/>`
-   +ring(0,Math.PI)+bein(-50,56,14)+bein(50,56,14)+'</g>'},
+ // Valentin auf dem Stuhl: Foto 340 x 760, Sitzfläche bei 200/398
+ ksitzt=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${kstuhl(200,646,1.85)}<image href="${document.documentElement.dataset.basis}bilder/valentin-sitzt.webp" width="340" height="760"/></g>`,
  // Teetasse mit Untertasse und Teebeutel, steht auf y
  kteetasse=(x,y,s,f='#fffaf4',b='#fffaf4')=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="-4" rx="50" ry="9" fill="${b}"/><ellipse cy="-6" rx="34" ry="5" fill="#04252b" opacity=".14"/><path d="M33-44C60-48 60-18 26-18" fill="none" stroke="${f}" stroke-width="8" stroke-linecap="round"/><path d="M-38-52H38C38-22 24-7 10-7H-10C-24-7-38-22-38-52Z" fill="${f}"/><path d="M38-52C38-22 24-7 10-7H2C18-18 24-34 24-52Z" fill="#04252b" opacity=".13"/><ellipse cy="-52" rx="38" ry="9" fill="${f}"/><ellipse cy="-51.500" rx="32" ry="6.800" fill="#d5e4b4"/><path d="M-18-50C-26-42-24-36-25-30" fill="none" stroke="#04252b" stroke-width="1.800"/><rect x="-33" y="-31" width="16" height="17" rx="2" fill="#ff8f66" stroke="#04252b" stroke-width="1.500"/></g>`,
  kdampf=(x,y,s,f='#fffaf4')=>`<g transform="translate(${x} ${y}) scale(${s})"><path class="dampf" d="M-11 0C-20-13 0-21-9-36" fill="none" stroke="${f}" stroke-width="4.500" stroke-linecap="round" opacity=".6"/><path class="dampf" d="M11-2C2-15 20-23 11-38" fill="none" stroke="${f}" stroke-width="4.500" stroke-linecap="round" opacity=".6"/></g>`,
@@ -376,10 +368,10 @@ Object.assign(BILD,{
   +kschatten(550,414,.34)+kpflanze(550,414,.72)},
  'c-zeichen':()=>CC(.62),
  'uk-ring':()=>seilfein(Array.from({length:161},(_,i)=>{const t=-2.2+i/160*Math.PI*2;return[380+Math.cos(t)*352,350+Math.sin(t)*318]}),19).replace(/^/,'<ellipse cx="380" cy="350" rx="352" ry="318" fill="#fffaf4"/>'),
- // Valentin im Siebdruck auf dem eigenen Stuhl, der Stuhl in Korall (kein Schatten hinter dem Foto)
- 'st-valentin':()=>`<image href="${document.documentElement.dataset.basis}bilder/valentin-stuhl.webp" x="6" y="4" width="288" height="540"/>`,
- // Nimm Platz: Valentin sitzt links, ein freier Stuhl ist ihm zugedreht, dazwischen ein Hocker mit Zimmerpflanze
- 'st-platz':()=>kschatten(572,424,.95)+kschatten(374,414,.55)+`<g fill="none" stroke="#b97a48" stroke-width="10" stroke-linecap="round"><path d="M374 316V396"/></g><g fill="none" stroke="#d69c68" stroke-width="11" stroke-linecap="round"><path d="M348 318L334 408M400 318L414 408"/></g><path d="M326 306V315A48 9 0 0 0 422 315V306Z" fill="#b97a48"/><ellipse cx="374" cy="306" rx="48" ry="9" fill="#e3ae7c"/>${kpflanze(374,307,.8)}<g id="kt-stuhl">${kdreh(572,406,1.03,-30)}</g><image href="${document.documentElement.dataset.basis}bilder/valentin-stuhl.webp" x="34" y="8" width="238" height="446"/>`,
+ // Valentin im Siebdruck auf dem Coachery-Stuhl (kein Schatten und kein Licht hinter dem Foto)
+ 'st-valentin':()=>ksitzt(0,0,1),
+ // Nimm Platz: zweimal derselbe Stuhl, gerade nebeneinander, einer ist frei
+ 'st-platz':()=>kschatten(414,372,.92)+`<g id="kt-stuhl">${kstuhl(414,372,1.06)}</g>`+ksitzt(0,8,.573),
  // Briefmarke mit Stuhl
  'ko-marke':()=>`<path d="M6 6H114V134H6Z" fill="#ffd2bf" stroke="#083f49" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round"/><rect x="14" y="14" width="92" height="112" fill="#b9e2de"/>${kstuhl(60,110,.3)}<g transform="translate(95 27)">${CC(.022).replace('#fffaf4','#083f49')}</g>`,
  // altes Telefon mit Drehscheibe auf dem Stuhl
