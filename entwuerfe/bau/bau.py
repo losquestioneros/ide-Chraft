@@ -331,7 +331,7 @@ Object.assign(BILD,{
  'uk-ring':()=>seilfein(Array.from({length:161},(_,i)=>{const t=-2.2+i/160*Math.PI*2;return[380+Math.cos(t)*352,350+Math.sin(t)*318]}),19).replace(/^/,'<ellipse cx="380" cy="350" rx="352" ry="318" fill="#fffaf4"/>'),
  // Valentin im Siebdruck auf dem Coachery-Stuhl (kein Schatten und kein Licht hinter dem Foto). Masse wie im Foto, Stühle aus stuehle.json
  'st-valentin':()=>`@@STUHL_ICH@@<image href="${document.documentElement.dataset.basis}bilder/valentin-ich.webp" x="430" y="288" width="570" height="1470"/>`,
- // Nimm Platz: zwei gleiche Stühle, je 30 Grad zueinander gedreht, einer ist frei
+ // Nimm Platz: zwei gleiche Stühle, der freie ist um 30 Grad zugedreht
  'st-platz':()=>`<g id="kt-stuhl">@@STUHL_FREI@@</g>@@STUHL_SITZT@@<image href="${document.documentElement.dataset.basis}bilder/valentin-platz.webp" x="380" y="246" width="656" height="1656"/>`,
  // Briefmarke mit Stuhl
  'ko-marke':()=>`<path d="M6 6H114V134H6Z" fill="#ffd2bf" stroke="#083f49" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round"/><rect x="14" y="14" width="92" height="112" fill="#b9e2de"/>${kstuhl(60,110,.3)}<g transform="translate(95 27)">${CC(.022).replace('#fffaf4','#083f49')}</g>`,

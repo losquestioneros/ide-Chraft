@@ -23,15 +23,26 @@ def svg(k,dx=0,kennung='',grad=0):
         L=[np.array(x,float) for x in L];w=np.mean([q(x)[2] for x in L])*d;a=weg(L)
         o.append(f'<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="{a}" stroke="#ff8f66" stroke-width="{w:.1f}"/><path d="{a}" transform="translate({w*.23:.1f} {w*.1:.1f})" stroke="#b9512b" stroke-width="{w*.26:.1f}" opacity=".6"/><path d="{a}" transform="translate({-w*.22:.1f} {-w*.13:.1f})" stroke="#ffd2bf" stroke-width="{w*.16:.1f}"/></g>');return w
     T=np.linspace
+    fuss=lambda L,w:o.append(f'<path d="{weg(L)}" fill="none" stroke="#b9512b" stroke-width="{w:.1f}" stroke-linecap="round"/>')
+    ein=lambda y:.80+.20*(1-y/44)**1.6          # Beine: oben eingezogen, unten ausgestellt
     def bein(x,z,d):
-        # oben leicht eingezogen, unten ausgestellt
-        L=[(x*(.80+.20*t**1.6),43*(1-t),z*(.80+.20*t**1.6)) for t in T(0,1,12)];w=rohr(L,d);o.append(f'<path d="{weg(L[-2:])}" fill="none" stroke="#b9512b" stroke-width="{w:.1f}" stroke-linecap="round"/>')
-    def bogen(b,h0,h1,z0,z1,d):
-        zz=lambda y:z0+(z1-z0)*(y-45)/(h1-45);L=[(b*(.80+.20*t**.7),45+(h0-45)*t,zz(45+(h0-45)*t)) for t in T(0,1,8)]
-        L+=[(b*np.cos(a),h0+(h1-h0)*np.sin(a),zz(h0+(h1-h0)*np.sin(a))) for a in T(0,np.pi,40)];L+=[(-x,y,z) for x,y,z in L[:8][::-1]];rohr(L,d)
+        L=[(x*ein(y),y,z*ein(y)) for y in T(43,0,14)];w=rohr(L,d);fuss(L[-2:],w)
+    def hinten(d):
+        """hintere Beine und Lehne sind ein einziges gebogenes Rohr, wie bei einem echten Bugholzstuhl"""
+        R=[(18.2*ein(y),y,-19*ein(y)) for y in T(0,44,14)];x0,_,z0=R[-1];zz=lambda y:z0-(y-44)*.2
+        R+=[(x0+(18-x0)*np.sin((y-44)/24*np.pi/2),y,zz(y)) for y in T(46,68,10)];B=[(18*np.cos(a),68+20*np.sin(a),zz(68+20*np.sin(a))) for a in T(.05,np.pi-.05,44)]
+        L=R+B+[(-x,y,z) for x,y,z in R[::-1]];w=rohr(L,d);fuss(L[:2],w);fuss(L[-2:],w)
+    def innen(d):
+        """innerer Bogen steckt von oben im Sitz"""
+        zz=lambda y:-14.5-(y-46)*.2;R=[(8.6+1.9*np.sin((y-46)/17*np.pi/2),y,zz(y)) for y in T(46.3,63,10)];B=[(10.5*np.cos(a),63+12*np.sin(a),zz(63+12*np.sin(a))) for a in T(.05,np.pi-.05,36)];L=R+B+[(-x,y,z) for x,y,z in R[::-1]]
+        for p in (L[0],L[-1]): a,b,m=q(p);o.append(f'<ellipse cx="{a:.1f}" cy="{b:.1f}" rx="{m*2.1:.1f}" ry="{m*.9:.1f}" fill="#b9512b" opacity=".75"/>')
+        rohr(L,d)
+    def schraube(x,y,z): a,b,m=q((x,y,z));o.append(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="{m*.62:.1f}" fill="#ffd2bf"/>')
     kreis=lambda r,y,n=72:[(r*np.cos(a),y,r*np.sin(a)) for a in T(0,2*np.pi,n)]
-    ring=lambda a,b:rohr([(16.2*np.cos(t),21.5,16.2*np.sin(t)) for t in T(a,b,30)],2.1)
-    bein(-17.5,-18,3.3);bein(17.5,-18,3.3);ring(np.pi,2*np.pi);bogen(10.5,62,75,-15.5,-20,2.7);bogen(18.2,68,88,-16,-24,3.7)
+    RY=20;rr=np.hypot(18.5,18.5)*ein(RY)-2.3      # Ring liegt innen an allen vier Beinen an
+    rad=lambda t:rr if grad else rr*2**(1/2.8-.5)/(abs(np.cos(t))**2.8+abs(np.sin(t))**2.8)**(1/2.8)   # rund; von vorn gesehen leicht enger, damit er seitlich nicht über die Beine hinausragt
+    ring=lambda a,b:rohr([(rad(t)*np.cos(t),RY,rad(t)*np.sin(t)) for t in T(a,b,70)],2.2)
+    hinten(3.6);ring(.75*np.pi,2.25*np.pi)   # Nähte liegen hinter den Vorderbeinen
     fl=lambda L,f,x='':o.append(f'<path d="{weg(L)}Z" fill="{f}"{x}/>')
     for y in (42.6,43.4,44.2,45): fl(kreis(20.3,y),'#b9512b')
     fl(kreis(20.6,46),'#ff8f66');g=k(0,46,0)[2];fl(kreis(20.3,46.1),'none',f' stroke="#ffd2bf" stroke-width="{g*.5:.1f}"');fl(kreis(16,46),'#ee7850',f' stroke="#ffd2bf" stroke-width="{g*.45:.1f}"')
@@ -43,7 +54,9 @@ def svg(k,dx=0,kennung='',grad=0):
             e=v/np.sqrt(2)*np.sqrt(2);h=15.6**2-(e**2)/2
             if h>1: h=np.sqrt(h/2);m=(e/2,-s*e/2);a+=weg([(m[0]+h,46,m[1]+s*h),(m[0]-h,46,m[1]-s*h)])
     o.append(f'<path d="{a}" stroke="#ffc0a4" stroke-width="{g*.28:.1f}" fill="none"/>')
-    ring(0,np.pi);bein(-18.5,18,3.7);bein(18.5,18,3.7)
+    innen(2.7);ring(.25*np.pi,.75*np.pi)
+    for x in (-18.5,18.5):
+        bein(x,18.5,3.7);schraube(x*ein(40),40,18.5*ein(40));schraube(x*ein(RY),RY,18.5*ein(RY))
     return f'<g{kennung}>'+''.join(o)+'</g>'
 if __name__=='__main__':
     for i in P: k=kamera(i);print(i,'Höhe %.0f Abstand %.0f Winkel %.0f°'%(k.H,k.D,np.degrees(k.p)),'px/cm Kopf %.1f Sitz %.1f'%(k(0,125,4)[2],k(0,46,0)[2]),'Kopf %d/%d Schritt %d/%d Fuss %d/%d'%(k(0,135,4)[1],P[i][0],k(0,49,9)[1],P[i][2],k(0,1,62)[1],P[i][3]))
