@@ -1,4 +1,4 @@
-# Baut Badi v48: eine Vorschau-Datei (badi-v48.html) und die echten Seiten als Ordner (badi-v48/workshops/index.html …)
+# Baut Badi v49: eine Vorschau-Datei (badi-v49.html) und die echten Seiten als Ordner (badi-v49/workshops/index.html …)
 import os, re, shutil, sys
 from urllib.parse import quote
 H = os.path.dirname(os.path.abspath(__file__)) + '/'
@@ -56,7 +56,7 @@ def nur(wo, h):
     return f'<!--nur:{wo}-->{h}<!--/nur-->'
 
 
-e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v48</title>')
+e('<title>Coachery Badi v29</title>', '<title>Coachery Badi v49</title>')
 e('<html lang="de-CH">', '<html lang="de-CH" data-basis="">')
 
 e('<section class="band fach gischt" id="fachbegleitung">', '<section class="band fach gischt" id="fach">')
@@ -96,6 +96,7 @@ def satz(k):
     return f'<p class="tv"><small>{a[7:]}</small></p>' if a.startswith('OFFEN: ') else f'<p class="wgross">{a}</p>'
 
 
+LICHT = '<svg class="at-licht" data-bild="regallicht" viewBox="0 0 900 700" aria-hidden="true"></svg>'
 SKALA = '<div class="skala"><svg data-bild="skala" viewBox="0 0 2000 112" role="img" aria-label="Ein Skalierungsseil liegt in einer Linie am Boden, man sieht einen Ausschnitt der Zahlen von 0 bis 10"></svg></div>'
 HEIMWEG = '<a class="heimweg" href="#start" data-zurueck><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5L4 12L11 19"/></svg><span>Zurück</span></a>'
 BYLINE = f'<p class="byline">by coachery{P}</p>'
@@ -110,7 +111,7 @@ for s in SEITEN:
     einzel = f'<p class="kopfstand">{status(ANGEBOTE[s["angebote"][0]])}</p>' if not sprung else ''
     if 'bild' in s:   # neue Art: Bild und eine Frage statt Liste und Status
         b = s['bild']
-        koepfe += marke(s['id'], f'<section class="band seitenkopf bildkopf {s["farbe"]}" id="kopf-{s["id"]}" data-auf="{s["id"]}"><div class="in"><div><h1>{titel}</h1>{BYLINE if "by" in s else ""}<p class="lead">{s["lead"]}</p><p class="kfrage">{s["frage"]}</p>{"<p class='kdazu'>" + s["dazu"] + "</p>" if "dazu" in s else ""}</div><svg data-bild="{b[0]}" class="kopfbild" viewBox="{b[1]}" role="img" aria-label="{b[2]}"></svg></div>{SKALA if "skala" in s else ""}</section>')
+        koepfe += marke(s['id'], f'<section class="band seitenkopf bildkopf {s["farbe"]}" id="kopf-{s["id"]}" data-auf="{s["id"]}">{LICHT if "skala" in s else ""}<div class="in"><div><h1>{titel}</h1>{BYLINE if "by" in s else ""}<p class="lead">{s["lead"]}</p><p class="kfrage">{s["frage"]}</p>{"<p class='kdazu'>" + s["dazu"] + "</p>" if "dazu" in s else ""}</div><svg data-bild="{b[0]}" class="kopfbild" viewBox="{b[1]}" role="img" aria-label="{b[2]}"></svg></div>{SKALA if "skala" in s else ""}</section>')
         continue
     koepfe += marke(s['id'], f'<section class="band seitenkopf {s["farbe"]}" id="kopf-{s["id"]}" data-auf="{s["id"]}"><div class="in"><h1>{titel}</h1><p class="lead">{s["lead"]}</p>' + (f'<ul class="sprung">{sprung}</ul>' if sprung else einzel) + '</div></section>')
 
@@ -448,10 +449,10 @@ i = t.index('</style>')
 t = t[:i] + CSS + moebel.CSS + regal.CSS + t[i:]
 for _a, _b in (('#d3b078', '#c3b393'), ('#d9bb88', '#d3c4a5'), ('#fbeccd', '#fbf4e4'), ('#c79f62', '#bfae8d'), ('#8a6431', '#b3a486'), ('#dcb878', '#fbf4e4'), ('#a87b3e', '#cdbd9c'), ('--seil:#fff1d2', '--seil:#fdf6e8')):
     t = t.replace(_a, _b)
-open(O + 'badi-v48.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
+open(O + 'badi-v49.html', 'w').write(re.sub(r'<!--/?(?:auf|nur)(?::[\w,-]+)?-->', '', t))
 
 # ---------- Die echten Seiten ----------
-Z = O + 'badi-v48/'
+Z = O + 'badi-v49/'
 G = Z + 'gemeinsam/'
 for d in ('fonts', 'bilder', 'ton'):
     os.makedirs(G + d, exist_ok=True)

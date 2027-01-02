@@ -4,8 +4,8 @@
 `moebel.py` enthält Wegweiser, Faltblätter, Karteikasten, Kommode und Plattenständer, `regal.py` das Atelier für Coaches: Kassetten, Hefte, Karteikasten, Nachklang und das leere Regalbrett.
 `python3 bau.py` erzeugt daraus die aktuelle Fassung (Versionsnummer steht im Skript):
 
-- `badi-v48.html`: Vorschau in einer Datei, Seiten hinter dem # (zum Beispiel `#workshops`)
-- `badi-v48/`: die echten Seiten als Ordner, bereit für Adressen wie `/workshops`
+- `badi-v49.html`: Vorschau in einer Datei, Seiten hinter dem # (zum Beispiel `#workshops`)
+- `badi-v49/`: die echten Seiten als Ordner, bereit für Adressen wie `/workshops`
 
 Ältere Fassungen des Skripts stehen in der Versionsgeschichte.
 
