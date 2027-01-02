@@ -15,9 +15,9 @@ def kamera(i):
     if i==24:   # Bein angehoben: Kamera aus Kopfgrösse und Nachbarfotos, Winkel aus der Kopfhöhe
         p=least_squares(lambda v:[Kam(101,166,v[0])(0,135,4)[1]-yh],[.25]).x[0];k=Kam(101,166,p);k.x0=(xc-22-750)/k(0,49,9)[2];return k
     v=least_squares(r,[155,190,.4]).x;k=Kam(*v);k.x0=(xc-750)/k(0,49,9)[2];return k
-def svg(k,dx=0,kennung='',grad=0):
-    """gibt den Stuhl als SVG-Gruppe im Mass des Fotos zurück; dx = seitlich versetzt, in cm; grad = um die eigene Achse gedreht, plus schaut nach rechts"""
-    c,n=np.cos(np.radians(grad)),np.sin(np.radians(grad));q=lambda p:k(p[0]*c+p[2]*n+dx,p[1],p[2]*c-p[0]*n);o=[]
+def svg(k,dx=0,kennung='',grad=0,dz=0):
+    """gibt den Stuhl als SVG-Gruppe im Mass des Fotos zurück; dx = seitlich versetzt, in cm; grad = um die eigene Achse gedreht, plus schaut nach rechts; dz = näher zur Kamera, in cm"""
+    c,n=np.cos(np.radians(grad)),np.sin(np.radians(grad));q=lambda p:k(p[0]*c+p[2]*n+dx,p[1],p[2]*c-p[0]*n+dz);o=[]
     def weg(L): return 'M'+'L'.join(f'{a:.1f} {b:.1f}' for a,b,_ in map(q,L))
     def rohr(L,d):
         L=[np.array(x,float) for x in L];w=np.mean([q(x)[2] for x in L])*d;a=weg(L)
